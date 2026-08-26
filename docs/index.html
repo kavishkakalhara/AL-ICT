@@ -1760,7 +1760,7 @@ mysqli_close($conn);
 <section id="flip">
   <h2 class="section-title">9. 🃏 FLIP CARD GAME — සියල්ල මතක තබාගන්න (Game Mode)</h2>
   <div class="warn" style="background:#1b1032;border-left-color:#8e44ad;color:#f0e6ff">
-    🎮 <b>Game ක්‍රීඩාව:</b> කාඩ්පත ඔබන්න → හැරී උත්තරය පේයි → <b>“✅ දන්නවා”</b> ඔබන්න → ලකුණු වැඩිවේ. <b>“🔀 Shuffle”</b> දැමූ විට කාඩ් දෙවනුවට නැවත දෙයයි. කාඩ් 100+ — සියලු ඒකක.
+    🎮 <b>ක්‍රීඩාව:</b> කාඩ්පත <b>ඔබන්න</b> → 3D flip වී උත්තරය පෙන්වයි → උත්තරය මතක් නම් <b>“✅ දන්නවා”</b> ඔබන්න. <b>🔀 Shuffle</b> මගින් කාඩ් මිශ්‍ර වේ. <b>හරිත රාමුව</b> = ඔබ දන්නා කාඩ්.
   </div>
 
   <div style="background:#0d1b2a;border-radius:18px;padding:14px;color:#fff;margin-bottom:14px">
@@ -1768,17 +1768,19 @@ mysqli_close($conn);
       <div>
         <div style="font-size:1.1rem;font-weight:800">📊 ඔබේ ප්‍රගතිය</div>
         <div id="flipScore" style="color:#8ee6c4;font-weight:700;font-size:1.2rem">0 / 0</div>
+        <div id="flipRemain" style="color:#ffd166;font-size:.9rem"></div>
       </div>
       <div>
         <button class="btn small" id="flipShuffle" style="background:#ff9800">🔀 Shuffle</button>
-        <button class="btn small" id="flipReset" style="background:#e53935">↻ නැවත ආරම්භය</button>
+        <button class="btn small" id="flipReview" style="background:#7c4dff">🔄 තවම නොදත්</button>
+        <button class="btn small" id="flipReset" style="background:#e53935">↻ මුලින්ම</button>
       </div>
     </div>
     <div style="height:14px;background:#223547;border-radius:8px;margin-top:10px;overflow:hidden">
       <div id="flipBar" style="height:14px;width:0%;background:linear-gradient(90deg,#4caf50,#8ee6c4);transition:width .5s"></div>
     </div>
     <div id="flipCats" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
-    <div id="flipDone" style="display:none;margin-top:12px;background:#1e3a2f;border:2px solid #4caf50;border-radius:12px;padding:10px;text-align:center;font-weight:800;color:#8ee6c4">🎉 සුපිරි! ඔබ සියලු කාඩ්පත් දන්නවා!</div>
+    <div id="flipDone" style="display:none;margin-top:12px;background:#1e3a2f;border:2px solid #4caf50;border-radius:12px;padding:12px;text-align:center;font-weight:800;color:#8ee6c4;animation:popIn .5s">🎉 සුපිරි! ඔබ සියලු කාඩ්පත් දන්නවා! ආයෙත් Shuffle දාලා නැවත කරන්න.</div>
   </div>
 
   <div id="flipGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px"></div>
@@ -1786,233 +1788,281 @@ mysqli_close($conn);
   <div style="margin-top:20px;background:#1b1032;border:2px solid #8e44ad;border-radius:16px;padding:14px;color:#f0e6ff">
     <div style="font-weight:800;margin-bottom:8px">💡 ක්‍රීඩා උපදෙස් (Game Tips)</div>
     <ul style="margin:.4em 0;padding-left:1.2em;color:#e6d9ff">
-      <li>මුලින්ම <b>කාණ්ඩයක්</b> තෝරන්න (HTML, Python, DBMS...) — ඒකකයෙන් ඒකකයට.</li>
-      <li>කාඩ්පත ඔබා <b>3D flip</b> එක බලන්න — උත්තරය ඉගෙන ගන්න.</li>
-      <li>උත්තරය මතක් නම් <b>✅ දන්නවා</b> — හරි ගිය විට හරිතයි.</li>
-      <li>නොදන්න ඒවා නැවත <b>Shuffle</b> කරලා ආයෙම කරන්න.</li>
+      <li>මුලින්ම <b>කාණ්ඩයක්</b> තෝරන්න — ඒකකයෙන් ඒකකයට.</li>
+      <li>කාඩ්පත ඔබා හැරී උත්තරය බලන්න; උත්තරය මතක් නම් <b>✅ දන්නවා</b>.</li>
+      <li>හරිත රාමුව = දැනගත් කාඩ්; එය අඳුරු වේ.</li>
+      <li>නොදන්නක් නම් <b>🔄 තවම නොදත්</b> — එයට පමණක් කාඩ් පෙන්වයි.</li>
     </ul>
   </div>
+
+  <style>
+    @keyframes popIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    #flipGrid .fcard{perspective:1200px;cursor:pointer;height:240px;position:relative}
+    #flipGrid .fcard .inner{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+    #flipGrid .fcard.flipped .inner{transform:rotateY(180deg)}
+    #flipGrid .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.22);pointer-events:none}
+    #flipGrid .front{background:linear-gradient(135deg,#232526,#414345);color:#fff;border:2px solid #7b6fc9;pointer-events:auto}
+    #flipGrid .front .catpill{position:absolute;top:10px;left:12px;font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px;font-weight:700}
+    #flipGrid .front .q{font-size:1.05rem;font-weight:700;line-height:1.6}
+    #flipGrid .front .hint{position:absolute;bottom:10px;right:14px;font-size:.72rem;color:#cfd8dc}
+    #flipGrid .back{transform:rotateY(180deg);background:linear-gradient(135deg,#0d3b36,#0f5a52);color:#eafff7;border:2px solid #4caf50;pointer-events:none}
+    #flipGrid .fcard.flipped .back{pointer-events:auto}
+    #flipGrid .fcard.flipped .front{pointer-events:none}
+    #flipGrid .back .a{font-size:.94rem;line-height:1.7;overflow:auto}
+    #flipGrid .back .actions{position:absolute;bottom:8px;left:10px;right:10px;display:flex;gap:6px}
+    #flipGrid .fcard.known .inner{box-shadow:0 0 0 3px #4caf50 inset}
+    #flipGrid .fcard .knowbtn,#flipGrid .fcard .forgetbtn{flex:1;font-family:inherit;border:none;border-radius:8px;padding:7px 8px;font-size:.78rem;font-weight:700;cursor:pointer}
+    #flipGrid .knowbtn{background:#4caf50;color:#fff}
+    #flipGrid .forgetbtn{background:#9e9e9e;color:#fff}
+    #flipGrid .catbtn{background:#223547;color:#fff;border:1px solid #37506b;padding:6px 12px;border-radius:999px;font-size:.8rem;cursor:pointer;font-family:inherit}
+    #flipGrid .catbtn.on{background:#4caf50;border-color:#4caf50}
+    @media(max-width:520px){#flipGrid{grid-template-columns:1fr}}
+  </style>
+
+  <script>
+  (function(){
+    var DATA = [
+      // ICT Basics
+      ["මූලික", "දත්ත (Data) යනු කුමක්ද?", "අමු, නොසැකසූ කරුණු"],
+      ["මූලික", "තොරතුරු (Information) යනු?", "අර්ථවත් ලෙස සැකසූ දත්ත"],
+      ["මූලික", "දැනුම (Knowledge) යනු?", "තොරතුරු + අත්දැකීම් + අවබෝධය"],
+      ["මූලික", "ICT පද්ධති සංරචක 5?", "දෘඩාංග, මෘදුකාංග, දත්ත, සන්නිවේදනය, මිනිසුන්"],
+      ["මූලික", "පද්ධති ආදාන→සැකසීම→…", "ප්‍රතිදාන → ප්‍රතිපෝෂණ"],
+      ["මූලික", "Digital Divide යනු?", "තාක්ෂණ ප්‍රවේශයේ අසමානතාව"],
+      ["මූලික", "Software Piracy?", "අනුමැතිය නැතිව මෘදුකාංග පිටපත් කිරීම"],
+      ["මූලික", "Cybercrime එකක්?", "Hacking, phishing, ransomware, identity theft"],
+      ["මූලික", "Smart Farming කියන්නේ?", "IoT + sensors මගින් කෘෂිකර්මය"],
+      ["මූලික", "තොරතුරු ගුණාත්මක ලක්ෂණ 3?", "නිරවද්‍ය, සම්පූර්ණ, කාලීන"],
+      ["පරිගණක", "Von Neumann සංරචක 4?", "මතකය, ALU, පාලන ඒකකය, I/O"],
+      ["පරිගණක", "Stored-program concept?", "උපදේශ සහ දත්ත එකම මතකයේ"],
+      ["පරිගණක", "Fetch-Decode-Execute අනුපිළිවෙල?", "Fetch → Decode → Execute"],
+      ["පරිගණක", "IR (Instruction Register) කරන දේ?", "දැන් ඇති උපදේශය තබා ගැනීම"],
+      ["පරිගණක", "PC (Program Counter)?", "ඊළඟ උපදේශයේ ලිපිනය"],
+      ["පරිගණක", "ALU කරන දේ?", "ගණිත + තර්ක මෙහෙයුම් (add, AND, OR)"],
+      ["පරිගණක", "Control Unit කාර්යය?", "උපදේශ විග්‍රහය + පාලනය"],
+      ["පරිගණක", "බලය විසන්ධි වූ විට මැකෙන මතකය?", "RAM (volatile)"],
+      ["පරිගණක", "Cache කාර්යය?", "CPU–RAM වේග පරතරය අඩු කරයි"],
+      ["පරිගණක", "1 GB = ?", "1024 MB"],
+      ["පරිගණක", "Memory hierarchy අනුපිළිවෙල?", "Registers→Cache→RAM→ROM→Secondary"],
+      ["පරිගණක", "4th generation තාක්ෂණය?", "Microprocessor (VLSI)"],
+      ["පරිගණක", "HDD vs SSD — එක් වෙනසක්?", "HDD චුම්බක තැටි, SSD ෆ්ලෑෂ් — SSD වේගවත්"],
+      ["සංඛ්‍යා", "10110₂ දශම?", "22"],
+      ["සංඛ්‍යා", "A3₁₆ ද්විමය?", "10100011"],
+      ["සංඛ්‍යා", "−5 (8-bit 2's complement)?", "11111011"],
+      ["සංඛ්‍යා", "8-bit 2's range?", "−128 … +127"],
+      ["සංඛ්‍යා", "ASCII අක්ෂර සඳහා බිට්?", "7 (128) / Extended 8"],
+      ["සංඛ්‍යා", "Unicode කාර්යය?", "බහු භාෂා අක්ෂර (සිංහල)"],
+      ["සංඛ්‍යා", "1 Byte = ?", "8 bits"],
+      ["සංඛ්‍යා", "1010.11₂ දශම?", "10.75"],
+      ["සංඛ්‍යා", "Hex A = දශම?", "10"],
+      ["සංඛ්‍යා", "දශම 22 ද්විමය?", "10110"],
+      ["තර්ක", "NAND/NOR ද්වාර හඳුන්වන්නේ?", "සර්වජන (Universal)"],
+      ["තර්ක", "(A·B)′ = ?", "A′ + B′ (De Morgan)"],
+      ["තර්ක", "XOR ප්‍රතිදාන 1 වන්නේ?", "ආදාන දෙක වෙනස් විට"],
+      ["තර්ක", "Half Adder Sum / Carry?", "Sum = A⊕B, Carry = A·B"],
+      ["තර්ක", "Full Adder Sum?", "A ⊕ B ⊕ Cin"],
+      ["තර්ක", "SR flip-flop invalid?", "S=1, R=1"],
+      ["තර්ක", "JK flip-flop J=K=1?", "Toggle"],
+      ["තර්ක", "Combinational උදා?", "Adder, MUX, decoder"],
+      ["තර්ක", "K-map කරන්නේ?", "බූලීය ප්‍රකාශනය සරල කිරීම"],
+      ["OS", "Ready→Running?", "CPU ලබා දීම"],
+      ["OS", "Running→Waiting?", "I/O ඉල්ලීම"],
+      ["OS", "FCFS = ?", "පැමිණීමේ අනුපිළිවෙලට"],
+      ["OS", "SJF = ?", "කෙටිම burst — අවම සාමාන්‍ය පොරොත්තු"],
+      ["OS", "Waiting formula?", "Turnaround − Burst"],
+      ["OS", "Paging ප්‍රධාන විසඳුම?", "මතක ඛණ්ඩනය අඩු කිරීම"],
+      ["OS", "Virtual Memory?", "RAM ට වඩා විශාල — disk swap"],
+      ["OS", "OS කාර්යයන් 3?", "Process, Memory, File management"],
+      ["OS", "absolute vs relative path?", "Root සිට vs වත්මන් නාමාවලියේ"],
+      ["ජාල", "OSI 7th layer?", "Application"],
+      ["ජාල", "Routing සිදුවන්නේ?", "Network (Layer 3)"],
+      ["ජාල", "MAC address — ස්තරය?", "Data Link"],
+      ["ජාල", "TCP/IP Application maps OSI?", "Session+Presentation+Application"],
+      ["ජාල", "/26 usable hosts?", "62"],
+      ["ජාල", "Email යැවීමට?", "SMTP"],
+      ["ජාල", "Email ලැබීමට?", "POP3 / IMAP"],
+      ["ජාල", "Router vs Switch වෙනස?", "Router=IP, Switch=MAC"],
+      ["ජාල", "Private IP?", "10.x, 172.16–31.x, 192.168.x"],
+      ["ජාල", "DHCP කරන්නේ?", "ස්වයංක්‍රීය IP ලබා දීම"],
+      ["සිස්ටම්", "DFD process symbol?", "රවුම"],
+      ["සිස්ටම්", "DFD data store symbol?", "සමාන්තර රේඛා දෙකක්"],
+      ["සිස්ටම්", "SDLC පළමු අදියර?", "Planning"],
+      ["සිස්ටම්", "TPS?", "දෛනික ගනුදෙනු සැකසීම (POS)"],
+      ["සිස්ටම්", "MIS?", "කළමනාකරුවන්ට වාර්තා"],
+      ["සිස්ටම්", "DSS?", "තීරණ/what-if"],
+      ["සිස්ටම්", "EIS/ESS?", "ඉහළ උපාය / dashboard"],
+      ["සිස්ටම්", "Technical feasibility?", "දෘඩ/මෘදු/මිනිස් ධාරිතාව"],
+      ["සිස්ටම්", "Waterfall ලක්ෂණය?", "අදියර අනුපිළිවෙල, වෙනස්කම් අපහසු"],
+      ["සිස්ටම්", "Agile ලක්ෂණය?", "කුඩා කොටස්, නිතර ප්‍රතිපෝෂණ"],
+      ["සිස්ටම්", "Parallel deployment?", "පැරණි+නව දෙකම — අඩු අවදානම"],
+      ["DBMS", "Primary Key ලක්ෂණය?", "අනන්‍ය + NOT NULL"],
+      ["DBMS", "Foreign Key?", "වෙනත් වගුවේ PK — යොමු අඛණ්ඩතාව"],
+      ["DBMS", "M:N සඳහා අවශ්‍ය?", "Junction/Enrollment table"],
+      ["DBMS", "1NF?", "පරමාණුක අගයන්"],
+      ["DBMS", "2NF?", "අංශ යැපීම් නැත"],
+      ["DBMS", "3NF?", "අනුයාත යැපීම් නැත"],
+      ["DBMS", "SELECT ... GROUP BY — ෆිල්ටරය?", "HAVING"],
+      ["DBMS", "පේළියක් එකතු කිරීමේ SQL?", "INSERT INTO ... VALUES"],
+      ["DBMS", "වගු දෙකක් සම්බන්ධ කිරීම?", "JOIN"],
+      ["DBMS", "Row = ? Column = ?", "tuple / attribute"],
+      ["Python", "nums=[3,1,5]; nums[0]=?", "3"],
+      ["Python", "list ලක්ෂණය?", "ordered + mutable"],
+      ["Python", "dict ලක්ෂණය?", "key→value pairs"],
+      ["Python", "ශ්‍රිතය define කිරීම?", "def name(...):"],
+      ["Python", "file කියවීමට open mode?", "'r'"],
+      ["Python", "runtime error catch?", "try / except"],
+      ["Python", "OOP class→?", "object (instance)"],
+      ["Python", "Encapsulation?", "දත්ත + ක්‍රම එකට (private data)"],
+      ["Python", "Pseudocode?", "ඇල්ගොරිතමයේ පාඨමය විස්තරය"],
+      ["Python", "Flowchart decision symbol?", "Diamond"],
+      ["වෙබ්", "Semantic tags 5?", "header, nav, main, section, article (footer)"],
+      ["වෙබ්", "Form data යැවීමට?", "method=\"POST\""],
+      ["වෙබ්", "PHP දත්ත ලබාගන්නේ?", "$_POST['name']"],
+      ["වෙබ්", "Client–server?", "Browser request → server process → response"],
+      ["වෙබ්", "CSS box model?", "content→padding→border→margin"],
+      ["වෙබ්", "Responsive media query?", "@media (max-width:600px)"],
+      ["වෙබ්", "DB query PHP?", "mysqli_query($conn, sql)"],
+      ["වෙබ්", "HTTPS/SSL?", "සම්ප්‍රේෂණය ආරක්ෂිත කරයි"],
+      ["IoT", "Sensor කරන දේ?", "පරිසරයෙන් දත්ත ලබා ගැනීම"],
+      ["IoT", "Actuator උදා?", "LED, servo, relay"],
+      ["IoT", "IoT flow?", "Sensor→MCU→Actuator→Network→Cloud"],
+      ["IoT", "B2B?", "ව්‍යාපාර→ව්‍යාපාර"],
+      ["IoT", "B2C?", "ව්‍යාපාර→පාරිභෝගික"],
+      ["IoT", "G2C?", "රාජ්‍ය→පුරවැසියා"],
+      ["IoT", "Blockchain?", "විමධ්‍යගත, වෙනස් නොකළ හැකි ledger"],
+      ["IoT", "Big Data 3V?", "Volume, Velocity, Variety"],
+      ["IoT", "Cloud IaaS/PaaS/SaaS?", "Infrastructure/Platform/Software"],
+      ["IoT", "Machine Learning?", "දත්ත වලින් ඉගෙනීම"],
+      ["IoT", "VR vs AR?", "VR=අතථ්‍යය; AR=සැබෑ ලෝකයට ඩිජිටල්"],
+      ["IoT", "Firewall කරන දේ?", "traffic පෙරීම/ආරක්ෂාව"],
+      ["IoT", "Phishing?", "ව්‍යාජ ඊමේල්/සයිට් මගින් දත්ත සොරකම"]
+    ];
+
+    var cats = Array.from(new Set(DATA.map(function(c){return c[0];})));
+    var state = {filter:"සියල්ල", known:{}, review:false, order:null, catOrder:{}};
+
+    function getData(){
+      return DATA.filter(function(c){ return state.filter==="සියල්ල" || c[0]===state.filter; });
+    }
+
+    function shuffle(a){
+      for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+      return a;
+    }
+
+    function esc(s){
+      return String(s).replace(/"/g,"&quot;");
+    }
+
+    function baseList(){
+      if(state.filter === "සියල්ල"){
+        if(!state.order || state.order.length !== DATA.length){ state.order = shuffle(DATA.slice()); }
+        return state.order.slice();
+      } else {
+        if(!state.catOrder[state.filter]){ state.catOrder[state.filter] = shuffle(getData()); }
+        return state.catOrder[state.filter].slice();
+      }
+    }
+
+    function build(){
+      var allRelevant;
+      if(state.filter==="සියල්ල"){
+        allRelevant = baseList();
+      } else {
+        allRelevant = getData();
+      }
+      var list;
+      if(state.review){
+        list = allRelevant.filter(function(c){ return !state.known[c[1]+c[2]]; });
+      } else {
+        list = allRelevant.slice();
+      }
+
+      document.getElementById("flipGrid").innerHTML = list.map(function(c){
+        var known = state.known[c[1]+c[2]] ? " known" : "";
+        return '<div class="fcard'+known+'">'+
+          '<div class="inner">'+
+            '<div class="face front"><span class="catpill">'+esc(c[0])+'</span><div class="q">'+esc(c[1])+'</div><span class="hint">👆 ඔබන්න</span></div>'+
+            '<div class="face back"><div class="a">🎉 <b>'+esc(c[2])+'</b></div>'+
+              '<div class="actions">'+
+                '<button class="knowbtn" data-i="'+list.indexOf(c)+'">✅ දන්නවා</button>'+
+                '<button class="forgetbtn" data-i="'+list.indexOf(c)+'">🔁 නැවත</button>'+
+              '</div></div>'+
+          '</div></div>';
+      }).join("");
+
+      document.querySelectorAll("#flipGrid .fcard").forEach(function(card){
+        card.addEventListener("click", function(ev){
+          if(ev.target.closest("button")) return;
+          card.classList.toggle("flipped");
+        });
+      });
+      document.querySelectorAll("#flipGrid .knowbtn").forEach(function(b){
+        b.onclick = function(e){ e.stopPropagation(); mark(list[indexOfFromBtn(b,list)], true); };
+      });
+      document.querySelectorAll("#flipGrid .forgetbtn").forEach(function(b){
+        b.onclick = function(e){ e.stopPropagation(); mark(list[indexOfFromBtn(b,list)], false); };
+      });
+      makeCats(); update();
+    }
+
+    function indexOfFromBtn(btn,list){
+      var idx = parseInt(btn.getAttribute("data-i"),10);
+      return idx;
+    }
+
+    function mark(item, val){
+      if(!item) return;
+      state.known[item[1]+item[2]] = val;
+      build();
+    }
+
+    function makeCats(){
+      var box = document.getElementById("flipCats");
+      var all = ["සියල්ල"].concat(cats);
+      box.innerHTML = all.map(function(c){
+        return '<button class="catbtn'+(state.filter===c?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+      }).join("");
+      box.querySelectorAll(".catbtn").forEach(function(b){
+        b.onclick = function(){
+          state.filter = b.getAttribute("data-cat");
+          state.review = false;
+          build();
+        };
+      });
+    }
+
+    function update(){
+      var total = DATA.length;
+      var known = Object.keys(state.known).length;
+      document.getElementById("flipScore").textContent = known + " / " + total;
+      document.getElementById("flipRemain").textContent = "ඉතිරි: " + (total - known);
+      document.getElementById("flipBar").style.width = ((known/total)*100) + "%";
+      document.getElementById("flipDone").style.display = (known===total) ? "block" : "none";
+    }
+
+    document.getElementById("flipShuffle").onclick = function(){
+      state.order = shuffle(DATA.slice());
+      state.catOrder = {};
+      state.review = false;
+      build();
+    };
+    document.getElementById("flipReview").onclick = function(){
+      state.review = true;
+      build();
+    };
+    document.getElementById("flipReset").onclick = function(){
+      state.known = {}; state.review = false;
+      state.order = shuffle(DATA.slice());
+      state.catOrder = {};
+      build();
+    };
+
+    build();
+  })();
+  </script>
 </section>
-
-<style>
-#flipGrid .fcard{perspective:1000px;cursor:pointer;height:230px}
-#flipGrid .fcard .inner{position:relative;width:100%;height:100%;transition:transform .65s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
-#flipGrid .fcard.flipped .inner{transform:rotateY(180deg)}
-#flipGrid .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:14px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.2)}
-#flipGrid .front{background:linear-gradient(135deg,#232526,#414345);color:#fff;border:2px solid #5f5fae}
-#flipGrid .front .catpill{position:absolute;top:10px;left:12px;font-size:.7rem;background:rgba(255,255,255,.15);padding:3px 8px;border-radius:999px;font-weight:700}
-#flipGrid .front .q{font-size:1.02rem;font-weight:700;line-height:1.55}
-#flipGrid .front .hint{position:absolute;bottom:10px;right:12px;font-size:.72rem;color:#cfd8dc}
-#flipGrid .back{transform:rotateY(180deg);background:linear-gradient(135deg,#0d3b36,#0f5a52);color:#eafff7;border:2px solid #4caf50}
-#flipGrid .back .a{font-size:.92rem;line-height:1.7;overflow:auto}
-#flipGrid .fcard.known .inner{box-shadow:0 0 0 3px #4caf50 inset}
-#flipGrid .catbtn{background:#223547;color:#fff;border:1px solid #37506b;padding:6px 12px;border-radius:999px;font-size:.8rem;cursor:pointer;font-family:inherit}
-#flipGrid .catbtn.on{background:#4caf50;border-color:#4caf50}
-@media(max-width:520px){#flipGrid{grid-template-columns:1fr}}
-</style>
-
-<script>
-(function(){
-  var DATA = [
-    // ICT Basics
-    ["මූලික", "දත්ත (Data) යනු කුමක්ද?", "අමු, නොසැකසූ කරුණු"],
-    ["මූලික", "තොරතුරු (Information) යනු?", "අර්ථවත් ලෙස සැකසූ දත්ත"],
-    ["මූලික", "දැනුම (Knowledge) යනු?", "තොරතුරු + අත්දැකීම් + අවබෝධය"],
-    ["මූලික", "ICT පද්ධති සංරචක 5?", "දෘඩාංග, මෘදුකාංග, දත්ත, සන්නිවේදනය, මිනිසුන්"],
-    ["මූලික", "පද්ධති ආදාන→සැකසීම→…", "ප්‍රතිදාන → ප්‍රතිපෝෂණ"],
-    ["මූලික", "Digital Divide යනු?", "තාක්ෂණ ප්‍රවේශයේ අසමානතාව"],
-    ["මූලික", "Software Piracy?", "අනුමැතිය නැතිව මෘදුකාංග පිටපත් කිරීම"],
-    ["මූලික", "Cybercrime එකක්?", "Hacking, phishing, ransomware, identity theft"],
-    ["මූලික", "Smart Farming කියන්නේ?", "IoT + sensors මගින් කෘෂිකර්මය"],
-    ["මූලික", "තොරතුරු ගුණාත්මක ලක්ෂණ 3?", "නිරවද්‍ය, සම්පූර්ණ, කාලීන"],
-    // Computer Systems
-    ["පරිගණක", "Von Neumann සංරචක 4?", "මතකය, ALU, පාලන ඒකකය, I/O"],
-    ["පරිගණක", "Stored-program concept?", "උපදේශ සහ දත්ත එකම මතකයේ"],
-    ["පරිගණක", "Fetch-Decode-Execute අනුපිළිවෙල?", "Fetch → Decode → Execute"],
-    ["පරිගණක", "IR (Instruction Register) කරන දේ?", "දැන් ඇති උපදේශය තබා ගැනීම"],
-    ["පරිගණක", "PC (Program Counter)?", "ඊළඟ උපදේශයේ ලිපිනය"],
-    ["පරිගණක", "ALU කරන දේ?", "ගණිත + තර්ක මෙහෙයුම් (add, AND, OR)"],
-    ["පරිගණක", "Control Unit කාර්යය?", "උපදේශ විග්‍රහය + පාලනය"],
-    ["පරිගණක", "වෙනස් වූ විට දත්ත මැකෙන මතකය?", "RAM (volatile)"],
-    ["පරිගණක", "Cache කාර්යය?", "CPU–RAM වේග පරතරය අඩු කරයි"],
-    ["පරිගණක", "1 GB = ?", "1024 MB"],
-    ["පරිගණක", "Memory hierarchy අනුපිළිවෙල?", "Registers→Cache→RAM→ROM→Secondary"],
-    ["පරිගණක", "4th generation තාක්ෂණය?", "Microprocessor (VLSI)"],
-    ["පරිගණක", "HDD vs SSD — එක් වෙනසක්?", "HDD චුම්බක තැටි, SSD ෆ්ලෑෂ් — SSD වේගවත්"],
-    // Data Representation
-    ["සංඛ්‍යා", "10110₂ දශම?", "22"],
-    ["සංඛ්‍යා", "A3₁₆ ද්විමය?", "10100011"],
-    ["සංඛ්‍යා", "−5 (8-bit 2's complement)?", "11111011"],
-    ["සංඛ්‍යා", "8-bit 2's range?", "−128 … +127"],
-    ["සංඛ්‍යා", "ASCII අක්ෂර සඳහා බිට්?", "7 (128) / Extended 8"],
-    ["සංඛ්‍යා", "Unicode කාර්යය?", "බහු භාෂා අක්ෂර (සිංහල)"],
-    ["සංඛ්‍යා", "1 Byte = ?", "8 bits"],
-    ["සංඛ්‍යා", "1010.11₂ දශම?", "10.75"],
-    ["සංඛ්‍යා", "Hex A = දශම?", "10"],
-    ["සංඛ්‍යා", "දශම 22 ද්විමය?", "10110"],
-    // Digital Logic
-    ["තර්ක", "NAND/NOR ද්වාර හඳුන්වන්නේ?", "සර්වජන (Universal)"],
-    ["තර්ක", "(A·B)′ = ?", "A′ + B′ (De Morgan)"],
-    ["තර්ක", "XOR ප්‍රතිදාන 1 වන්නේ?", "ආදාන දෙක වෙනස් විට"],
-    ["තර්ක", "Half Adder Sum / Carry?", "Sum = A⊕B, Carry = A·B"],
-    ["තර්ක", "Full Adder Sum?", "A ⊕ B ⊕ Cin"],
-    ["තර්ක", "SR flip-flop invalid?", "S=1, R=1"],
-    ["තර්ක", "JK flip-flop J=K=1?", "Toggle"],
-    ["තර්ක", "Combinational පිළිතුරක්?", "A dder, MUX, decoder"],
-    ["තර්ක", "K-map කරන්නේ?", "බූලීය ප්‍රකාශනය සරල කිරීම"],
-    // OS
-    ["OS", "Ready→Running?", "CPU ලබා දීම"],
-    ["OS", "Running→Waiting?", "I/O ඉල්ලීම"],
-    ["OS", "FCFS = ?", "පැමිණීමේ අනුපිළිවෙලට"],
-    ["OS", "SJF = ?", "කෙටිම burst — අවම සාමාන්‍ය පොරොත්තු"],
-    ["OS", "Waiting formula?", "Turnaround − Burst"],
-    ["OS", "Paging ප්‍රධාන විසඳුම?", "මතක ඛණ්ඩනය අඩු කිරීම"],
-    ["OS", "Virtual Memory?", "RAM ට වඩා විශාල — disk swap"],
-    ["OS", "OS කාර්යයන් 3?", "Process, Memory, File management"],
-    ["OS", "absolute vs relative path?", "Root සිට vs වත්මන් නාමාවලියේ"],
-    // Networking
-    ["ජාල", "OSI 7th layer?", "Application"],
-    ["ජාල", "Routing සිදුවන්නේ?", "Network (Layer 3)"],
-    ["ජාල", "MAC address — ස්තරය?", "Data Link"],
-    ["ජාල", "TCP/IP Application maps OSI?", "Session+Presentation+Application"],
-    ["ජාල", "/26 usable hosts?", "62"],
-    ["ජාල", "Email යැවීමට?", "SMTP"],
-    ["ජාල", "Email ලැබීමට?", "POP3 / IMAP"],
-    ["ජාල", "Router vs Switch වෙනස?", "Router=IP, Switch=MAC"],
-    ["ජාල", "Private IP?", "10.x, 172.16–31.x, 192.168.x"],
-    ["ජාල", "DHCP කරන්නේ?", "ස්වයංක්‍රීය IP ලබා දීම"],
-    // System Analysis
-    ["සිස්ටම්", "DFD process symbol?", "රවුම"],
-    ["සිස්ටම්", "DFD data store symbol?", "සමාන්තර රේඛා දෙකක්"],
-    ["සිස්ටම්", "SDLC පළමු අදියර?", "Planning"],
-    ["සිස්ටම්", "TPS?", "දෛනික ගනුදෙනු සැකසීම (POS)"],
-    ["සිස්ටම්", "MIS?", "කළමනාකරුවන්ට වාර්තා"],
-    ["සිස්ටම්", "DSS?", "තීරණ/what-if"],
-    ["සිස්ටම්", "EIS/ESS?", "ඉහළ උපාය / dashboard"],
-    ["සිස්ටම්", "Technical feasibility?", "දෘඩ/මෘදු/මිනිස් ධාරිතාව"],
-    ["සිස්ටම්", "Waterfall ලක්ෂණය?", "අදියර අනුපිළිවෙල, අපහසු වෙනස්කම්"],
-    ["සිස්ටම්", "Agile ලක්ෂණය?", "කුඩා කොටස්, නිතර ප්‍රතිපෝෂණ"],
-    ["සිස්ටම්", "Parallel deployment?", "පැරණි+නව දෙකම — අඩු අවදානම"],
-    // DBMS
-    ["DBMS", "Primary Key ලක්ෂණය?", "අනන්‍ය + NOT NULL"],
-    ["DBMS", "Foreign Key?", "වෙනත් වගුවේ PK — යොමු අඛණ්ඩතාව"],
-    ["DBMS", "M:N සඳහා අවශ්‍ය?", "Junction/Enrollment table"],
-    ["DBMS", "1NF?", "පරමාණුක අගයන්"],
-    ["DBMS", "2NF?", "අංශ යැපීම් නැත"],
-    ["DBMS", "3NF?", "අනුයාත යැපීම් නැත"],
-    ["DBMS", "SELECT ... GROUP BY — ෆිල්ටරය?", "HAVING"],
-    ["DBMS", "පේළියක් එකතු කිරීමේ SQL?", "INSERT INTO ... VALUES"],
-    ["DBMS", "වගු දෙකක් සම්බන්ධ කිරීම?", "JOIN"],
-    ["DBMS", "Row = ? Column = ?", "tuple / attribute"],
-    // Python
-    ["Python", "nums=[3,1,5]; nums[0]=?", "3"],
-    ["Python", "list ලක්ෂණය?", "ordered + mutable"],
-    ["Python", "dict ලක්ෂණය?", "key→value pairs"],
-    ["Python", "ශ්‍රිතය define කිරීම?", "def name(...):"],
-    ["Python", "file කියවීමට open mode?", "'r'"],
-    ["Python", "runtime error catch?", "try / except"],
-    ["Python", "OOP class→?", "object (instance)"],
-    ["Python", "Encapsulation?", "දත්ත + ක්‍රම එකට (private data)"],
-    ["Python", "Pseudocode?", "ඇල්ගොරිතමයේ පාඨමය විස්තරය"],
-    ["Python", "Flowchart decision symbol?", "Diamond"],
-    // Web
-    ["වෙබ්", "Semantic tags 5?", "header, nav, main, section, article (footer)"],
-    ["වෙබ්", "Form data යැවීමට?", "method=\"POST\""],
-    ["වෙබ්", "PHP දත්ත ලබාගන්නේ?", "$_POST['name']"],
-    ["වෙබ්", "Client–server?", "Browser request → server process → response"],
-    ["වෙබ්", "CSS box model?", "content→padding→border→margin"],
-    ["වෙබ්", "Responsive media query?", "@media (max-width:600px)"],
-    ["වෙබ්", "DB query PHP?", "mysqli_query($conn, sql)"],
-    ["වෙබ්", "HTTPS/SSL?", "සම්ප්‍රේෂණය ආරක්ෂිත කරයි"],
-    // IoT/Trends
-    ["IoT", "Sensor කරන දේ?", "පරිසරයෙන් දත්ත ලබා ගැනීම"],
-    ["IoT", "Actuator උදා?", "LED, servo, relay"],
-    ["IoT", "IoT flow?", "Sensor→MCU→Actuator→Network→Cloud"],
-    ["IoT", "B2B?", "ව්‍යාපාර→ව්‍යාපාර"],
-    ["IoT", "B2C?", "ව්‍යාපාර→පාරිභෝගික"],
-    ["IoT", "G2C?", "රාජ්‍ය→පුරවැසියා"],
-    ["IoT", "Blockchain?", "විමධ්‍යගත, වෙනස් නොකළ හැකි ledger"],
-    ["IoT", "Big Data 3V?", "Volume, Velocity, Variety"],
-    ["IoT", "Cloud IaaS/PaaS/SaaS?", "Infrastructure/Platform/Software"],
-    ["IoT", "Machine Learning?", "දත්ත වලින් ඉගෙනීම"],
-    ["IoT", "VR vs AR?", "VR=අතථ්‍යය; AR=සැබෑ ලෝකයට ඩිජිටල්"],
-    ["IoT", "Firewall කරන දේ?", "traffic පෙරීම/ආරක්ෂාව"],
-    ["IoT", "Phishing?", "ව්‍යාජ ඊමේල්/සයිට් මගින් දත්ත සොරකම"]
-  ];
-
-  var cats = Array.from(new Set(DATA.map(function(c){return c[0];})));
-  var state = {filter:"සියල්ල", known:{} };
-  var grid = document.getElementById("flipGrid");
-  var bar = document.getElementById("flipBar");
-  var score = document.getElementById("flipScore");
-  var done = document.getElementById("flipDone");
-  var catsBox = document.getElementById("flipCats");
-
-  function makeCatBtns(){
-    var all=["සියල්ල"].concat(cats);
-    catsBox.innerHTML = all.map(function(c){
-      return '<button class="catbtn'+(state.filter===c?' on':'')+'" data-cat="'+c+'">'+c+'</button>';
-    }).join("");
-    catsBox.querySelectorAll(".catbtn").forEach(function(b){
-      b.onclick=function(){ state.filter=b.getAttribute("data-cat"); build(); makeCatBtns(); };
-    });
-  }
-
-  function build(){
-    var list = DATA.filter(function(c){ return state.filter==="සියල්ල" || c[0]===state.filter; });
-    if(state.filter==="සියල්ල"){ list = list.slice(); shuffle(list); }
-    grid.innerHTML = list.map(function(c,i){
-      var known = state.known[c[1]+c[2]] ? " known" : "";
-      return '<div class="fcard'+known+'">'+
-        '<div class="inner">'+
-          '<div class="face front"><span class="catpill">'+c[0]+'</span><div class="q">'+c[1]+'</div><span class="hint">👆 ඔබන්න</span></div>'+
-          '<div class="face back"><div class="a">🎉 <b>'+c[2]+'</b></div></div>'+
-        '</div></div>';
-    }).join("");
-    grid.querySelectorAll(".fcard").forEach(function(card, idx){
-      var item = list[idx];
-      card.onclick=function(e){
-        card.classList.toggle("flipped");
-      };
-      var btn = document.createElement("button");
-      btn.className="btn small";
-      btn.style.cssText="position:absolute;bottom:8px;left:8px;background:#4caf50";
-      btn.textContent="✅ දන්නවා";
-      btn.onclick=function(ev){
-        ev.stopPropagation();
-        if(item){ state.known[item[1]+item[2]]=true; card.classList.add("known"); card.classList.add("flipped"); update(); }
-      };
-      // attach button to back face
-      var back = card.querySelector(".back");
-      back.style.position="relative";
-      back.appendChild(btn);
-    });
-    update();
-  }
-
-  function shuffle(a){
-    for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
-    return a;
-  }
-
-  function update(){
-    var total = DATA.length;
-    var knownCount = Object.keys(state.known).length;
-    score.textContent = knownCount+" / "+total;
-    bar.style.width = ((knownCount/total)*100)+"%";
-    done.style.display = knownCount===total ? "block" : "none";
-    var fcards = grid.querySelectorAll(".fcard");
-    fcards.forEach(function(c){ c.style.opacity = c.classList.contains("known") ? .45 : 1; });
-  }
-
-  document.getElementById("flipShuffle").onclick=function(){ build(); };
-  document.getElementById("flipReset").onclick=function(){ state.known={}; build(); };
-
-  makeCatBtns();
-  build();
-})();
-</script>
-
 <footer>
   <p>A/L ICT 2026 — <b>අනාවැකි ප්‍රශ්නපත්‍රය + කෙටි සටහන්</b> | සියලු මාධ්‍ය (mobile/tablet/desktop/print) සඳහා.</p>
   <p>සම්පාදිතය: පසුගිය විභාග පත්‍රවල රටාව + NIE විෂය නිර්දේශය මත පදනම්ව. සාර්ථකත්වයට සුබ පැතුම්! 🚀</p>

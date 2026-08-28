@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AL ICT 2026 - Programming & Code MCQ Master (200+)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0d7377;--teal2:#0a5a5e;--green:#36a15b;--amber:#e6a817;--red:#d64545;--bg:#f4f7f9;--card:#fff;--ink:#1b2b33;--line:#dfe8ee;--dark:#0e3336}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Noto Sans Sinhala","Nirmala UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
+header{background:linear-gradient(135deg,#0e3336,#0d7377,#12a0a4);color:#fff;padding:24px 14px;text-align:center}
+header h1{margin:.1em 0;font-size:clamp(1.3rem,4vw,2.2rem)}
+header p{max-width:950px;margin:.5em auto;color:#e2f4f5;font-size:clamp(.9rem,2.4vw,1.05rem)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:.85rem}
+nav{position:sticky;top:0;z-index:50;background:#083033;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+nav a{display:inline-block;color:#dff3f4;padding:12px 14px;font-size:.92rem;text-decoration:none;border-bottom:3px solid transparent}
+nav a:hover,nav a.active{color:#fff;border-bottom-color:#5fdc9a;background:rgba(255,255,255,.07)}
+main{max-width:1150px;margin:0 auto;padding:20px 14px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:20px 18px;box-shadow:0 4px 16px rgba(14,51,54,.06)}
+h2{color:var(--dark);font-size:clamp(1.15rem,3vw,1.6rem);margin:.1em 0 .6em;border-left:6px solid var(--teal);padding-left:12px}
+h3{color:var(--teal);margin:1em 0 .4em}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tab{background:#eef3f5;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:600;color:var(--dark)}
+.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
+.stat{background:#f6fbfc;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.stat b{display:block;font-size:1.4rem;color:var(--teal)}
+.mcq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:680px){.mcq{grid-template-columns:1fr}}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;position:relative}
+.qcard .num{color:var(--red);font-weight:800}
+.qcard .cat{position:absolute;top:10px;right:12px;background:#eef6f7;border:1px solid #c6e5e7;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;color:var(--teal2)}
+.qcard .q{font-weight:700;margin:.3em 0}
+.qcard code,pre.mono{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace}
+pre.mono{background:#0e2b2e;color:#d8f5f5;padding:12px;border-radius:10px;overflow-x:auto;font-size:.86rem;line-height:1.5;margin:.6em 0}
+.qcard .opt{display:block;padding:4px 6px;margin:2px 0;border-radius:8px;border:1px solid transparent;cursor:pointer}
+.qcard .opt:hover{background:#f0f7f9}
+.qcard .opt.sel{background:#e7f6ff;border-color:#40c4ff}
+.qcard .opt.wrong{background:#ffe7e7;border-color:#ff5252}
+.qcard .opt.right{background:#e7fbe9;border-color:#4caf50}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:none;padding:7px 13px;border-radius:8px;font-family:inherit;font-size:.88rem;cursor:pointer;margin-top:6px;font-weight:600}
+.btn:hover{background:var(--teal2)}
+.btn.small{padding:5px 10px;font-size:.8rem}
+.answer{display:none;background:#eef9f1;border:1px dashed #9fd6b1;border-radius:8px;padding:8px 12px;margin-top:8px;animation:fadeIn .3s}
+.answer.show{display:block}
+.answer b{color:var(--dark)}
+@keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.empty{color:#5c6f7a;font-style:italic;padding:20px;text-align:center}
+.keytable{width:100%;border-collapse:collapse;font-size:.9rem}
+.keytable th,.keytable td{border:1px solid var(--line);padding:6px 8px;text-align:left}
+.keytable th{background:#eef6f7}
+@media print{body{background:#fff}nav{display:none}.mcq{grid-template-columns:1fr 1fr}.answer.show{display:block}}
+footer{background:#083033;color:#cfeff0;text-align:center;padding:20px 14px;font-size:.9rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>💻 Programming & Code MCQ Master — A/L ICT 2026</h1>
+  <p>HTML · CSS · Python · SQL · PHP · JavaScript · IoT (C++/Arduino) · 2026 අනාවැකි — <b>200+ ප්‍රශ්න</b>, කේත සහිත, පසුගිය පත්‍රවල රටාව + අනුමාන. එක් එක් ප්‍රශ්නයට පිළිතුරු බොත්තමක් ඇත.</p>
+  <div class="badges"><span class="badge">HTML 25</span><span class="badge">CSS 25</span><span class="badge">Python 35</span><span class="badge">SQL 30</span><span class="badge">PHP 20</span><span class="badge">JavaScript 15</span><span class="badge">IoT 25</span><span class="badge">2026 අනාවැකි 25</span></div>
+</header>
+<nav>
+  <a href="#all">📋 සියල්ල</a>
+  <a href="#pred">🔮 2026 අනාවැකි</a>
+  <a href="#html">🌐 HTML</a>
+  <a href="#css">🎨 CSS</a>
+  <a href="#py">🐍 Python</a>
+  <a href="#sql">🗄️ SQL</a>
+  <a href="#php">🐘 PHP</a>
+  <a href="#js">⚡ JavaScript</a>
+  <a href="#iot">🔌 IoT</a>
+</nav>
+<main>
+<section id="all">
+  <h2>💻 Programming & Code MCQ Master</h2>
+  <div class="stats" id="stats"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="warn" style="background:#fff8e6;border-left:5px solid var(--amber);padding:10px 14px;border-radius:8px;margin-bottom:12px">
+    💡 <b>ක්‍රීඩා ක්‍රමය:</b> ඔබ කැමති උත්තරයක් click කරන්න → <b>පිළිතුර</b> button එක ඔබන්න. හරි/වැරදි වර්ණය ඔබට පෙන්වයි. පහළ <b>ශීඝ්‍ර පිළිතුරු පත්‍රය</b> ඇත.
+  </div>
+  <div class="mcq" id="grid"></div>
+  <div id="empty" class="empty" style="display:none">මෙම කාණ්ඩයේ ප්‍රශ්න නැත.</div>
+</section>
+
+<section id="key">
+  <h2>🔑 ශීඝ්‍ර පිළිතුරු පත්‍රය (Answer Key)</h2>
+  <div id="keywrap"></div>
+</section>
+</main>
+<footer>
+  💻 Programming & Code MCQ Master — A/L ICT 2026 | පසුගිය විභාග රටාව + අනුමාන ප්‍රශ්න. ගොඩනැගූයේ අනාවැකි ආකෘති පත්‍රයක් ලෙසයි — නිල පත්‍රයක් නොවේ.
+</footer>
+<script>
+var DATA = [
+  // ============ PREDICTED 2026 ============
+  ["අනාවැකි","Python file එකක ඇති පේළි එකින් එක කියවීමට භාවිත කරන loop එක?","for line in f: print(line.strip())","for i in range(len(f))","while line in f","while True: f.readline()",0],
+  ["අනාවැකි","HTML5 form එකක email නිවැරදි දැයි server එකට යැවීමට පෙර browser එකේදී check කරන input type එක?","type=\"email\"","type=\"text\"","type=\"password\"","type=\"number\"",0],
+  ["අනාවැකි","PHP එකක login form එකකින් username ලබාගන්නේ?","$_POST['username']","$_GET['username']","$POST['username']","$_SESSION['username']",0],
+  ["අනාවැකි","SQL: එක් එක් දෙපාර්තමේන්තුවේ සේවක ගණන ලබාගන්නා විධානය?","SELECT dept, COUNT(*) FROM emp GROUP BY dept","SELECT COUNT(*) FROM emp","SELECT dept FROM emp","SELECT dept, SUM(*) FROM emp GROUP BY dept",0],
+  ["අනාවැකි","CSS: mobile උපාංග සඳහා වෙනස් style එකක් යෙදීමට?","@media (max-width: 600px) { ... }","@import mobile","@viewport","@screen",0],
+  ["අනාවැකි","Python: nums list එකෙන් 50ට වඩා වැඩි අගයන් පමණක් එකතු කිරීමට?","sum(n for n in nums if n > 50)","sum(nums)","sum(n for n in nums if n < 50)","max(nums)",0],
+  ["අනාවැකි","IoT Arduino: pin 13 high කිරීමට?","digitalWrite(13, HIGH)","pinMode(13, HIGH)","analogWrite(13, HIGH)","digitalRead(13)",0],
+  ["අනාවැකි","SQL: ලකුණු 60–80 අතර ශිෂ්‍යයින් තෝරන්න?","SELECT * FROM student WHERE marks BETWEEN 60 AND 80","SELECT * FROM student WHERE marks > 60 OR < 80","SELECT * FROM student WHERE marks IN 60-80","SELECT * FROM student WHERE marks = 60 AND 80",0],
+  ["අනාවැකි","PHP: MySQL එකට සම්බන්ධ වන ශ්‍රිතය?","mysqli_connect(\"localhost\",\"root\",\"\",\"db\")","mysql_connect(\"db\")","conn(\"db\")","db_connect(\"db\")",0],
+  ["අනාවැකි","Python: hash table වැනි key-value ගබඩා කිරීමට?","d = {\"name\":\"Kasun\"}","d = [\"name\",\"Kasun\"]","d = (\"name\",\"Kasun\")","d = {\"name\",\"Kasun\"}",0],
+  ["අනාවැකි","IoT: සංවේදකයකින් ලබාගත් අගයක් ඇනලොග් pin එකකින් කියවීමට?","analogRead(A0)","digitalRead(A0)","analogWrite(A0)","read(A0)",0],
+  ["අනාවැකි","HTML: form data POST method එකෙන් යැවීමට?","<form action=\"process.php\" method=\"post\">","<form action=\"post\" method=\"process.php\">","<form method=\"get\" action=\"process.php\">","<form action=\"process.php\">",0],
+  ["අනාවැකි","SQL: ලකුණු 50ට වඩා ඇති සේවකයින්ගේ නම ORDER BY name?","SELECT name FROM emp WHERE salary > 50000 ORDER BY name","SELECT name FROM emp ORDER BY name WHERE salary > 50000","SELECT name FROM emp WHERE salary > 50000 GROUP BY name","SELECT DISTINCT name FROM emp",0],
+  ["අනාවැකි","Python: try block එකේ අසාර්ථකවීමක් ඇතිවිට අල්ලා ගන්නේ?","except ValueError:","catch ValueError:","finally ValueError:","error ValueError:",0],
+  ["අනාවැකි","CSS: අකුරු ඝන (bold) කිරීමට?","font-weight: bold;","text-bold: true;","font-style: bold;","font-size: bold;",0],
+  ["අනාවැකි","PHP: පිටුවක සැසියක් ආරම්භ කරන statement එක?","session_start();","session();","start_session();","$_SESSION();",0],
+  ["අනාවැකි","HTML: image එකක් පෙන්වීමට?","<img src=\"logo.png\" alt=\"logo\">","<image src=\"logo.png\">","<img href=\"logo.png\">","<picture src=\"logo.png\">",0],
+  ["අනාවැකි","SQL: emp table එකේ salary column එක 5000 වැඩි කිරීමට?","UPDATE emp SET salary = salary + 5000","UPDATE emp ADD salary += 5000","ALTER emp SET salary + 5000","UPDATE salary = salary + 5000",0],
+  ["අනාවැකි","Python: ශ්‍රිතයක් නිර්මාණය කිරීමේ වචනය?","def","function","return","define",0],
+  ["අනාවැකි","IoT: Arduino sketch එකේ ආරම්භක සැකසුම් සිදුකරන ශ්‍රිතය?","setup()","loop()","init()","start()",0],
+  ["අනාවැකි","SQL: අනන්‍ය නගර ලැයිස්තුව ලබාගැනීමට?","SELECT DISTINCT city FROM student","SELECT city FROM student DISTINCT","SELECT UNIQUE city FROM student","SELECT city UNIQUE FROM student",0],
+  ["අනාවැකි","PHP: invalid input නිසා SQL attack වැළැක්වීමට හොඳම ක්‍රමය?","prepared statements / mysqli_real_escape_string","echo input","CONCAT input","just use GET",0],
+  ["අනාවැකි","CSS: පෙට්ටියක් තුළ අන්තර්ගතයෙන් පිටත දුර?","padding","margin","border","content",0],
+  ["අනාවැකි","Python: list එකක නිවැරදි syntax?","x = [1, 2, 3]","x = (1, 2, 3)","x = {1, 2, 3}","x = <1, 2, 3>",0],
+  ["අනාවැකි","IoT: pinMode(13, OUTPUT) කරන්නේ?","pin 13 output කිරීමට","pin 13 input කිරීමට","pin 13 read කිරීමට","pin 13 interrupt කිරීමට",0],
+  // ============ HTML ============
+  ["HTML","Hyperlink එකක් නිර්මාණය කරන tag එක?","<a href=\"...\">link</a>","<link>link</link>","<href>link</href>","<a>link</a>",3],
+  ["HTML","ඡේදයක් නිර්මාණය කරන tag එක?","<p>","<para>","<text>","<line>",0],
+  ["HTML","ලොකුම ශීර්ෂකය සඳහා tag එක?","<h1>","<h6>","<head>","<title>",0],
+  ["HTML","HTML5 semantic tag එකක් නොවන්නේ?","<table>","<header>","<nav>","<article>",0],
+  ["HTML","Image එකක් ඇතුළු කිරීමට?","<img src=\"x.jpg\" alt=\"x\">","<image src=\"x.jpg\">","<img href=\"x.jpg\">","<picture src=\"x.jpg\">",0],
+  ["HTML","Table row එකක් නිර්මාණය කරන tag එක?","<tr>","<td>","<th>","<table>",0],
+  ["HTML","Form field එකක් හඳුනාගැනීමට භාවිත කරන attribute එක?","name","action","method","value",0],
+  ["HTML","දත්ත URL එකේ නොපෙන්වා යැවීමට method එක?","POST","GET","PUT","HEAD",0],
+  ["HTML","Unordered list (bullet) සඳහා?","<ul>","<ol>","<li>","<list>",0],
+  ["HTML","Radio button එකක් සඳහා input type එක?","radio","checkbox","text","button",0],
+  ["HTML","එක පේළියකට line break?","<br>","<hr>","<lb>","<break>",0],
+  ["HTML","Video එකක් embed කිරීමට?","<video controls>...</video>","<video src=\"...\"></video>","<media>video</media>","<movie>...</movie>",1],
+  ["HTML","Form එකක් නිර්මාණය කරන tag එක?","<form>","<input>","<action>","<submit>",0],
+  ["HTML","Dropdown list එකක් සඳහා?","<select>","<dropdown>","<option-list>","<combo>",0],
+  ["HTML","Single-line text input එකක් සඳහා?","<input type=\"text\">","<input type=\"line\">","<text>","<input type=\"single\">",0],
+  ["HTML","Form data යැවීමේ URL නියම කරන attribute එක?","action","method","name","target",0],
+  ["HTML","Navigation links සඳහා HTML5 semantic tag එක?","<nav>","<menu>","<links>","<ul>",0],
+  ["HTML","අන්තර්ගතයක කොටසක් නිරූපණය කරන semantic tag එක?","<section>","<div>","<span>","<p>",0],
+  ["HTML","පතුලේ (footer) අන්තර්ගතය සඳහා?","<footer>","<bottom>","<end>","<foot>",0],
+  ["HTML","Horizontal line එකක් ඇඳීමට?","<hr>","<br>","<line>","<rule>",0],
+  ["HTML","Checkbox කාණ්ඩයක් එකම name එකට එකතු කරන attribute එක?","name","id","value","type",0],
+  ["HTML","Image එක පෙන්විය නොහැකි විට පෙන්වන විකල්ප පෙළ ලබා දෙන attribute එක?","alt","title","src","description",0],
+  ["HTML","Table header cell එක?","<th>","<td>","<tr>","<thead>",0],
+  ["HTML","HTML doc හි මුල්ම tag එක?","<html>","<body>","<head>","<doctype>",0],
+  ["HTML","අකුරු ඝන (bold) කිරීමට?","<b>","<strong>","<bold>","<a>",1],
+  ["HTML","Input එකක URL ඔට්ටු දැමීමට?","type=\"url\"","type=\"link\"","type=\"http\"","type=\"site\"",0],
+  // ============ CSS ============
+  ["CSS","h1 { color: red; } — මෙහි \"color\" යනු?","property","value","selector","declaration",0],
+  ["CSS","class \"box\" සියල්ල තෝරාගන්නා selector එක?",".box","#box","box","*box",0],
+  ["CSS","id \"main\" තෝරාගන්නා selector එක?","#main",".main","main","*main",0],
+  ["CSS","පසුබිම් වර්ණය වෙනස් කරන property එක?","background-color","color","font-color","bg",0],
+  ["CSS","පෙළ වර්ණය වෙනස් කරන property එක?","color","text-color","font-color","background",0],
+  ["CSS","border එක ඇතුළත දුර (space)?","padding","margin","border","gap",0],
+  ["CSS","border එක පිටත දුර?","margin","padding","border","offset",0],
+  ["CSS","border thickness?","border-width: 2px;","border-size: 2px;","border-height: 2px;","border-padding: 2px;",0],
+  ["CSS","relative unit එකක්?","em","px","pt","cm",0],
+  ["CSS","අකුරු ප්‍රමාණය වෙනස් කිරීමට?","font-size","font-weight","text-size","font-style",0],
+  ["CSS","display:block; කරන්නේ?","block element ලෙස","inline element ලෙස","flex","grid",0],
+  ["CSS","අකුරු ඝන කිරීමට?","font-weight: bold;","font-bold: true;","text-thick: 1;","font-size: bold;",0],
+  ["CSS","element width නියම කිරීමට?","width: 300px;","breadth: 300px;","size: 300px;","height: 300px;",0],
+  ["CSS","මොබයිල් width 600px ට අඩු විට style?","@media (max-width:600px){...}","@mobile","@screen(600)","@viewport",0],
+  ["CSS","රවුම් කොන් සඳහා?","border-radius","corner-style","round-corner","radius",0],
+  ["CSS","element එක left float කිරීමට?","float: left;","align: left;","position: left;","flow: left;",0],
+  ["CSS","Box model order එක?","content → padding → border → margin","margin → border → padding → content","content → margin → padding → border","padding → content → border → margin",0],
+  ["CSS","ID selector specificity?","#main",".main","main p","*",0],
+  ["CSS","එකම file එකේ CSS ඇතුළු කිරීමට?","<style>...</style>","<css>...</css>","<script>...<\/script>","<link>",0],
+  ["CSS","පේළි අතර දුර (line spacing)?","line-height","letter-spacing","word-spacing","paragraph-spacing",0],
+  ["CSS","display:none; vs visibility:hidden;","display:none removes space, visibility keeps space","both same","display none keeps space","visibility removes space",0],
+  ["CSS","flex container එකක් සෑදීමට?","display: flex;","display: box;","align: flex;","float: flex;",0],
+  ["CSS","image එක 100% width?","width: 100%;","max: 100%;","image-width: 100%;","height: 100%;",0],
+  ["CSS","පෙළ alignment?","text-align","align-text","font-align","paragraph-align",0],
+  ["CSS","element එක center කිරීමට මූලික?","margin: 0 auto;","padding: 0 auto;","border: 0 auto;","align: 0 auto;",0],
+  // ============ Python ============
+  ["Python","print(2 ** 3); ප්‍රතිදානය?","8","6","9","23",0],
+  ["Python","print(17 % 5); ප්‍රතිදානය?","2","3","12","85",0],
+  ["Python","print(10 // 3); ප්‍රතිදානය?","3","3.33","1","4",0],
+  ["Python","x=[1,2,3]; print(x[2]); ප්‍රතිදානය?","3","2","1","Error",0],
+  ["Python","x=5.0; type(x)?","float","int","str","bool",0],
+  ["Python","len(\"Python\") ප්‍රතිදානය?","6","5","7","4",0],
+  ["Python","age=int(input()) — input() returns?","string","int","float","list",0],
+  ["Python","ශ්‍රිතය නිර්වචනය කරන keyword එක?","def","function","void","return",0],
+  ["Python","Tuple immutable?","True","False","depends","error",0],
+  ["Python","d={'a':1}; d['b']=2; print(d)?","{'a':1,'b':2}","{'a':1}","error","{'a':1,'b':2,2}",0],
+  ["Python","List එකක අවසානයට element එක් කිරීමට?","append()","add()","push()","insert()",0],
+  ["Python","range(1,5) ලබා දෙන්නේ?","1,2,3,4","1,2,3,4,5","0,1,2,3,4","4,3,2,1",0],
+  ["Python","for i in range(3): print(i) ප්‍රතිදානය?","0 1 2","1 2 3","0 1 2 3","3 2 1",0],
+  ["Python","while True; infinite loop?","yes","no","error when true","runs once",0],
+  ["Python","try/except භාවිතය?","runtime errors හැසිරවීම","functions","loops","comments",0],
+  ["Python","සමානතාවය පරීක්ෂා කරන operator එක?","==", "=","===","=>",0],
+  ["Python","print(\"a\" + \"b\") ප්‍රතිදානය?","ab","a+b","a b","error",0],
+  ["Python","ශ්‍රිතයක් ප්‍රතිඵලය ආපසු ලබා දෙන්නේ?","return","break","continue","print",0],
+  ["Python","Comment ලිවීමට?","#","//","<!--","#--",0],
+  ["Python","f=open('data.txt','r') — mode?","read","write","append","binary",0],
+  ["Python","Append mode?","'a'","'w'","'r'","'x'",0],
+  ["Python","nums=[1,2,3]; nums[0]=9; — list?","mutable","immutable","constant","error",0],
+  ["Python","set([1,2,2]) ප්‍රතිඵලය?","{1,2}","[1,2,2]","{1,2,2}","error",0],
+  ["Python","d={'a':1,'b':2}; list(d.keys())?","['a','b']","[1,2]","{'a','b'}","error",0],
+  ["Python","3 in [1,2,3]?" ,"True","False","error","None",0],
+  ["Python","list එකක අවසානය ඉවත් කිරීමට?","pop()","remove()","clear()","delete()",0],
+  ["Python","list sort() කරන්නේ?","ආරෝහණ","අවරෝහණ","random","කිසිවක්",0],
+  ["Python","isinstance(5,int)?","True","False","error","None",0],
+  ["Python","a,b=1,2; tuple unpacking?","yes","no","syntax error","only set",0],
+  ["Python","print(len('al'))?","2","1","0","error",0],
+  ["Python","if age>=18: print('Adult') — මෙහි else?","else: print('Minor')","elif:","unless:","continue:",0],
+  ["Python","f-string: f\"Name: {name}\" — මෙහි {name}?","විචල්‍ය අගය","literal text","string","f value",0],
+  ["Python","sum([1,2,3])?","6","5","7","error",0],
+  ["Python","max([4,2,9])?","9","4","2","error",0],
+  ["Python","with open(\"a.txt\",\"r\") as f: — ප්‍රතිලාභය?","auto close","faster","no memory","encrypt",0],
+  // ============ SQL ============
+  ["SQL","දත්ත ලබා ගැනීමේ SQL command එක?","SELECT","INSERT","UPDATE","DELETE",0],
+  ["SQL","පේළි පෙරීමට (filter) clause?","WHERE","HAVING","GROUP BY","ORDER BY",0],
+  ["SQL","ගණනය කළ කණ්ඩායම් පෙරීමට clause?","HAVING","WHERE","ORDER BY","FROM",0],
+  ["SQL","වගුවක් නිර්මාණය කිරීමට?","CREATE TABLE","CREATE ROW","INSERT TABLE","NEW TABLE",0],
+  ["SQL","අලුත් පේළියක් එකතු කිරීමට?","INSERT INTO ... VALUES(...)","ADD ROW","SELECT INTO","UPDATE",0],
+  ["SQL","පවතින දත්ත වෙනස් කිරීමට?","UPDATE ... SET ...","ALTER DATA","DELETE SET","CHANGE",0],
+  ["SQL","පේළි මැකීමට?","DELETE FROM ... WHERE ...","DROP ROW","REMOVE FROM","TRUNCATE TABLE",0],
+  ["SQL","පේළි කණ්ඩායම් කිරීමට?","GROUP BY","ORDER BY","WHERE","DISTINCT",0],
+  ["SQL","ප්‍රතිඵල පිළිවෙලට?","ORDER BY","SORT BY","GROUP BY","HAVING",0],
+  ["SQL","Unique & NOT NULL?","PRIMARY KEY","FOREIGN KEY","CANDIDATE KEY","INDEX",0],
+  ["SQL","වෙනත් වගුවේ PK හඳුන්වන අගුව?","FOREIGN KEY","PRIMARY KEY","UNIQUE","COMPOSITE",0],
+  ["SQL","අර්ධ ගැළපීම (pattern) සඳහා?","LIKE 'a%'","= \"a%\"","> 'a%'","IN 'a%'",0],
+  ["SQL","SELECT COUNT(*) — ප්‍රතිඵලය?","row ගණන","sum","average","distinct",0],
+  ["SQL","SELECT AVG(marks) —?","සාමාන්‍යය","එකතුව","ඉහළම","අඩුම",0],
+  ["SQL","ගැළපෙන rows පමණක් join?","INNER JOIN","LEFT JOIN","OUTER JOIN","FULL JOIN",0],
+  ["SQL","Left table සියලු rows, match නැතිව තිබුණත්?","LEFT JOIN","INNER JOIN","RIGHT JOIN","CROSS JOIN",0],
+  ["SQL","අනන්‍ය නගර ලබාගැනීමට?","SELECT DISTINCT city","SELECT city UNIQUE","SELECT city","SELECT only city",0],
+  ["SQL","50,000 ට වඩා salary?","SELECT * FROM emp WHERE salary > 50000","SELECT * FROM emp WHERE salary < 50000","SELECT salary FROM emp","SELECT emp WHERE 50000",0],
+  ["SQL","NULL තහනම්?","NOT NULL","UNIQUE","PRIMARY","required",0],
+  ["SQL","Duplicate අගයන් තහනම්?","UNIQUE","NOT NULL","FOREIGN","DEFAULT",0],
+  ["SQL","Group කිරීමෙන් පසු filter?","HAVING","WHERE","ORDER BY","SELECT",0],
+  ["SQL","වැඩිම salary?","SELECT MAX(salary)","SELECT TOP salary","SELECT HIGHEST","SELECT MAXIMUM",0],
+  ["SQL","වගුව සම්පූර්ණයෙන් මැකීමට?","DROP TABLE","DELETE TABLE","REMOVE TABLE","TRUNCATE ROW",0],
+  ["SQL","වගුවේ ව්‍යුහය වෙනස් කිරීමට?","ALTER TABLE","MODIFY TABLE","CHANGE TABLE","UPDATE TABLE",0],
+  ["SQL","marks 60-80?","BETWEEN 60 AND 80","IN 60,80","FROM 60 TO 80",">=60 <=72",0],
+  ["SQL","Decimal storage type?","DECIMAL","INT","CHAR","TEXT",0],
+  ["SQL","අවසර ලබා දීමට?","GRANT","ALLOW","PERMIT","ACCESS",0],
+  ["SQL","1=1 AND 2=2 — ප්‍රතිඵලය?","true","false","error","null",0],
+  ["SQL","DELETE FROM student WHERE id=5 —?","id 5 පේළිය මැකේ","සියල්ල මැකේ","id 5 වෙනස්","error",0],
+  ["SQL","UPDATE emp SET salary=... WHERE id=1 —?","id 1 පේළිය වෙනස් වේ","සියලුම rows","වගුව මැකේ","error",0],
+  // ============ PHP ============
+  ["PHP","PHP variable එකක් ආරම්භ වන සංකේතය?","$","#","@","&",0],
+  ["PHP","ප්‍රතිදානය ලබා දීමට?","echo","print_r()","printf()","output()",0],
+  ["PHP","POST form data ලබා ගන්නේ?","$_POST['name']","$_GET['name']","POST['name']","$_REQUEST['name']",0],
+  ["PHP","URL query data?","$_GET['id']","$_POST['id']","$_SESSION['id']","$_COOKIE['id']",0],
+  ["PHP","MySQL සම්බන්ධතාවය?","mysqli_connect(host,user,pass,db)","mysql(host,user,db)","connect_db(db)","db_handler()",0],
+  ["PHP","query ක්‍රියාත්මක කිරීමට?","mysqli_query($conn, sql)","query($sql)","run_sql($sql)","mysql_execute($sql)",0],
+  ["PHP","row එකක් fetch කිරීමට?","mysqli_fetch_assoc($result)","fetch_row($result)","fetch_assoc()","get_row()",0],
+  ["PHP","$name = \"John\"; — මෙය?","variable declaration","function","constant","array",0],
+  ["PHP","සැසියක් ආරම්භ කිරීමට?","session_start()","start_session()","session()","$_SESSION()",0],
+  ["PHP","සැසියේ data ගබඩා කරන්නේ?","$_SESSION['user']","$SESSION['user']","session['user']","$_session['user']",0],
+  ["PHP","Cookies ගබඩා කරන්නේ?","$_COOKIE['name']","$_SESSION['name']","$_REQUEST['name']","$_FILE['name']",0],
+  ["PHP","file එකක් include කිරීමට?","include 'file.php';","add 'file.php';","import 'file.php';","load 'file.php';",0],
+  ["PHP","String concatenation operator?","$a . $b","$a + $b","$a & $b","$a concat $b",0],
+  ["PHP","PHP code ඇතුළු වන්නේ?","<?php ... ?>","<script>...<\/script>","<php>...</php>","<% %>",0],
+  ["PHP","header යැවීමට?","header(\"Location: index.php\");","redirect(\"index.php\");","go(\"index.php\");","location(\"index.php\");",0],
+  ["PHP","$x = 12; if($x > 10){ echo \"Big\"; }","Big","Small","nothing","error",0],
+  ["PHP","SQL injection වැළැක්වීමට?","prepared statements","echo","GET","no validation",0],
+  ["PHP","connection වැසීමට?","mysqli_close($conn);","close_conn();","disconnect();","$conn->end();",0],
+  ["PHP","අවම වරක් run වන loop එක?","do-while","for","while","foreach",0],
+  ["PHP","int එක string එකට හරවන function?","strval()","intval()","toString()","float()",0],
+  // ============ JavaScript ============
+  ["JavaScript","විචල්‍යයක් නිවේදනය කිරීමට?","let x = 5;","var x = 5;","def x = 5;","dim x = 5;",1],
+  ["JavaScript","Console එකට output?","console.log()","print()","echo()","log()",0],
+  ["JavaScript","Alert box එකක් පෙන්වීමට?","alert(\"Hi\");","message(\"Hi\");","popup(\"Hi\");","notice(\"Hi\");",0],
+  ["JavaScript","var x=10; x++; ප්‍රතිඵලය?","11","10","12","error",0],
+  ["JavaScript","\"5\" + 3 ප්‍රතිඵලය?","\"53\"","8","\"8\"","NaN",0],
+  ["JavaScript","Click event?","onclick","onpress","onchange","onclicked",0],
+  ["JavaScript","Element එකක් තෝරාගැනීමට?","document.getElementById(\"a\")","get('#a')","find(\"a\")","select(\"a\")",0],
+  ["JavaScript","input එකක් value ලබාගැනීමට?","document.getElementById('a').value","document.getElementById('a').text","document.val('a')","$('a').text",0],
+  ["JavaScript","True/False data type?","boolean","number","string","object",0],
+  ["JavaScript","Strict equality?","=== ","==","=","!=",0],
+  ["JavaScript","Array එකකට add?","push()","append()","add()","insert()",0],
+  ["JavaScript","typeof 5 ප්‍රතිඵලය?","\"number\"","\"int\"","\"float\"","\"bool\"",0],
+  ["JavaScript","Array හරහා iterate?","for (let i=0;i<arr.length;i++)","for i in arr","while arr","loop arr",0],
+  ["JavaScript","Client-side language?","JavaScript","PHP","SQL","HTML",0],
+  ["JavaScript","Function නිර්මාණය සඳහා?","function name(){}","def name(){}","func name(){}","define name(){}",0],
+  // ============ IoT ============
+  ["IoT","Arduino code පදනම් වන භාෂාව?","C++","Java","Python","Assembly",0],
+  ["IoT","ආරම්භයේදී එක් වරක් run වන ශ්‍රිතය?","setup()","loop()","start()","begin()",0],
+  ["IoT","නිරන්තරයෙන් run වන ශ්‍රිතය?","loop()","setup()","main()","repeat()",0],
+  ["IoT","pin mode නියම කිරීමට?","pinMode(pin, OUTPUT)","digitalWrite(pin, OUTPUT)","analogWrite(pin, OUTPUT)","setPin(pin, OUTPUT)",0],
+  ["IoT","digital pin කියවීමට?","digitalRead(pin)","analogRead(pin)","readPin(pin)","getPin(pin)",0],
+  ["IoT","digital output?","digitalWrite(pin, HIGH)","analogWrite(pin, HIGH)","writePin(pin)","setOutput(pin)",0],
+  ["IoT","analog value කියවීමට?","analogRead(pin)","digitalRead(pin)","readAnalog(pin)","getAnalog(pin)",0],
+  ["IoT","HIGH = ?","1","0","-1","1023",0],
+  ["IoT","delay(1000) —?","1000ms pause","1000 loops","1000 cycles","1000 bytes",0],
+  ["IoT","දුර මැනීමට සංවේදකය?","ultrasonic","PIR","DHT11","LDR",0],
+  ["IoT","චලනය හඳුනාගැනීමට?","PIR","ultrasonic","DHT11","temperature",0],
+  ["IoT","උෂ්ණත්වය/ආර්ද්‍රතාවය?","DHT11","PIR","LDR","ultrasonic",0],
+  ["IoT","ආලෝකය ලබා දෙන actuator?","LED","servo","relay","motor",0],
+  ["IoT","කෝණයකින් භ්‍රමණය වන actuator?","servo motor","LED","buzzer","relay",0],
+  ["IoT","analog pin උදා?","A0","13","2","D13",0],
+  ["IoT","random සංඛ්‍යාවක්?","random(min,max)","rand(min,max)","randomize()","newRandom()",0],
+  ["IoT","WiFi සඳහා Arduino library?","WiFi.h","Ethernet.h","Bluetooth.h","Serial.h",0],
+  ["IoT","IoT messaging protocol?","MQTT","HTTP only","FTP","SMTP",0],
+  ["IoT","digitalWrite(13,HIGH) —?","pin 13 high","pin 13 low","pin 13 read","pin 13 off",0],
+  ["IoT","system block: sensor → ?","MCU/Arduino","printer","keyboard","database only",0],
+  ["IoT","IoT දත්ත cloud එකට යැවීමට?","Wi-Fi/MQTT","cable as printer","Bluetooth only","serial only",0],
+  ["IoT","water level / moisture?","soil moisture sensor","servo","relay","LED",0],
+  ["IoT","Arduino board උදා?","Uno","Python","MySQl","Linux",0],
+  ["IoT","IoT security වැදගත්?","encryption + password","no need","only wifi","only cloud",0],
+  ["IoT","IoT flow: Sensor → MCU → Actuator → Network → ?","Cloud","CPU","Memory","ISP only",0]
+];
+
+var tabs=[{id:"all",name:"📋 සියල්ල"},{id:"pred",name:"🔮 2026"},{id:"html",name:"HTML"},{id:"css",name:"CSS"},{id:"py",name:"Python"},{id:"sql",name:"SQL"},{id:"php",name:"PHP"},{id:"js",name:"JavaScript"},{id:"iot",name:"IoT"}];
+var current="all";
+function norm(c){return c==="අනාවැකි"?"pred":c;}
+function fltId(c){return norm(c);}
+function renderTabs(){
+  document.getElementById("tabs").innerHTML=tabs.map(function(t){
+    return '<button class="tab'+(current===t.id?' on':'')+'" data-t="'+t.id+'">'+t.name+'</button>';
+  }).join("");
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.onclick=function(){current=b.getAttribute("data-t");render();};
+  });
+}
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function render(){
+  var list=DATA.filter(function(d){return current==="all"||norm(d[0])===current;});
+  var grid=document.getElementById("grid");
+  var empty=document.getElementById("empty");
+  if(!list.length){grid.innerHTML="";empty.style.display="block";renderStats();return;}
+  empty.style.display="none";
+  var html="";
+  list.forEach(function(item,i){
+    var cat=item[0],q=item[1],code=item[2],opts=item.slice(3,7),ans=item[7];
+    var codeHtml=code?"<pre class=\"mono\">"+esc(code)+"</pre>":"";
+    html+='<div class="qcard" id="Q'+i+'">'+
+      '<span class="cat">'+esc(cat)+'</span>'+
+      '<div class="num">'+(i+1)+'.</div>'+
+      '<div class="q">'+esc(q)+'</div>'+codeHtml+
+      opts.map(function(o,j){return '<span class="opt" data-q="'+i+'" data-o="'+j+'" data-a="'+ans+'">('+(j+1)+') '+esc(o)+'</span>';}).join("")+
+      '<button class="btn small reveal" data-q="'+i+'" data-a="'+ans+'">පිළිතුර</button>'+
+      '<div class="answer"></div>'+
+    '</div>';
+  });
+  grid.innerHTML=html;
+  grid.querySelectorAll(".opt").forEach(function(o){
+    o.onclick=function(){
+      // reset
+      var q=o.getAttribute("data-q");
+      grid.querySelectorAll('[data-q="'+q+'"]').forEach(function(x){x.classList.remove("sel","wrong","right");});
+      o.classList.add("sel");
+    };
+  });
+  grid.querySelectorAll(".reveal").forEach(function(b){
+    b.onclick=function(){
+      var q=b.getAttribute("data-q"),a=parseInt(b.getAttribute("data-a"),10);
+      var card=document.getElementById("Q"+q);
+      var ansDiv=card.querySelector(".answer");
+      var sel=card.querySelector(".opt.sel");
+      card.querySelectorAll(".opt").forEach(function(x){
+        var o=parseInt(x.getAttribute("data-o"),10);
+        if(o===a)x.classList.add("right");
+        else if(x.classList.contains("sel"))x.classList.add("wrong");
+      });
+      var item=list[parseInt(q,10)];
+      var correct = sel ? parseInt(sel.getAttribute("data-o"),10)===a : null;
+      var feedback;
+      if(correct===true){ feedback=" ✅ හරි!"; }
+      else if(correct===false){ feedback=" — ඔබ තෝරාගත්තේ ("+(parseInt(sel.getAttribute('data-o'),10)+1)+") ලෙස. මෙය හදාගන්න."; }
+      else { feedback=" — ඔබ තෝරාගෙන නැත. මෙය ඉගෙන ගන්න."; }
+      ansDiv.innerHTML="<b>නිවැරදි පිළිතුර: ("+(a+1)+") "+esc(item[3+a])+"</b>"+feedback;
+      ansDiv.classList.add("show");
+      b.textContent="🔒 පිළිතුර දකින්න";
+    };
+  });
+  renderStats();
+}
+function renderStats(){
+  var total=DATA.length;
+  var groups={};
+  DATA.forEach(function(d){var k=norm(d[0]);groups[k]=(groups[k]||0)+1;});
+  document.getElementById("stats").innerHTML='<div class="stat"><b>'+total+'</b><span>මුළු ප්‍රශ්න</span></div>'+tabs.filter(function(t){return t.id!=="all";}).map(function(t){return '<div class="stat"><b>'+(groups[t.id]||0)+'</b><span>'+t.name+'</span></div>';}).join("");
+}
+function renderKey(){
+  var rows=[];
+  DATA.forEach(function(item,i){
+    var cat=item[0],q=item[1],ans=item[7];
+    rows.push("<tr><td>"+(i+1)+"</td><td>"+esc(q)+"</td><td>"+esc(cat)+"</td><td>("+(ans+1)+") "+esc(item[3+ans])+"</td></tr>");
+  });
+  document.getElementById("keywrap").innerHTML="<table class=\"keytable\"><thead><tr><th>#"+"</th><th>ප්‍රශ්නය</th><th>කාණ්ඩය</th><th>පිළිතුර</th></tr></thead><tbody>"+rows.join("")+"</tbody></table>";
+}
+renderTabs();render();renderKey();
+</script>
+</body>
+</html>

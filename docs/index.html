@@ -14,7 +14,7 @@
   --line:#dfe8ee; --dark:#0e3336;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;scroll-padding-top:78px}
 body{
   margin:0; font-family:"Noto Sans Sinhala","Yaldevi","Iskoola Pota","Nirmala UI",sans-serif;
   background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px;
@@ -32,6 +32,10 @@ nav.topnav{
 }
 nav.topnav a{display:inline-block;color:#dff3f4;padding:12px 14px;font-size:.92rem;text-decoration:none;border-bottom:3px solid transparent}
 nav.topnav a:hover,nav.topnav a.active{color:#fff;border-bottom-color:#5fdc9a;background:rgba(255,255,255,.07)}
+.subnav{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 16px}
+.subnav a{background:#eef6f7;border:1px solid #c6e5e7;color:var(--teal2);border-radius:999px;padding:6px 13px;font-size:.86rem;font-weight:700;text-decoration:none}
+.subnav a:hover{background:var(--teal);color:#fff;border-color:var(--teal)}
+.subnav a.now{background:var(--teal);color:#fff;border-color:var(--teal2)}
 main{max-width:1100px;margin:0 auto;padding:20px 14px 60px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:20px 18px;box-shadow:0 4px 16px rgba(14,51,54,.06)}
 h2.section-title{color:var(--dark);font-size:clamp(1.15rem,3vw,1.6rem);margin:.1em 0 .7em;border-left:6px solid var(--teal);padding-left:12px}
@@ -726,6 +730,7 @@ footer a{color:#8ee6c4;text-decoration:none}
   </article>
 </section>
 <section id="p2a2">
+  <h2 class="section-title">4.1 පේපර් II — කොටස A (ප්‍රශ්න 3–4)</h2>
   <!-- Q3 -->
   <article class="paper2-q" id="pq3">
     <p class="est">ප්‍රශ්නය 3 — පද්ධති විශ්ලේෂණය සහ සැලසුම (ලකුණු 10)</p>
@@ -840,6 +845,7 @@ footer a{color:#8ee6c4;text-decoration:none}
   </article>
 </section>
 <section id="p2b2">
+  <h2 class="section-title">5.1 පේපර් II — කොටස B (ප්‍රශ්න 8–10)</h2>
   <article class="paper2-q" id="pq8">
     <p class="est">ප්‍රශ්නය 8 — දත්ත සමුදාය නිර්මාණය සහ SQL (ලකුණු 10)</p>
     <p>රෝහලක “Patient”, “Doctor” සහ “Appointment” සම්බන්ධතා සහිත දත්ත සමුදායක් සැලසුම් කරයි.</p>
@@ -1089,6 +1095,14 @@ except FileNotFoundError:
 
 <section id="notes">
   <h2 class="section-title">8. 💯 මතක තබාගැනීම සඳහා සම්පූර්ණ කෙටි සටහන් (සියලු ඒකක)</h2>
+  <div class="subnav" aria-label="කෙටි සටහන් කොටස්">
+    <a class="now" href="#notes">① ඒකක 1–4</a>
+    <a href="#notes2">② ඒකක 5–7</a>
+    <a href="#notes3">③ ඒකක 8–10</a>
+    <a href="#notes4">④ ඒකක 11–13</a>
+    <a href="#flip">🃏 Flip Cards</a>
+    <a href="#master">🔥 මාස්ටර් පොයින්ට්ස්</a>
+  </div>
   <div class="tip">මෙය <b>100 ලකුණු සඳහා</b> සම්පූර්ණ සටහනයි. ප්‍රධාන නිර්වචන, සූත්‍ර, සටහන්, මතක ක්‍රම (mnemonics), උදාහරණ සහ ලකුණු ඉල්ලන කරුණු ඇතුළත්. දිනපතා වරක් නැවත කියවන්න.</div>
 
   <!-- Unit 1 -->
@@ -1280,6 +1294,15 @@ except FileNotFoundError:
 </section>
 
 <section id="notes2">
+  <h2 class="section-title">8.1 💯 කෙටි සටහන් — ඒකක 5–7 (OS, ජාලකරණය, පද්ධති විශ්ලේෂණය)</h2>
+  <div class="subnav" aria-label="කෙටි සටහන් කොටස්">
+    <a class="now" href="#notes">① ඒකක 1–4</a>
+    <a href="#notes2">② ඒකක 5–7</a>
+    <a href="#notes3">③ ඒකක 8–10</a>
+    <a href="#notes4">④ ඒකක 11–13</a>
+    <a href="#flip">🃏 Flip Cards</a>
+    <a href="#master">🔥 මාස්ටර් පොයින්ට්ස්</a>
+  </div>
   <!-- Unit 5 -->
   <h3>ඒකකය 5 — පරිගණක මෙහෙයුම් පද්ධති</h3>
   <div class="grid2">
@@ -1462,6 +1485,15 @@ except FileNotFoundError:
 </section>
 
 <section id="notes3">
+  <h2 class="section-title">8.2 💯 කෙටි සටහන් — ඒකක 8–10 (DBMS, ක්‍රමලේඛනය, වෙබ්)</h2>
+  <div class="subnav" aria-label="කෙටි සටහන් කොටස්">
+    <a class="now" href="#notes">① ඒකක 1–4</a>
+    <a href="#notes2">② ඒකක 5–7</a>
+    <a href="#notes3">③ ඒකක 8–10</a>
+    <a href="#notes4">④ ඒකක 11–13</a>
+    <a href="#flip">🃏 Flip Cards</a>
+    <a href="#master">🔥 මාස්ටර් පොයින්ට්ස්</a>
+  </div>
   <!-- Unit 8 -->
   <h3>ඒකකය 8 — දත්ත සමුදාය කළමනාකරණය (DBMS)</h3>
   <div class="grid2">
@@ -1630,6 +1662,15 @@ mysqli_close($conn);
 </section>
 
 <section id="notes4">
+  <h2 class="section-title">8.3 💯 කෙටි සටහන් — ඒකක 11–13 (IoT, ව්‍යාපාරයේ ICT, නව ප්‍රවණතා)</h2>
+  <div class="subnav" aria-label="කෙටි සටහන් කොටස්">
+    <a class="now" href="#notes">① ඒකක 1–4</a>
+    <a href="#notes2">② ඒකක 5–7</a>
+    <a href="#notes3">③ ඒකක 8–10</a>
+    <a href="#notes4">④ ඒකක 11–13</a>
+    <a href="#flip">🃏 Flip Cards</a>
+    <a href="#master">🔥 මාස්ටර් පොයින්ට්ස්</a>
+  </div>
   <!-- Unit 11 -->
   <h3>ඒකකය 11 — IoT (Internet of Things)</h3>
   <div class="grid2">

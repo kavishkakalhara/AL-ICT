@@ -1,0 +1,2404 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A/L ICT 2026 - අනාවැකි ප්රශ්නපත්රය සහ 100 සඳහා කෙටි සටහන්</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0d7377; --teal2:#0a5a5e; --green:#36a15b; --amber:#e6a817; --red:#d64545;
+  --bg:#f4f7f9; --card:#ffffff; --ink:#1b2b33; --muted:#5c6f7a;
+  --line:#dfe8ee; --dark:#0e3336;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Noto Sans Sinhala","Yaldevi","Iskoola Pota","Nirmala UI",sans-serif;
+  background:var(--bg); color:var(--ink); line-height:1.85; font-size:16px;
+}
+header.hero{
+  background:linear-gradient(135deg,#0e3336 0%,#0d7377 55%,#12a0a4 100%);
+  color:#fff; padding:26px 16px; text-align:center;
+}
+header.hero h1{margin:.1em 0; font-size:clamp(1.35rem,4vw,2.4rem); letter-spacing:.5px}
+header.hero p{max-width:900px;margin:.55em auto; color:#e2f4f5; font-size:clamp(.92rem,2.4vw,1.05rem)}
+.badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:.85rem}
+nav.topnav{
+  position:sticky;top:0;z-index:50;background:#083033;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18);
+}
+nav.topnav a{display:inline-block;color:#dff3f4;padding:12px 14px;font-size:.92rem;text-decoration:none;border-bottom:3px solid transparent}
+nav.topnav a:hover,nav.topnav a.active{color:#fff;border-bottom-color:#5fdc9a;background:rgba(255,255,255,.07)}
+main{max-width:1100px;margin:0 auto;padding:20px 14px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:20px 18px;box-shadow:0 4px 16px rgba(14,51,54,.06)}
+h2.section-title{color:var(--dark);font-size:clamp(1.15rem,3vw,1.6rem);margin:.1em 0 .7em;border-left:6px solid var(--teal);padding-left:12px}
+h3{color:var(--teal);margin:1.2em 0 .45em;font-size:clamp(1.02rem,2.6vw,1.3rem)}
+h4{color:var(--teal2);margin:1em 0 .3em}
+p{margin:.5em 0}
+table{width:100%;border-collapse:collapse;margin:.7em 0;font-size:.94rem}
+th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}
+th{background:#eef6f7;color:var(--dark)}
+tr:nth-child(even) td{background:#fafdff}
+.paper-head{
+  border:2px solid var(--dark);border-radius:12px;padding:14px 16px;background:#f6fbfc;margin-bottom:14px;
+}
+.paper-head .num{color:var(--red);font-weight:700}
+ul,ol{margin:.5em 0 .7em;padding-left:1.35em}
+li{margin:.25em 0}
+.warn{border-left:5px solid var(--amber);background:#fff8e6;padding:10px 14px;border-radius:8px;margin:.8em 0}
+.tip{border-left:5px solid var(--green);background:#eafaf0;padding:10px 14px;border-radius:8px;margin:.8em 0}
+.key{border-left:5px solid var(--teal);background:#eaf6f7;padding:10px 14px;border-radius:8px;margin:.8em 0}
+.mcq{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:640px){.mcq{grid-template-columns:1fr}}
+.qcard{border:1px solid var(--line);border-radius:10px;padding:12px 14px;background:#fff}
+.qcard .qn{font-weight:700;color:var(--dark)}
+.qcard .opt{display:block;padding:3px 4px}
+.qcard .opt label{cursor:pointer}
+.btn{
+  display:inline-block;background:var(--teal);color:#fff;border:none;padding:9px 16px;border-radius:8px;
+  font-family:inherit;font-size:.95rem;cursor:pointer;margin:4px 6px 4px 0;font-weight:600;
+}
+.btn:hover{background:var(--teal2)}
+.btn.small{padding:5px 10px;font-size:.85rem;background:var(--green)}
+.answer{
+  display:none;background:#eef9f1;border:1px dashed #9fd6b1;border-radius:8px;padding:8px 12px;margin-top:8px;
+}
+.answer.show{display:block}
+.answer b{color:var(--dark)}
+.paper2-q{border:1px solid var(--line);border-left:6px solid var(--teal);border-radius:10px;padding:14px 16px;margin:14px 0;background:#fff}
+.est{margin:0;color:var(--red);font-weight:700;font-size:.9rem}
+.blank{min-height:60px;border-bottom:1px dashed #b8cbd3;margin:.8em 0}
+.figure-box{border:2px solid var(--dark);border-radius:8px;padding:10px 14px;margin:.8em 0;background:#fbfeff;text-align:center;overflow-x:auto}
+pre{background:#0e2b2e;color:#d8f5f5;padding:14px;border-radius:10px;overflow-x:auto;font-size:.9rem;line-height:1.5}
+code{background:#eef3f5;padding:2px 5px;border-radius:4px;font-family:ui-monospace,Menlo,Consolas,monospace}
+.gate{font-family:Georgia,serif;font-size:1.05em;letter-spacing:2px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:660px){.grid2{grid-template-columns:1fr}}
+.notes li{margin:.35em 0}
+.formula{background:#0d2b30;color:#eaffff;padding:8px 12px;border-radius:8px;margin:.5em 0;display:inline-block;font-family:inherit}
+.mono{font-family:ui-monospace,Menlo,Consolas,monospace;background:#eef3f5;padding:2px 6px;border-radius:5px}
+.center{text-align:center}
+footer{background:#083033;color:#cfeff0;text-align:center;padding:22px 16px;font-size:.9rem}
+footer a{color:#8ee6c4;text-decoration:none}
+.pred-blue{background:#eef6ff}
+@media print{
+  body{background:#fff;font-size:12pt}
+  nav.topnav{display:none}
+  section{box-shadow:none;border:1px solid #999;page-break-after:auto}
+  .mcq{grid-template-columns:1fr 1fr}
+  .answer.show{display:block}
+}
+</style>
+</head>
+<body>
+<header class="hero">
+  <h1>🇱🇰 A/L ICT 2026 — අනාවැකි ප්රශ්නපත්රය + 100 ලකුණු කෙටි සටහන්</h1>
+  <p>නව විෂය නිර්දේශය (2017/2019 පසු) අනුව <b>පේපර් I (MCQ)</b>, <b>පේපර් II (ව්‍යුහාත්මක + රචනා)</b> ප්‍රශ්න සහ <b>සියලු ඒකකවල සම්පූර්ණ කෙටි සටහන්</b> — සිංහල මාධ්‍ය, සරල, මතක තබාගැනීමට පහසු.</p>
+  <div class="badges">
+    <span class="badge">පේපර් I — MCQ 50 × 1 = 50</span>
+    <span class="badge">පේපර් II — කොටස A (4 × 10) + කොටස B (4 × 10)</span>
+    <span class="badge">පේපර් I — පැය 2 + මිනි. 10 (කියවීම)</span>
+    <span class="badge">පේපර් II — පැය 3 + මිනි. 10 (කියවීම)</span>
+  </div>
+
+  <div style="margin-top:14px"><a class="btn" href="docs/programming-mcq.html" style="background:#7c4dff;font-size:1rem">💻 Programming &amp; Code MCQ Master — වෙනම පිටුව</a></div></header>
+
+<nav class="topnav" id="nav">
+  <a href="docs/programming-mcq.html" style="background:#7c4dff;border-radius:8px;margin:2px 4px">💻 Programming MCQ (200+)</a>
+  <a href="#structure">විභාග ව්‍යුහය</a>
+  <a href="#predict">2026 අනාවැකිය</a>
+  <a href="#master">🎯 මාස්ටර් පොයින්ට්ස්</a>
+  <a href="#p1">පේපර් I — MCQ</a>
+  <a href="#p1a">පේපර් I පිළිතුරු</a>
+  <a href="#p2">පේපර් II — A</a>
+  <a href="#p2b">පේපර් II — B</a>
+  <a href="#marks">පේපර් II ලකුණු දීම</a>
+  <a href="#flip">🃏 Flip Cards</a>
+  <a href="#notes">කෙටි සටහන්</a>
+  <a href="#strategy">උපාය මාර්ග</a>
+</nav>
+
+<main>
+<section id="structure">
+  <h2 class="section-title">1. විභාග ව්‍යුහය සහ විෂය නිර්දේශය</h2>
+  <div class="paper-head">
+    <p><b>පේපර් I (බහුවරණ):</b> <span class="num">50</span> ප්‍රශ්න, එක ප්‍රශ්නයකට ලකුණු 1ක් — <b>මුළු ලකුණු 50</b>. කාලය <b>පැය 2</b> + කියවීමට මිනිත්තු 10.</p>
+    <p><b>පේපර් II:</b> කොටස් දෙකක් — <b>කොටස A (ව්‍යුහාත්මක රචනා):</b> ප්‍රශ්න 4 <b>සියල්ලට</b> පිළිතුරු (කොටස 10 බැගින් = 40). <b>කොටස B (රචනා):</b> ප්‍රශ්න 6 න් <b>4ක්</b> පමණක් (10 බැගින් = 40). මුළු <b>80</b>. කාලය <b>පැය 3</b> + මිනිත්තු 10.</p>
+    <p class="est">⚠️ ගණක යන්ත්‍ර භාවිතය අවසර නොවේ — චිත්‍ර/සටහන් අඳින්න පුහුණු වන්න.</p>
+  </div>
+  <table>
+    <thead><tr><th>ඒකකය</th><th>ප්‍රධාන මාතෘකා</th><th>පැය</th><th>අනුමාන ලකුණු %</th></tr></thead>
+    <tbody>
+      <tr><td>1. ICT මූලික සංකල්ප</td><td>දත්ත/තොරතුරු, දැනුම, ICT සංරචක, සමාජ/සදාචාර ගැටලු, ඩිජිටල් පරතරය</td><td>28</td><td>6%</td></tr>
+      <tr><td>2. පරිගණක හැඳින්වීම</td><td>පරම්පරා, වොන් නියුමන්, CPU/මතක ධුරාවලිය</td><td>22</td><td>5%</td></tr>
+      <tr><td>3. දත්ත නිරූපණය</td><td>අංක පද්ධති, 2's complement, ASCII/Unicode</td><td>18</td><td>7%</td></tr>
+      <tr><td>4. ඩිජිටල් පරිපථ</td><td>තර්ක ද්වාර, බූලීය, K-map, adder, flip-flop</td><td>26</td><td>9%</td></tr>
+      <tr><td>5. මෙහෙයුම් පද්ධති</td><td>සැකසුම්, සැකසුම් තත්ත්ව, CPU උපලේඛන, මතක කළමනාකරණය</td><td>22</td><td>8%</td></tr>
+      <tr><td>6. ජාලකරණය</td><td>OSI/TCP-IP, උපකරණ, IP/subnet, මාධ්‍ය</td><td>50</td><td>11%</td></tr>
+      <tr><td>7. පද්ධති විශ්ලේෂණය</td><td>SDLC, DFD, ERD, තාක්ෂණ මෙවලම්, TPS/MIS/DSS</td><td>68</td><td>18%</td></tr>
+      <tr><td>8. DBMS</td><td>ER, normalizing (1NF-3NF), SQL</td><td>50</td><td>12%</td></tr>
+      <tr><td>9. ක්‍රමලේඛනය</td><td>Flowchart, pseudocode, Python, OOP</td><td>74</td><td>18%</td></tr>
+      <tr><td>10. වෙබ් සංවර්ධනය</td><td>HTML5, CSS, PHP, MySQL</td><td>60</td><td>9%</td></tr>
+      <tr><td>11. IoT</td><td>සංවේදක, ක්‍රියාකාරක, Arduino</td><td>15</td><td>3%</td></tr>
+      <tr><td>12. ව්‍යාපාරයේ ICT</td><td>e-commerce (B2B/B2C/C2C), ගෙවීම්</td><td>12</td><td>2%</td></tr>
+      <tr><td>13. නව ප්‍රවණතා</td><td>AI, cloud, blockchain, IoT ආරක්ෂාව</td><td>12</td><td>3%</td></tr>
+    </tbody>
+  </table>
+  <div class="warn"><b>වැදගත්:</b> මෙය <b>නිල විභාග ප්‍රශ්නපත්‍රයක් නොවේ</b> — 2019–2025 පසුගිය පත්‍රිකා + විෂය නිර්දේශය + ගුරු මාර්ගෝපදේශ මත පදනම්ව සකස් කළ <b>අනාවැකි ආකෘති පත්‍රයකි</b>. වැඩිම අවස්ථාවක් එන මාතෘකා තෝරාගෙන ඇත.</div>
+</section>
+
+<section id="predict">
+  <h2 class="section-title">2. 2026 ඉල්ලීමට ඉඩ ඇති මාතෘකා (අනාවැකිය)</h2>
+  <div class="grid2">
+    <div class="pred-blue" style="border:1px solid var(--line);border-radius:12px;padding:14px">
+      <h3>🔵 ඉහළම අවදානම (95%+)</h3>
+      <ul>
+        <li>අංක පද්ධති පරිවර්තන + 2's complement අංක ගණිතය</li>
+        <li>තර්ක ද්වාර සත්‍ය වගු + බූලීය සරලකරණය (De Morgan)</li>
+        <li>CPU උපලේඛන ගණනය (FCFS, SJF) + ක්‍රියාවලි තත්ත්ව</li>
+        <li>OSI ස්ථර මට්ටම් + TCP/IP; IP ලිපින (subnet/CIDR)</li>
+        <li>ER සටහන → සම්බන්ධතා මැප්, 1NF/2NF/3NF</li>
+        <li>SQL (SELECT, JOIN, GROUP BY) + DDL</li>
+        <li>DFD (context/level-0) ඇඳීම; SDLC අදියර</li>
+        <li>Flowchart + pseudocode + Python (list/dict/file)</li>
+        <li>HTML5 ස්වරූපය (form) + PHP–MySQL සබැඳිය</li>
+      </ul>
+    </div>
+    <div class="pred-blue" style="border:1px solid var(--line);border-radius:12px;padding:14px">
+      <h3>🟠 ඉහළ අවදානම (75–95%)</h3>
+      <ul>
+        <li>වොන් නියුමන් fetch–execute චක්‍රය; මතක ධුරාවලිය</li>
+        <li>half/full adder, SR/JK flip-flop, sequential</li>
+        <li>පිටුකරණය / අතථ්‍ය මතකය</li>
+        <li>ජාල උපකරණ (router, switch, hub, firewall)</li>
+        <li>සංවිධාන තොරතුරු පද්ධති (TPS/MIS/DSS/EIS)</li>
+        <li>විවිධ සංවර්ධන ආකෘති (waterfall, agile, spiral)</li>
+        <li>තාක්ෂණ මෙවලම් (document flow, LDS, business activity model)</li>
+        <li>HTML semantic tags; CSS box model</li>
+        <li>IoT architecture, සංවේදක/ක්‍රියාකාරක</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip"><b>මතක තබා ගන්න:</b> පේපර් II හි කොටස A හි <b>DBMS + පද්ධති විශ්ලේෂණය + ජාල/මෙහෙයුම්</b> බොහෝ විට වෙනස් කරයි. කොටස B හි <b>වෙබ් සංවර්ධනය / SDLC / Python / DBMS</b> කැමතිම. 2020–2025 පත්‍රිකාවල මෙම රටාව පුනරාවර්තනය වේ.</div>
+</section>
+<!-- MORE -->
+<section id="p1">
+  <h2 class="section-title">3. පේපර් I — බහුවරණ ප්‍රශ්න (50)</h2>
+  <div class="warn">සියලු ප්‍රශ්න අනිවාර්යයි. නිවැරදිම පිළිතුර තෝරන්න. ප්‍රශ්නය සම්පූර්ණ කළ පසු <b>“පිළිතුර බලන්න”</b> බොත්තම ඔබා නිවැරදි කරගන්න.</div>
+  <div class="mcq">
+    <article class="qcard">
+      <div class="qn">1. පහත ප්‍රකාශ සලකා බලන්න: (i) දත්ත යනු අමු, නොසැකසූ කරුණුය. (ii) තොරතුරු යනු අර්ථවත් ලෙස සැකසූ දත්තය. (iii) දැනුම යනු අත්දැකීම්+තොරතුරු+අවබෝධයේ එකතුවයි. — නිවැරදි වන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q1"> (1) (i) සහ (ii) පමණි</label></span>
+      <span class="opt"><label><input type="radio" name="q1"> (2) (ii) සහ (iii) පමණි</label></span>
+      <span class="opt"><label><input type="radio" name="q1"> (3) (i), (ii), (iii) සියල්ලම</label></span>
+      <span class="opt"><label><input type="radio" name="q1"> (4) (i) පමණි</label></span>
+      <button class="btn small reveal" data-target="a1">පිළිතුර</button>
+      <div class="answer" id="a1"><b>පිළිතුර: (3).</b> දත්ත → තොරතුරු → දැනුම → ප්‍රඥාව (Data → Knowledge → Wisdom).</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">2. “පරිගණක පද්ධතියක් සඳහා දෘඩාංග, මෘදුකාංග, දත්ත, සන්නිවේදනය සහ මිනිසුන් අවශ්‍යය.” මෙයින් <b>සංරචකයක් නොවන</b> අයිතමය වන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q2"> (1) දෘඩාංග</label></span>
+      <span class="opt"><label><input type="radio" name="q2"> (2) ක්‍රියාවලිකරණය</label></span>
+      <span class="opt"><label><input type="radio" name="q2"> (3) මිනිසුන් (Peopleware)</label></span>
+      <span class="opt"><label><input type="radio" name="q2"> (4) දත්ත</label></span>
+      <button class="btn small reveal" data-target="a2">පිළිතුර</button>
+      <div class="answer" id="a2"><b>පිළිතුර: (2).</b> ක්‍රියාවලිකරණය (processing) යනු සිදුවන ක්‍රියාවක් — සංරචක/සම්පත් නොවේ.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">3. පාංශු සංවේදක + IoT මගින් ස්වයංක්‍රීය ජල සම්පාදනය කරන කෘෂිකර්මය දැක්වෙන්නේ පහත කුමක් ලෙස ද? <b>ස්මාර්ට්/නිරවද්‍ය කෘෂිකර්මය (Smart/Precision Farming)</b></div>
+      <span class="opt"><label><input type="radio" name="q3"> (1) ස්මාර්ට් ගොවිතැන</label></span>
+      <span class="opt"><label><input type="radio" name="q3"> (2) ඩ්‍රෝන් ගොවිතැන</label></span>
+      <span class="opt"><label><input type="radio" name="q3"> (3) ජෛව තාක්ෂණය</label></span>
+      <span class="opt"><label><input type="radio" name="q3"> (4) සීතල දාම කෘෂිකර්මය</label></span>
+      <button class="btn small reveal" data-target="a3">පිළිතුර</button>
+      <div class="answer" id="a3"><b>පිළිතුර: (1).</b> IoT + සංවේදක මගින් — Smart/Precision Farming.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">4. තාක්ෂණයට ප්‍රවේශ වීමේ හැකියාව, දැනුම සහ භාවිතයේ අසමානතාවය <b>කුමක්</b> ද? (සමාජ-ආර්ථික ගැටලුව)</div>
+      <span class="opt"><label><input type="radio" name="q4"> (1) සයිබර් අපරාධ</label></span>
+      <span class="opt"><label><input type="radio" name="q4"> (2) ඩිජිටල් පරතරය (Digital Divide)</label></span>
+      <span class="opt"><label><input type="radio" name="q4"> (3) බුද්ධිමය දේපළ උල්ලංඝනය</label></span>
+      <span class="opt"><label><input type="radio" name="q4"> (4) පෞද්ගලිකත්ව උල්ලංඝනය</label></span>
+      <button class="btn small reveal" data-target="a4">පිළිතුර</button>
+      <div class="answer" id="a4"><b>පිළිතුර: (2).</b> Digital Divide — තාක්ෂණික ප්‍රවේශයේ පරතරය.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">5. අනුමැතියකින් තොරව මෘදුකාංග පිටපත් කිරීම <b>කුමන</b> ආචාර ධර්ම/නීති ගැටලුවක් ද? (මෘදුකාංග සොරකම)</div>
+      <span class="opt"><label><input type="radio" name="q5"> (1) Software Piracy</label></span>
+      <span class="opt"><label><input type="radio" name="q5"> (2) Hacking</label></span>
+      <span class="opt"><label><input type="radio" name="q5"> (3) Phishing</label></span>
+      <span class="opt"><label><input type="radio" name="q5"> (4) Spamming</label></span>
+      <button class="btn small reveal" data-target="a5">පිළිතුර</button>
+      <div class="answer" id="a5"><b>පිළිතුර: (1).</b> මෘදුකාංග සොරකම = Software Piracy (බුද්ධිමය දේපළ උල්ලංඝනය).</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">6. දෙවන පරම්පරාවේ පරිගණක තාක්ෂණය <b>කුමක්</b> ද? (1st: vacuum tube, 2nd: transistor, 3rd: IC)</div>
+      <span class="opt"><label><input type="radio" name="q6"> (1) රික්ත නළය (vacuum tube)</label></span>
+      <span class="opt"><label><input type="radio" name="q6"> (2) ට්‍රාන්සිස්ටරය</label></span>
+      <span class="opt"><label><input type="radio" name="q6"> (3) ඒකාබද්ධ පරිපථ (IC)</label></span>
+      <span class="opt"><label><input type="radio" name="q6"> (4) ක්ෂුද්‍ර ප්‍රොසෙසරය</label></span>
+      <button class="btn small reveal" data-target="a6">පිළිතුර</button>
+      <div class="answer" id="a6"><b>පිළිතුර: (2).</b> 1st=Vacuum, 2nd=Transistor, 3rd=IC, 4th=Microprocessor, 5th=AI/Parallel.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">7. Von Neumann fetch–execute චක්‍රයේ මුල් පියවරේදී මතකයෙන් ලබාගන්නා උපදේශය තාවකාලිකව තැබෙන්නේ, (IR)</div>
+      <span class="opt"><label><input type="radio" name="q7"> (1) උපදේශ ලේඛනය (Instruction Register)</label></span>
+      <span class="opt"><label><input type="radio" name="q7"> (2) ගණකය (Accumulator)</label></span>
+      <span class="opt"><label><input type="radio" name="q7"> (3) දත්ත ලේඛනය</label></span>
+      <span class="opt"><label><input type="radio" name="q7"> (4) විධාන ගණකය (Program Counter)</label></span>
+      <button class="btn small reveal" data-target="a7">පිළිතුර</button>
+      <div class="answer" id="a7"><b>පිළිතුර: (1).</b> Instruction Register (IR) — fetch කරන ලද උපදේශය ගබඩාවේ.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">8. පහත මතක වර්ග අතුරින් <b>අස්ථායි (volatile)</b> වන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q8"> (1) RAM</label></span>
+      <span class="opt"><label><input type="radio" name="q8"> (2) ROM</label></span>
+      <span class="opt"><label><input type="radio" name="q8"> (3) SSD</label></span>
+      <span class="opt"><label><input type="radio" name="q8"> (4) HDD</label></span>
+      <button class="btn small reveal" data-target="a8">පිළිතුර</button>
+      <div class="answer" id="a8"><b>පිළිතුර: (1).</b> RAM — බලය විසන්ධි වූ විට දත්ත මැකේ. ROM/SSD/HDD ස්ථායි.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">9. CPU සහ ප්‍රධාන මතකය අතර වේග පරතරය අඩු කිරීමට භාවිතා කරන කුඩා, වේගවත් මතකය <b>කුමක්</b> ද?</div>
+      <span class="opt"><label><input type="radio" name="q9"> (1) Cache Memory</label></span>
+      <span class="opt"><label><input type="radio" name="q9"> (2) Virtual Memory</label></span>
+      <span class="opt"><label><input type="radio" name="q9"> (3) Secondary Memory</label></span>
+      <span class="opt"><label><input type="radio" name="q9"> (4) Buffer</label></span>
+      <button class="btn small reveal" data-target="a9">පිළිතුර</button>
+      <div class="answer" id="a9"><b>පිළිතුර: (1).</b> Cache — වේගය වැඩි, මිල වැඩි, ධාරිතාවය කුඩා.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">10. <span class="mono">1 Byte</span> = <b>?</b></div>
+      <span class="opt"><label><input type="radio" name="q10"> (1) 4 bits</label></span>
+      <span class="opt"><label><input type="radio" name="q10"> (2) 8 bits</label></span>
+      <span class="opt"><label><input type="radio" name="q10"> (3) 16 bits</label></span>
+      <span class="opt"><label><input type="radio" name="q10"> (4) 32 bits</label></span>
+      <button class="btn small reveal" data-target="a10">පිළිතුර</button>
+      <div class="answer" id="a10"><b>පිළිතුර: (2).</b> 1 Byte = 8 bits; 1 KB=1024B; 1MB=1024KB; 1GB=1024MB; 1TB=1024GB.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">11. ද්විමය <span class="mono">10110</span> දශම <b>කීයක්</b> ද?</div>
+      <span class="opt"><label><input type="radio" name="q11"> (1) 20</label></span>
+      <span class="opt"><label><input type="radio" name="q11"> (2) 22</label></span>
+      <span class="opt"><label><input type="radio" name="q11"> (3) 24</label></span>
+      <span class="opt"><label><input type="radio" name="q11"> (4) 26</label></span>
+      <button class="btn small reveal" data-target="a11">පිළිතුර</button>
+      <div class="answer" id="a11"><b>පිළිතුර: (2).</b> 1×16 + 0×8 + 1×4 + 1×2 + 0×1 = 16+4+2 = 22.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">12. ෂඩ්දශම <span class="mono">A3</span> ද්විමයට පරිවර්තනය වන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q12"> (1) 10000011</label></span>
+      <span class="opt"><label><input type="radio" name="q12"> (2) 10100011</label></span>
+      <span class="opt"><label><input type="radio" name="q12"> (3) 11000011</label></span>
+      <span class="opt"><label><input type="radio" name="q12"> (4) 10110011</label></span>
+      <button class="btn small reveal" data-target="a12">පිළිතුර</button>
+      <div class="answer" id="a12"><b>පිළිතුර: (2).</b> A=1010, 3=0011 → 10100011.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">13. බිට් 8ක 2's complement නිරූපණයේදී decimal −5 නිරූපණය කරන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q13"> (1) 00000101</label></span>
+      <span class="opt"><label><input type="radio" name="q13"> (2) 11111011</label></span>
+      <span class="opt"><label><input type="radio" name="q13"> (3) 11111010</label></span>
+      <span class="opt"><label><input type="radio" name="q13"> (4) 10000101</label></span>
+      <button class="btn small reveal" data-target="a13">පිළිතුර</button>
+      <div class="answer" id="a13"><b>පිළිතුර: (2).</b> +5=00000101 → 1's = 11111010 → +1 = 11111011.</div>
+    </article>
+  </div>
+<div class="mcq">
+    <article class="qcard">
+      <div class="qn">14. ද්විමය <span class="mono">1101 − 0111</span> අඩුකිරීමේ ප්‍රතිඵලය = ?</div>
+      <span class="opt"><label><input type="radio" name="q14"> (1) 0100</label></span>
+      <span class="opt"><label><input type="radio" name="q14"> (2) 0110</label></span>
+      <span class="opt"><label><input type="radio" name="q14"> (3) 0111</label></span>
+      <span class="opt"><label><input type="radio" name="q14"> (4) 1000</label></span>
+      <button class="btn small reveal" data-target="a14">පිළිතුර</button>
+      <div class="answer" id="a14"><b>පිළිතුර: (2).</b> 13 − 7 = 6 = 0110<sub>2</sub>.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">15. සම්මත ASCII අක්ෂර කේතයක් අක්ෂරයකට <b>බිට්</b> කීයක්? (Unicode වඩා විශාලය)</div>
+      <span class="opt"><label><input type="radio" name="q15"> (1) 7</label></span>
+      <span class="opt"><label><input type="radio" name="q15"> (2) 8</label></span>
+      <span class="opt"><label><input type="radio" name="q15"> (3) 16</label></span>
+      <span class="opt"><label><input type="radio" name="q15"> (4) 32</label></span>
+      <button class="btn small reveal" data-target="a15">පිළිතුර</button>
+      <div class="answer" id="a15"><b>පිළිතුර: (1).</b> ASCII අක්ෂර 128 = බිට් 7 (0–127); Extended 8-bit. Unicode (UTF-16/32) බහු භාෂා සඳහා.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">16. <span class="mono">1 GB</span> = <b>?</b></div>
+      <span class="opt"><label><input type="radio" name="q16"> (1) 1000 MB</label></span>
+      <span class="opt"><label><input type="radio" name="q16"> (2) 1024 MB</label></span>
+      <span class="opt"><label><input type="radio" name="q16"> (3) 1024 KB</label></span>
+      <span class="opt"><label><input type="radio" name="q16"> (4) 1000 KB</label></span>
+      <button class="btn small reveal" data-target="a16">පිළිතුර</button>
+      <div class="answer" id="a16"><b>පිළිතුර: (2).</b> 1 GB = 1024 MB = 1024×1024 KB.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">17. NAND ද්වාරය මගින් සියලු තර්ක ද්වාර නිර්මාණය කළ හැක. එබැවින් NAND/ NOR ද්වාර <b>කුමක්</b> ලෙස හැඳින්වේ?</div>
+      <span class="opt"><label><input type="radio" name="q17"> (1) සර්වජන ද්වාර (Universal gates)</label></span>
+      <span class="opt"><label><input type="radio" name="q17"> (2) මූල ද්වාර (Basic gates)</label></span>
+      <span class="opt"><label><input type="radio" name="q17"> (3) සංයෝග ද්වාර (Composite)</label></span>
+      <span class="opt"><label><input type="radio" name="q17"> (4) අනුක්‍රමික ද්වාර</label></span>
+      <button class="btn small reveal" data-target="a17">පිළිතුර</button>
+      <div class="answer" id="a17"><b>පිළිතුර: (1).</b> NAND/NOR — සියලු ද්වාර තැනිය හැකි නිසා Universal.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">18. XOR ද්වාරයේ ප්‍රතිදානය <b>1</b> වන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q18"> (1) ආදාන දෙකම 1 විට</label></span>
+      <span class="opt"><label><input type="radio" name="q18"> (2) ආදාන දෙකම 0 විට</label></span>
+      <span class="opt"><label><input type="radio" name="q18"> (3) ආදාන වෙනස් විට</label></span>
+      <span class="opt"><label><input type="radio" name="q18"> (4) ආදාන සමාන විට</label></span>
+      <button class="btn small reveal" data-target="a18">පිළිතුර</button>
+      <div class="answer" id="a18"><b>පිළිතුර: (3).</b> XOR = 1 when inputs differ. A⊕B = A'B + AB'.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">19. ඩිමෝර්ගන් නියමය: <span class="gate">(A · B)′ = ?</span></div>
+      <span class="opt"><label><input type="radio" name="q19"> (1) A′ + B′</label></span>
+      <span class="opt"><label><input type="radio" name="q19"> (2) A′ · B′</label></span>
+      <span class="opt"><label><input type="radio" name="q19"> (3) A + B</label></span>
+      <span class="opt"><label><input type="radio" name="q19"> (4) A · B</label></span>
+      <button class="btn small reveal" data-target="a19">පිළිතුර</button>
+      <div class="answer" id="a19"><b>පිළිතුර: (1).</b> (A·B)′ = A′+B′; (A+B)′ = A′·B′.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">20. Half Adder සඳහා භාවිතා වන ද්වාර <b>දෙක</b> වන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q20"> (1) AND + OR</label></span>
+      <span class="opt"><label><input type="radio" name="q20"> (2) XOR + AND</label></span>
+      <span class="opt"><label><input type="radio" name="q20"> (3) OR + NAND</label></span>
+      <span class="opt"><label><input type="radio" name="q20"> (4) XOR + OR</label></span>
+      <button class="btn small reveal" data-target="a20">පිළිතුර</button>
+      <div class="answer" id="a20"><b>පිළිතුර: (2).</b> Sum = A⊕B; Carry = A·B.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">21. SR flip-flop හි <b>තහනම් තත්ත්වය</b> (invalid / prohibited) ඇතිවන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q21"> (1) S=0, R=0</label></span>
+      <span class="opt"><label><input type="radio" name="q21"> (2) S=1, R=0</label></span>
+      <span class="opt"><label><input type="radio" name="q21"> (3) S=0, R=1</label></span>
+      <span class="opt"><label><input type="radio" name="q21"> (4) S=1, R=1</label></span>
+      <button class="btn small reveal" data-target="a21">පිළිතුර</button>
+      <div class="answer" id="a21"><b>පිළිතුර: (4).</b> S=R=1 → Q සහ Q′ දෙකම 1 වීමෙන් invalid state.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">22. <b>සංයෝග පරිපථයක්</b> (combinational) ලෙස දැක්විය හැක්කේ පහත කුමක් ද?</div>
+      <span class="opt"><label><input type="radio" name="q22"> (1) SR flip-flop</label></span>
+      <span class="opt"><label><input type="radio" name="q22"> (2) Half adder</label></span>
+      <span class="opt"><label><input type="radio" name="q22"> (3) JK flip-flop</label></span>
+      <span class="opt"><label><input type="radio" name="q22"> (4) Counter</label></span>
+      <button class="btn small reveal" data-target="a22">පිළිතුර</button>
+      <div class="answer" id="a22"><b>පිළිතුර: (2).</b> Combinational = adder, encoder, decoder, multiplexer. Sequential = flip-flop, counter, register.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">23. මෙහෙයුම් පද්ධතියේ <b>ප්‍රධාන කාර්යයක් නොවන්නේ</b>,</div>
+      <span class="opt"><label><input type="radio" name="q23"> (1) ක්‍රියාවලි කළමනාකරණය</label></span>
+      <span class="opt"><label><input type="radio" name="q23"> (2) මතක කළමනාකරණය</label></span>
+      <span class="opt"><label><input type="radio" name="q23"> (3) ෆයිල් කළමනාකරණය</label></span>
+      <span class="opt"><label><input type="radio" name="q23"> (4) දත්ත සමුදා සැකසුම් තාර්කික නිර්මාණය</label></span>
+      <button class="btn small reveal" data-target="a23">පිළිතුර</button>
+      <div class="answer" id="a23"><b>පිළිතුර: (4).</b> DBMS සැලසුම — OS කාර්යයක් නොවේ. OS: process, memory, file, I/O, security, device mgmt.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">24. සැකසුමක් “සූදානම්” (Ready) තත්ත්වයෙන් “ධාවනයේ” (Running) තත්ත්වයට යාමට හේතුව,</div>
+      <span class="opt"><label><input type="radio" name="q24"> (1) CPU උපලේඛකයා එයට CPU ලබා දීම</label></span>
+      <span class="opt"><label><input type="radio" name="q24"> (2) I/O සම්පූර්ණ වීම</label></span>
+      <span class="opt"><label><input type="radio" name="q24"> (3) නව සැකසුමක් නිර්මාණය</label></span>
+      <span class="opt"><label><input type="radio" name="q24"> (4) සැකසුම අවසන් වීම</label></span>
+      <button class="btn small reveal" data-target="a24">පිළිතුර</button>
+      <div class="answer" id="a24"><b>පිළිතුර: (1).</b> Ready → Running: CPU allocated. Running → Waiting: I/O demand.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">25. පැමිණි අනුපිළිවෙලට ප්‍රථමයෙන් පැමිණි සැකසුමට මුලින්ම CPU ලබා දෙන උපලේඛන ඇල්ගොරිතමය,</div>
+      <span class="opt"><label><input type="radio" name="q25"> (1) FCFS</label></span>
+      <span class="opt"><label><input type="radio" name="q25"> (2) SJF</label></span>
+      <span class="opt"><label><input type="radio" name="q25"> (3) SJF (Preemptive)</label></span>
+      <span class="opt"><label><input type="radio" name="q25"> (4) Round Robin</label></span>
+      <button class="btn small reveal" data-target="a25">පිළිතුර</button>
+      <div class="answer" id="a25"><b>පිළිතුර: (1).</b> First-Come First-Served — සරලම, නමුත් convoy effect.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">26. කෙටිම සේවා කාලය ඇති සැකසුමට මුලින්ම CPU ලබා දෙන උපලේඛන ඇල්ගොරිතමය, (සාමාන්‍ය පොරොත්තු කාලය අවම වේ)</div>
+      <span class="opt"><label><input type="radio" name="q26"> (1) FCFS</label></span>
+      <span class="opt"><label><input type="radio" name="q26"> (2) SJF (Shortest Job First)</label></span>
+      <span class="opt"><label><input type="radio" name="q26"> (3) Priority</label></span>
+      <span class="opt"><label><input type="radio" name="q26"> (4) RR (time quantum)</label></span>
+      <button class="btn small reveal" data-target="a26">පිළිතුර</button>
+      <div class="answer" id="a26"><b>පිළිතුර: (2).</b> SJF — අවම සාමාන්‍ය පොරොත්තු කාලය; දිගු process starvation.</div>
+    </article>
+  </div>
+<div class="mcq">
+    <article class="qcard">
+      <div class="qn">27. <b>පිටුකරණය (Paging)</b> මගින් ප්‍රධාන වශයෙන් විසඳීමට අපේක්ෂා කරන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q27"> (1) මතක ඛණ්ඩනය (fragmentation)</label></span>
+      <span class="opt"><label><input type="radio" name="q27"> (2) CPU වේගය</label></span>
+      <span class="opt"><label><input type="radio" name="q27"> (3) ජාල ප්‍රමාදය</label></span>
+      <span class="opt"><label><input type="radio" name="q27"> (4) දත්ත සමුදාය</label></span>
+      <button class="btn small reveal" data-target="a27">පිළිතුර</button>
+      <div class="answer" id="a27"><b>පිළිතුර: (1).</b> Memory paging — තාර්කික/භෞතික අද්‍යාවය වෙන් කිරීම මගින් fragmentation අඩුකරයි. Virtual memory: disk swap.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">28. OS ෆයිල් ධුරාවලියේ “/home/user/docs/ICT/notes.txt” මාර්ගය — මෙය <b>කුමන</b> ආකාරයේ මාර්ගයක් ද?</div>
+      <span class="opt"><label><input type="radio" name="q28"> (1) අතිරේඛයක නිරපේක්ෂ මාර්ගය (absolute)</label></span>
+      <span class="opt"><label><input type="radio" name="q28"> (2) සාපේක්ෂ මාර්ගය (relative)</label></span>
+      <span class="opt"><label><input type="radio" name="q28"> (3) ජාල මාර්ගය</label></span>
+      <span class="opt"><label><input type="radio" name="q28"> (4) සංකේත මාර්ගය</label></span>
+      <button class="btn small reveal" data-target="a28">පිළිතුර</button>
+      <div class="answer" id="a28"><b>පිළිතුර: (1).</b> මුල inode/රූට් '/' සිට ගමන් කරන මාර්ගය = absolute/විශ්ව.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">29. <b>Routing</b> (මාර්ගගතකරණය) සිදුවන OSI ස්තරය,</div>
+      <span class="opt"><label><input type="radio" name="q29"> (1) Physical</label></span>
+      <span class="opt"><label><input type="radio" name="q29"> (2) Data Link</label></span>
+      <span class="opt"><label><input type="radio" name="q29"> (3) Network</label></span>
+      <span class="opt"><label><input type="radio" name="q29"> (4) Transport</label></span>
+      <button class="btn small reveal" data-target="a29">පිළිතුර</button>
+      <div class="answer" id="a29"><b>පිළිතුර: (3).</b> Layer 3 (Network) — IP routing. Data Link = switching/framing.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">30. TCP/IP ආකෘතියේ <b>Application ස්තරය</b> OSI ආකෘතියේ <b>කුමන</b> ස්තරයන්ට අනුරූප වේ ද?</div>
+      <span class="opt"><label><input type="radio" name="q30"> (1) Session, Presentation, Application</label></span>
+      <span class="opt"><label><input type="radio" name="q30"> (2) Transport සහ Session</label></span>
+      <span class="opt"><label><input type="radio" name="q30"> (3) Network සහ Data Link</label></span>
+      <span class="opt"><label><input type="radio" name="q30"> (4) Data Link සහ Physical</label></span>
+      <button class="btn small reveal" data-target="a30">පිළිතුර</button>
+      <div class="answer" id="a30"><b>පිළිතුර: (1).</b> TCP/IP: Application | Transport | Internet | Link. OSI top three ≈ TCP/IP Application.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">31. <b>MAC ලිපිනය</b> ක්‍රියාත්මක වන්නේ OSI <b>කුමන</b> ස්තරයේ ද?</div>
+      <span class="opt"><label><input type="radio" name="q31"> (1) Data Link</label></span>
+      <span class="opt"><label><input type="radio" name="q31"> (2) Network</label></span>
+      <span class="opt"><label><input type="radio" name="q31"> (3) Transport</label></span>
+      <span class="opt"><label><input type="radio" name="q31"> (4) Physical</label></span>
+      <button class="btn small reveal" data-target="a31">පිළිතුර</button>
+      <div class="answer" id="a31"><b>පිළිතුර: (1).</b> MAC (48-bit) framing / switching — Data Link.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">32. <span class="mono">192.168.1.0/24</span> ජාලයේ භාවිත කළ හැකි host ලිපින සංඛ්‍යාව (usable hosts),</div>
+      <span class="opt"><label><input type="radio" name="q32"> (1) 254</label></span>
+      <span class="opt"><label><input type="radio" name="q32"> (2) 256</label></span>
+      <span class="opt"><label><input type="radio" name="q32"> (3) 255</label></span>
+      <span class="opt"><label><input type="radio" name="q32"> (4) 252</label></span>
+      <button class="btn small reveal" data-target="a32">පිළිතුර</button>
+      <div class="answer" id="a32"><b>පිළිතුර: (1).</b> 2<sup>8</sup>=256 − network + broadcast = 254 usable.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">33. ඊමේල් යැවීමට භාවිතා කරන ප්‍රොටොකෝලය, (ලැබීමට: POP3/IMAP)</div>
+      <span class="opt"><label><input type="radio" name="q33"> (1) SMTP</label></span>
+      <span class="opt"><label><input type="radio" name="q33"> (2) POP3</label></span>
+      <span class="opt"><label><input type="radio" name="q33"> (3) HTTP</label></span>
+      <span class="opt"><label><input type="radio" name="q33"> (4) FTP</label></span>
+      <button class="btn small reveal" data-target="a33">පිළිතුර</button>
+      <div class="answer" id="a33"><b>පිළිතුර: (1).</b> SMTP = යැවීම; POP3/IMAP = ලැබීම.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">34. මධ්‍යම හබ්/switch හරහා සියලු උපාංග සම්බන්ධ වන ජාල ආකෘතිය,</div>
+      <span class="opt"><label><input type="radio" name="q34"> (1) Star</label></span>
+      <span class="opt"><label><input type="radio" name="q34"> (2) Bus</label></span>
+      <span class="opt"><label><input type="radio" name="q34"> (3) Ring</label></span>
+      <span class="opt"><label><input type="radio" name="q34"> (4) Mesh</label></span>
+      <button class="btn small reveal" data-target="a34">පිළිතුර</button>
+      <div class="answer" id="a34"><b>පිළිතුර: (1).</b> Star — එක් නෝඩ් අසාර්ථක වුවහොත් අනෙක් ඒවාට ගැටලුවක් නැත.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">35. ජාල ආරක්ෂාව සඳහා පැමිණෙන/යන traffic පාලනය කරන උපාංගය,</div>
+      <span class="opt"><label><input type="radio" name="q35"> (1) Firewall</label></span>
+      <span class="opt"><label><input type="radio" name="q35"> (2) Switch</label></span>
+      <span class="opt"><label><input type="radio" name="q35"> (3) Router</label></span>
+      <span class="opt"><label><input type="radio" name="q35"> (4) Repeater</label></span>
+      <button class="btn small reveal" data-target="a35">පිළිතුර</button>
+      <div class="answer" id="a35"><b>පිළිතුර: (1).</b> Firewall — packet filtering/access control. Antivirus = software.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">36. පද්ධති සංවර්ධනයේ <b>පළමු අදියර</b> (SDLC),</div>
+      <span class="opt"><label><input type="radio" name="q36"> (1) අවශ්‍යතා විශ්ලේෂණය</label></span>
+      <span class="opt"><label><input type="radio" name="q36"> (2) ප්‍රාථමික සැලසුම්/සැකසුම් අධ්‍යයනය (Planning/Feasibility)</label></span>
+      <span class="opt"><label><input type="radio" name="q36"> (3) ක්‍රියාත්මක කිරීම</label></span>
+      <span class="opt"><label><input type="radio" name="q36"> (4) නඩත්තුව</label></span>
+      <button class="btn small reveal" data-target="a36">පිළිතුර</button>
+      <div class="answer" id="a36"><b>පිළිතුර: (2).</b> SDLC: Planning → Requirement Analysis → Design → Implementation → Testing/Pilot → Maintenance.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">37. “එය තාක්ෂණිකව කළ හැකිද?” — මෙය ප්‍රධාන වශයෙන් <b>කුමන</b> ශක්‍යතා සමීක්ෂණය ද?</div>
+      <span class="opt"><label><input type="radio" name="q37"> (1) ආර්ථික (Economic)</label></span>
+      <span class="opt"><label><input type="radio" name="q37"> (2) තාක්ෂණික (Technical)</label></span>
+      <span class="opt"><label><input type="radio" name="q37"> (3) මෙහෙයුම් (Operational)</label></span>
+      <span class="opt"><label><input type="radio" name="q37"> (4) සමාජ</label></span>
+      <button class="btn small reveal" data-target="a37">පිළිතුර</button>
+      <div class="answer" id="a37"><b>පිළිතුර: (2).</b> Technical = දෘඩ/මෘදු/විශේෂඥ ධාරිතාව; Economic = පිරිවැය/ප්‍රතිලාභ; Operational = පරිශීලකයින්ට ගැළපෙනවාද.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">38. DFD හි <b>“ක්‍රියාවලිය”</b> (process) නිරූපණය කරන සංකේතය,</div>
+      <span class="opt"><label><input type="radio" name="q38"> (1) රවුම්/ඉලිප්සය</label></span>
+      <span class="opt"><label><input type="radio" name="q38"> (2) සෘජුකෝණාස්‍රය</label></span>
+      <span class="opt"><label><input type="radio" name="q38"> (3) සමාන්තර රේඛා/අග්‍ර</label></span>
+      <span class="opt"><label><input type="radio" name="q38"> (4) ඕවල් දෙකක්</label></span>
+      <button class="btn small reveal" data-target="a38">පිළිතුර</button>
+      <div class="answer" id="a38"><b>පිළිතුර: (1).</b> Process = circle/bubble; Source/Sink = rectangle; Data store = two parallel lines; Data flow = arrow.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">39. <b>TPS</b> (Transaction Processing System) සහ <b>MIS</b> අතර ඇති ප්‍රධාන වෙනස — MIS <b>කුමක්</b> සපයයි ද?</div>
+      <span class="opt"><label><input type="radio" name="q39"> (1) දෛනික ගනුදෙනු සැකසීම</label></span>
+      <span class="opt"><label><input type="radio" name="q39"> (2) කළමනාකරුවන්ට වාර්තා/තීරණ සඳහා සාරාංශ</label></span>
+      <span class="opt"><label><input type="radio" name="q39"> (3) ක්‍රියාත්මක තීරණ සඳහා ‘what-if’ විශ්ලේෂණය</label></span>
+      <span class="opt"><label><input type="radio" name="q39"> (4) සමාගම් සැලසුම්කරණයට උපකාර (ESS)</label></span>
+      <button class="btn small reveal" data-target="a39">පිළිතුර</button>
+      <div class="answer" id="a39"><b>පිළිතුර: (2).</b> TPS = transactions; MIS = reports/management; DSS = decision/what-if; ESS = strategic.</div>
+    </article>
+  </div>
+<div class="mcq">
+    <article class="qcard">
+      <div class="qn">40. සම්බන්ධතාවයක එක් අගයක් මගින් අනන්‍යව හඳුනාගත හැකි අගුව,</div>
+      <span class="opt"><label><input type="radio" name="q40"> (1) ප්‍රාථමික අගුව (Primary Key)</label></span>
+      <span class="opt"><label><input type="radio" name="q40"> (2) විදේශ අගුව (Foreign Key)</label></span>
+      <span class="opt"><label><input type="radio" name="q40"> (3) අපේක්ෂක අගුව (Candidate Key)</label></span>
+      <span class="opt"><label><input type="radio" name="q40"> (4) සංයුක්ත අගුව</label></span>
+      <button class="btn small reveal" data-target="a40">පිළිතුර</button>
+      <div class="answer" id="a40"><b>පිළිතුර: (1).</b> Primary Key — UNIQUE + NOT NULL; වගුවේ පේළියක් අනන්‍යව හඳුනාගනී.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">41. සම්බන්ධතාවක් <b>2NF</b> වීමට නම් එය 1NF විය යුතු අතර,</div>
+      <span class="opt"><label><input type="radio" name="q41"> (1) සංයුක්ත ප්‍රාථමික අගුවේ <b>කොටස්</b> මත අංශ යැපීම් (partial dependency) නොතිබිය යුතුය</label></span>
+      <span class="opt"><label><input type="radio" name="q41"> (2) අනුයාත යැපීම් (transitive) නොතිබිය යුතුය</label></span>
+      <span class="opt"><label><input type="radio" name="q41"> (3) ප්‍රාථමික අගුවේ අගය නිදහස් විය යුතුය</label></span>
+      <span class="opt"><label><input type="radio" name="q41"> (4) සියලු ගුණාංග අතර යැපීම් ඉවත්විය යුතුය</label></span>
+      <button class="btn small reveal" data-target="a41">පිළිතුර</button>
+      <div class="answer" id="a41"><b>පිළිතුර: (1).</b> 2NF = no partial dependency on composite key. 3NF = no transitive dependency.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">42. <span class="mono">SELECT dept, COUNT(*) FROM emp GROUP BY dept HAVING COUNT(*) &gt; 5;</span> — ගණන් කරනු ලබන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q42"> (1) සමස්ත සේවක සංඛ්‍යාව</label></span>
+      <span class="opt"><label><input type="radio" name="q42"> (2) එක් එක් දෙපාර්තමේන්තුවේ සේවක සංඛ්‍යාව</label></span>
+      <span class="opt"><label><input type="radio" name="q42"> (3) සේවක 5ට වඩා ඇති දෙපාර්තමේන්තු පමණක්</label></span>
+      <span class="opt"><label><input type="radio" name="q42"> (4) HAVING = WHERE</label></span>
+      <button class="btn small reveal" data-target="a42">පිළිතුර</button>
+      <div class="answer" id="a42"><b>පිළිතුර: (3).</b> GROUP BY dept – aggregate; HAVING filters groups after grouping.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">43. 1NF සඳහා මූලික අවශ්‍යතාවය (අනුවර්තිත ගුණාංග ඉවත් කිරීම),</div>
+      <span class="opt"><label><input type="radio" name="q43"> (1) සියලු ගුණාංග පරමාණුක (atomic) වීම</label></span>
+      <span class="opt"><label><input type="radio" name="q43"> (2) හැම අගුවක්ම ප්‍රාථමික</label></span>
+      <span class="opt"><label><input type="radio" name="q43"> (3) අගුවක් නොතිබීම</label></span>
+      <span class="opt"><label><input type="radio" name="q43"> (4) සියලු ගුණාංග ද්විමය වීම</label></span>
+      <button class="btn small reveal" data-target="a43">පිළිතුර</button>
+      <div class="answer" id="a43"><b>පිළිතුර: (1).</b> 1NF: no repeating groups; atomic values.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">44. Flowchart හි <b>තීරණ</b> (decision) නිරූපණය කරන හැඩය,</div>
+      <span class="opt"><label><input type="radio" name="q44"> (1) සෘජුකෝණාස්‍රය</label></span>
+      <span class="opt"><label><input type="radio" name="q44"> (2) දියමන්තිය (diamond)</label></span>
+      <span class="opt"><label><input type="radio" name="q44"> (3) ඕවලය</label></span>
+      <span class="opt"><label><input type="radio" name="q44"> (4) සමාන්තරාස්‍රය</label></span>
+      <button class="btn small reveal" data-target="a44">පිළිතුර</button>
+      <div class="answer" id="a44"><b>පිළිතුර: (2).</b> Start/End = oval; Process = rectangle; Decision = diamond; I/O = parallelogram.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">45. Python හි <span class="mono">nums = [3, 1, 5]</span> නම් <span class="mono">nums[1]</span> අගය,</div>
+      <span class="opt"><label><input type="radio" name="q45"> (1) 1</label></span>
+      <span class="opt"><label><input type="radio" name="q45"> (2) 3</label></span>
+      <span class="opt"><label><input type="radio" name="q45"> (3) 5</label></span>
+      <span class="opt"><label><input type="radio" name="q45"> (4) දෝෂයක්</label></span>
+      <button class="btn small reveal" data-target="a45">පිළිතුර</button>
+      <div class="answer" id="a45"><b>පිළිතුර: (1).</b> List indexing starts at 0 → nums[0]=3, nums[1]=1, nums[2]=5.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">46. Python හි ශ්‍රිතයක් (function) නිර්වචනය කරන වචනය,</div>
+      <span class="opt"><label><input type="radio" name="q46"> (1) function</label></span>
+      <span class="opt"><label><input type="radio" name="q46"> (2) def</label></span>
+      <span class="opt"><label><input type="radio" name="q46"> (3) void</label></span>
+      <span class="opt"><label><input type="radio" name="q46"> (4) int</label></span>
+      <button class="btn small reveal" data-target="a46">පිළිතුර</button>
+      <div class="answer" id="a46"><b>පිළිතුර: (2).</b> def name(params): ...</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">47. Python ෆයිල් කියවීමට විවෘත කරන විධානය,</div>
+      <span class="opt"><label><input type="radio" name="q47"> (1) f = open('a.txt', 'r')</label></span>
+      <span class="opt"><label><input type="radio" name="q47"> (2) f = open('a.txt', 'w')</label></span>
+      <span class="opt"><label><input type="radio" name="q47"> (3) f = file('a.txt', 'read')</label></span>
+      <span class="opt"><label><input type="radio" name="q47"> (4) f = load('a.txt')</label></span>
+      <button class="btn small reveal" data-target="a47">පිළිතුර</button>
+      <div class="answer" id="a47"><b>පිළිතුර: (1).</b> 'r' = read, 'w' = write, 'a' = append.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">48. HTML5 හි <b>semantic</b> tag එකක් නොවන්නේ,</div>
+      <span class="opt"><label><input type="radio" name="q48"> (1) &lt;header&gt;</label></span>
+      <span class="opt"><label><input type="radio" name="q48"> (2) &lt;nav&gt;</label></span>
+      <span class="opt"><label><input type="radio" name="q48"> (3) &lt;article&gt;</label></span>
+      <span class="opt"><label><input type="radio" name="q48"> (4) &lt;table&gt;</label></span>
+      <button class="btn small reveal" data-target="a48">පිළිතුර</button>
+      <div class="answer" id="a48"><b>පිළිතුර: (4).</b> &lt;table&gt; දත්ත වගුව − semantic layout නොවේ. Semantic = header/nav/main/section/article/footer.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">49. සේවාදායකයේ (server) දත්ත සැකසීමට භාවිතා කරන සර්වර්-පාර්ශවික ස්ක්‍රිප්ට් භාෂාව,</div>
+      <span class="opt"><label><input type="radio" name="q49"> (1) JavaScript</label></span>
+      <span class="opt"><label><input type="radio" name="q49"> (2) PHP</label></span>
+      <span class="opt"><label><input type="radio" name="q49"> (3) HTML</label></span>
+      <span class="opt"><label><input type="radio" name="q49"> (4) CSS</label></span>
+      <button class="btn small reveal" data-target="a49">පිළිතුර</button>
+      <div class="answer" id="a49"><b>පිළිතුර: (2).</b> PHP server-side; JS (දෙපැත්තේ); HTML/CSS only client presentation.</div>
+    </article>
+    <article class="qcard">
+      <div class="qn">50. IoT උපාංගයක <b>සංවේදකය</b> (sensor) කරන දේ,</div>
+      <span class="opt"><label><input type="radio" name="q50"> (1) භෞතික පරිසරයෙන් දත්ත ලබා ගැනීම</label></span>
+      <span class="opt"><label><input type="radio" name="q50"> (2) දත්ත ප්‍රතිදානය/ක්‍රියාත්මක කිරීම</label></span>
+      <span class="opt"><label><input type="radio" name="q50"> (3) දත්ත ගබඩා කිරීම පමණි</label></span>
+      <span class="opt"><label><input type="radio" name="q50"> (4) සන්නිවේදන ප්‍රොටොකෝලයක්</label></span>
+      <button class="btn small reveal" data-target="a50">පිළිතුර</button>
+      <div class="answer" id="a50"><b>පිළිතුර: (1).</b> Sensor = input; Actuator = output; MCU processes; network transmits.</div>
+    </article>
+  </div>
+
+  <div class="key">
+    <h3>📋 පේපර් I — නිවැරදි පිළිතුරු පටුව</h3>
+    <table>
+      <thead><tr><th>1–10</th><th>11–20</th><th>21–30</th><th>31–40</th><th>41–50</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>1)(3)<br>2)(2)<br>3)(1)<br>4)(2)<br>5)(1)<br>6)(2)<br>7)(1)<br>8)(1)<br>9)(1)<br>10)(2)</td>
+          <td>11)(2)<br>12)(2)<br>13)(2)<br>14)(2)<br>15)(1)<br>16)(2)<br>17)(1)<br>18)(3)<br>19)(1)<br>20)(2)</td>
+          <td>21)(4)<br>22)(2)<br>23)(4)<br>24)(1)<br>25)(1)<br>26)(2)<br>27)(1)<br>28)(1)<br>29)(3)<br>30)(1)</td>
+          <td>31)(1)<br>32)(1)<br>33)(1)<br>34)(1)<br>35)(1)<br>36)(2)<br>37)(2)<br>38)(1)<br>39)(2)<br>40)(1)</td>
+          <td>41)(1)<br>42)(3)<br>43)(1)<br>44)(2)<br>45)(1)<br>46)(2)<br>47)(1)<br>48)(4)<br>49)(2)<br>50)(1)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<section id="p2">
+  <h2 class="section-title">4. පේපර් II — කොටස A (ව්‍යුහාත්මක රචනා — සියලු ප්‍රශ්න 4ට ම)</h2>
+  <div class="paper-head">
+    <p><b>උපදෙස්:</b> ප්‍රශ්න සියල්ලට පිළිතුරු සපයන්න. ප්‍රශ්නයක් සඳහා ලකුණු <b>10</b> බැගින්. පිළිතුරු සපයන විට කෙටි, පැහැදිලි, සටහන් සහිත විය යුතුය. සැලකිය යුතු විස්තර අවශ්‍ය නොවන බව මතක තබා ගන්න — හරියටම ඉල්ලූ දේ ලියන්න.</p>
+  </div>
+
+  <!-- Q1 -->
+  <article class="paper2-q" id="pq1">
+    <p class="est">ප්‍රශ්නය 1 — මූලික සංකල්ප, දත්ත නිරූපණය සහ ඩිජිටල් පරිපථ (ලකුණු 10)</p>
+    <p>ක්‍රීඩා තරඟයක ප්‍රතිඵල පරිගණක පද්ධතියක ගබඩා කරයි. ලකුණු 100 යනු ෂඩ්දශම (hex) <span class="mono">64</span> ලෙස ද, ලකුණු −5 යනු 2's complement ද්විමයයෙන් ද නිරූපණය කරයි.</p>
+    <p><b>(a)</b> <span class="mono">64<sub>16</sub></span> දශම අගය සහ ද්විමය අගය ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(b)</b> බිට් 8 ක 2's complement ආකාරයෙන් දශම අගය −5 නිරූපණය කරන්න. ඔබේ ක්‍රමය පෙන්වන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(c)</b> පහත තර්ක ප්‍රකාශනය සලකා බලන්න: <span class="gate">F = (A + B) · (A + B′)</span>. බූලීය වීජ ගණිත නියම භාවිතයෙන් මෙය සරල කරන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(d)</b> පහත සත්‍ය වගුව සම්පූර්ණ කර <span class="gate">F = A ⊕ B</span> වුවද පරීක්ෂා කරන්න.</p>
+    <div class="figure-box">
+      <table style="width:220px;margin:0 auto">
+        <thead><tr><th>A</th><th>B</th><th>A⊕B</th><th>A·B</th></tr></thead>
+        <tbody><tr><td>0</td><td>0</td><td>_</td><td>_</td></tr><tr><td>0</td><td>1</td><td>_</td><td>_</td></tr><tr><td>1</td><td>0</td><td>_</td><td>_</td></tr><tr><td>1</td><td>1</td><td>_</td><td>_</td></tr></tbody>
+      </table>
+      <span style="color:var(--red)">(ලකුණු 2)</span>
+    </div>
+    <p><b>(e)</b> පද්ධතිය දශම ලකුණු 0–127 අතර අගයන් ගබඩා කරයි. මෙම සියලු අගයන් නිරූපණය කිරීමට අවශ්‍ය <b>අවම බිට් ගණන</b> ලියා එයට හේතුව කෙටියෙන් දක්වන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <button class="btn reveal" data-target="pa1">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa1">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) 6×16+4 = <b>100<sub>10</sub></b>; ද්විමය = <b>1100100<sub>2</sub></b> (මුල් digits: 64→ 0110 0100). </li>
+        <li>(b) +5=00000101 → 1's=11111010 → 2's=11111011. </li>
+        <li>(c) (A+B)(A+B′) = A + BB′ = A + 0 = <b>A</b>.</li>
+        <li>(d) A⊕B: 0,1,1,0; A·B: 0,0,0,1.</li>
+        <li>(e) 100>63 බැවින් බිට් 7 (0–127).</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="paper2-q" id="pq2">
+    <p class="est">ප්‍රශ්නය 2 — මෙහෙයුම් පද්ධති + ජාලකරණය (ලකුණු 10)</p>
+    <p>විශ්වවිද්‍යාල පරිගණක රසායනාගාරයක පරිගණක හතරක් (C1–C4) Router, Switch සහ Firewall මගින් අන්තර්ජාලයට සම්බන්ධ වේ. සැකසුම් තත්ත්ව (process state), CPU උපලේඛන සහ IP ලිපින ද පරීක්ෂා කරයි.</p>
+    <p><b>(a)</b> පහත සැකසුම් තත්ත්ව අතර අනුකූල සම්බන්ධතා නිවැරදිව ලියන්න: New → Ready → Running → Waiting/Blocked → Terminated. පහත සිදුවීමක් සඳහා තත්ත්වය ලියන්න: <i>“සැකසුමක් HTTP request කරන අතර ජාලයෙන් ප්‍රතිචාරයක් එනතුරු බලා සිටීම”</i>. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(b)</b> පහත සැකසුම්වල පැමිණි අනුපිළිවෙල ඇත:</p>
+    <div class="figure-box">
+      <table style="width:280px;margin:0 auto">
+        <thead><tr><th>Process</th><th>Arrival</th><th>Burst (ms)</th></tr></thead>
+        <tbody><tr><td>P1</td><td>0</td><td>4</td></tr><tr><td>P2</td><td>1</td><td>3</td></tr><tr><td>P3</td><td>2</td><td>5</td></tr></tbody>
+      </table>
+    </div>
+    <p style="margin-top:8px">FCFS භාවිතයෙන් සම්පූර්ණ කරන අනුපිළිවෙල සහ සාමාන්‍ය පොරොත්තු කාලය ගණනය කරන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(c)</b> ස්විචය (switch) මගින් MAC ලිපිනය සහ IP ලිපිනය අතර වෙනස පැහැදිලි කරන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(d)</b> රසායනාගාරයට <span class="mono">192.168.10.0/26</span> උපජාලයක් ලබා දී ඇත. උපජාල ආවරණය (subnet mask), මුළු host ලිපින සංඛ්‍යාව සහ usable host සංඛ්‍යාව ලියන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <button class="btn reveal" data-target="pa2">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa2">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) ප්‍රතිචාරය බලාපොරොත්තුවෙන් සිටින → <b>Waiting/Blocked</b> (I/O වෙනුවෙන්).</li>
+        <li>(b) FCFS අනුපිළිවෙල: P1(0–4), P2(4–7), P3(7–12). Waiting: P1=0, P2=4−1=3, P3=7−2=5 → සාමාන්‍ය = (0+3+5)/3 = <b>2.67</b>. </li>
+        <li>(c) MAC = data-link, 48-bit, දෘඩාංගවලට ස්ථාවර; IP = network, logical, වෙනස් විය හැක, routing.</li>
+        <li>(d) /26 → mask 255.255.255.<b>192</b>; host bits 6 → 2<sup>6</sup>=<b>64</b>; usable = <b>62</b>.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+<section id="p2a2">
+  <!-- Q3 -->
+  <article class="paper2-q" id="pq3">
+    <p class="est">ප්‍රශ්නය 3 — පද්ධති විශ්ලේෂණය සහ සැලසුම (ලකුණු 10)</p>
+    <p>පාසල් පුස්තකාලයක් දැනට කඩදාසි මගින් පොත් ලියාපදිංචිය සහ ණය දීම කරයි. එය ඉලෙක්ට්‍රොනික “පුස්තකාල කළමනාකරණ පද්ධතියක්” (Library Management System) ලෙස සංවර්ධනය කිරීමට තීරණය කරයි.</p>
+    <p><b>(a)</b> මෙම පද්ධතියේ <b>ආදාන</b>, <b>සැකසුම්</b>, <b>ප්‍රතිදානය</b> සහ <b>ප්‍රතිපෝෂණ</b> දැක්වෙන සිතියමක් (context/system diagram) ලෙස අඳින්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(b)</b> “නව පද්ධතියට ප‍රමාණවත් ගුරු/ශිෂ්‍ය දත්ත විශාල ප්‍රමාණයක් නිරවද්‍යව ඇතුළ කළ හැකිද?” — මෙය තාක්ෂණික, ආර්ථික හෝ මෙහෙයුම් ශක්‍යතාවයක් ද යන්න ලියන්න. <span style="color:var(--red)">(ලකුණු 1)</span></p>
+    <p><b>(c)</b> පද්ධතියේ <b>සම්පත්</b> (resources) සහ <b>ප්‍රතිදාන</b> පැහැදිලි කරන context DFD එකක (Level-0) සංකේත නිරූපණ <b>තුනක්</b> ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(d)</b> පුස්තකාල අවශ්‍යතා හඳුනාගැනීමට භාවිත කළ හැකි <b>දත්ත රැස්කිරීමේ තාක්ෂණ දෙකක්</b> නම් කර එකක ප්‍රයෝජනය ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(e)</b> නව පද්ධතිය <b>සමාන්තර (parallel)</b> ක්‍රියාත්මක කිරීම සහ <b>සෘජු (direct)</b> ක්‍රියාත්මක කිරීම අතර ඇති එක් වෙනසක් ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <button class="btn reveal" data-target="pa3">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa3">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) ආදාන = පොත් දත්ත, සාමාජික දත්ත, ණය දීම; සැකසුම් = ලියාපදිංචිය, හිඟ වලංගුකරණය; ප්‍රතිදාන = ණය වාර්තා, ලේඛන, දැනුම්දීම්; Feedback = පිළිගැනීම/දෝෂය.</li>
+        <li>(b) <b>තාක්ෂණික</b> (Technical) — දත්ත හැසිරවීමේ ධාරිතාව.</li>
+        <li>(c) Process (circle), Data store (two lines), Source/Sink (rectangle), Data flow (arrow).</li>
+        <li>(d) සම්මුඛ පරීක්ෂාව, ප්‍රශ්නාවලිය, නිරීක්ෂණය, ලේඛන විශ්ලේෂණය.</li>
+        <li>(e) Parallel — පැරණි+නව දෙකම ගමන්, අවදානම අඩු, වියදම් වැඩි; Direct — එකවර මාරුවීම, ඉක්මන් නමුත් අවදානම්.</li>
+      </ul>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="paper2-q" id="pq4">
+    <p class="est">ප්‍රශ්නය 4 — දත්ත සමුදාය කළමනාකරණය + SQL (ලකුණු 10)</p>
+    <p>විශ්වවිද්‍යාලයක පාඨමාලා (Course) සහ ශිෂ්‍ය (Student) ලියාපදිංචි කිරීමේ <b>Enroll</b> සම්බන්ධතාවයක් පහත දැක්වේ. ශිෂ්‍යයෙක් බොහෝ පාඨමාලාවලට ලියාපදිංචි වන අතර, පාඨමාලාවකට ශිෂ්‍යයින් බොහෝ දෙනෙක් ලියාපදිංචි වෙති.</p>
+    <p><b>(a)</b> මෙම අවස්ථාවේදී <b>ER සම්බන්ධතා ආකාරය</b> (cardinality) ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(b)</b> Enroll සම්බන්ධතාවයේ <b>ප්‍රාථමික අගුව</b> (composite primary key) ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(c)</b> පහත අනුවර්තිත (denormalized) වගුව සලකා බලන්න:</p>
+    <div class="figure-box">
+      <table style="width:340px;margin:0 auto">
+        <thead><tr><th>EnrollID</th><th>StudentID</th><th>Name</th><th>CourseID</th><th>CourseName</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>S1</td><td>Kasun</td><td>C1</td><td>Python</td></tr>
+          <tr><td>2</td><td>S1</td><td>Kasun</td><td>C2</td><td>Networking</td></tr>
+          <tr><td>3</td><td>S2</td><td>Nimal</td><td>C1</td><td>Python</td></tr>
+          <tr><td>4</td><td>S3</td><td>Nuwan</td><td>C3</td><td>DBMS</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="margin-top:8px">මෙය <b>1NF</b> තත්ත්වයේ <b>පවතින්නේද</b> නැද්ද යන්න පැහැදිලි කරන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(d)</b> මෙම වගුව <b>2NF</b> විට බෙදිය හැකි (වගු) සම්බන්ධතා ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(e)</b> “Python” පාඨමාලාවට ලියාපදිංචි වූ සියලු ශිෂ්‍යයින්ගේ නම් ලබාගැනීමට අවශ්‍ය SQL ප්‍රශ්නය ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <button class="btn reveal" data-target="pa4">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa4">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) <b>M:N</b>.</li>
+        <li>(b) <b>(StudentID, CourseID)</b> — සංයුක්ත ප්‍රාථමික අගුව.</li>
+        <li>(c) ඔව් — සියලු අගයන් පරමාණුක, repeating groups නැත.</li>
+        <li>(d) Enroll(StudentID, CourseID), Student(StudentID, Name), Course(CourseID, CourseName).</li>
+        <li>(e) <code>SELECT s.Name FROM Student s JOIN Enroll e ON s.StudentID=e.StudentID JOIN Course c ON e.CourseID=c.CourseID WHERE c.CourseName='Python';</code></li>
+      </ul>
+    </div>
+  </article>
+</section>
+<section id="p2b">
+  <h2 class="section-title">5. පේපර් II — කොටස B (රචනා ප්‍රශ්න — 6 න් 4ක්)</h2>
+  <div class="warn"><b>උපදෙස්:</b> ප්‍රශ්න 6ක් (Q5–Q10) දී ඇත. <b>ඕනෑම ප්‍රශ්න 4කට</b> පමණක් පිළිතුරු සපයන්න. එක් ප්‍රශ්නයකට <b>ලකුණු 10</b> බැගින්. රචනා පිළිතුරු සඳහා පැහැදිලි සටහන් සහ කෙටි විස්තර භාවිත කරන්න.</div>
+
+  <article class="paper2-q" id="pq5">
+    <p class="est">ප්‍රශ්නය 5 — දත්ත නිරූපණය සහ පරිගණක ගෘහ නිර්මාණය (ලකුණු 10)</p>
+    <p><b>(a)</b> වොන් නියුමන් ගෘහ නිර්මාණයේ <b>මතක</b>, <b>ALU</b>, <b>පාලන ඒකකය</b> සහ <b>ආදාන/ප්‍රතිදාන</b> අතර ඇති සම්බන්ධතාවය <b>කොටු-ඊතල</b> සටහනකින් දක්වන්න. <span style="color:var(--red)">(ලකුණු 4)</span></p>
+    <p><b>(b)</b> fetch–execute චක්‍රයේ පියවර <b>තුනක්</b> (fetch, decode, execute) කෙටියෙන් විස්තර කරන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(c)</b> ද්විමය <span class="mono">1010.11</span> දශමයට පරිවර්තනය කරන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <button class="btn reveal" data-target="pa5">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa5">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) Memory ↔ ALU, Register; CU ↔ ALU/Memory/I/O; I/O ↔ Memory.</li>
+        <li>(b) Fetch (PC → address, instruction → IR, PC+1), Decode (CU interprets), Execute (ALU/registers perform).</li>
+        <li>(c) 8 + 0 + 2 + 0 + 0.5 + 0.25 = <b>10.75<sub>10</sub></b>.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="paper2-q" id="pq6">
+    <p class="est">ප්‍රශ්නය 6 — දත්ත සන්නිවේදනය සහ ජාලකරණය (ලකුණු 10)</p>
+    <p><b>(a)</b> LAN එකක් සඳහා <b>Star</b> ටොපොලොජිය තෝරාගැනීමට හේතු දෙකක් ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(b)</b> OSI ආකෘතියේ ස්තර <b>හත</b> අනුපිළිවෙලට නම් කර <b>Transport ස්තරයේ</b> කාර්යය ලියන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(c)</b> <span class="mono">192.168.1.0/27</span> ජාලයේ subnet mask, host bits සංඛ්‍යාව සහ usable host සංඛ්‍යාව ගණනය කරන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(d)</b> <b>ඩිජිටල් පරතරය</b> සහ <b>ජාල ආරක්ෂාව</b> (network security) සඳහා එක් ප්‍රතික්‍රියාවක් බැගින් ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <button class="btn reveal" data-target="pa6">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa6">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) එක් කේබල්/නෝඩ් අසාර්ථක වුවද අනෙක් උපාංග සම්බන්ධව පවතී; පහසුවෙන් නෝඩ් එකතු/ඉවත් කළ හැක; DIY management.</li>
+        <li>(b) Physical, Data Link, Network, Transport, Session, Presentation, Application. Transport = segmenting + port-based delivery.</li>
+        <li>(c) /27 → mask 255.255.255.<b>224</b>; host bits = 5; usable = 2<sup>5</sup>−2 = <b>30</b>.</li>
+        <li>(d) Digital divide → පාසල්වලට පරිගණක/අන්තර්ජාලය ලබාදීම; security → Firewall, encryption, antivirus, training.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="paper2-q" id="pq7">
+    <p class="est">ප්‍රශ්නය 7 — පද්ධති සංවර්ධන ජීවන චක්‍රය (ලකුණු 10)</p>
+    <p>අන්තර්ජාලයට සම්බන්ධ “ඉලෙක්ට්‍රොනික සෞඛ්‍ය වාර්තා” (EHR) පද්ධතියක් සංවර්ධනය කිරීමට යෝජනා වී ඇත.</p>
+    <p><b>(a)</b> SDLC අදියර <b>පහ</b> අනුපිළිවෙලින් නම් කර <b>“අවශ්‍යතා විශ්ලේෂණය”</b> අදියර හි ප්‍රධාන ක්‍රියාවක් ලියන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(b)</b> Waterfall, Iterative/Agile, Spiral ආකෘති අතර <b>එකක්</b> තෝරාගෙන එය EHR පද්ධතියට <b>ගැළපීමට හේතු</b> දෙකක් ලියන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(c)</b> <b>Data Flow Diagram (DFD)</b> ඇඳීමට අවශ්‍ය දත්ත ප්‍රවාහ සංකේත දෙකක් ලියා ඒවායේ අර්ථ දක්වන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(d)</b> පද්ධතියේ <b>තාක්ෂණික</b> සහ <b>ආර්ථික</b> ශක්‍යතා සමීක්ෂණවල අර්ථය එක් වාක්‍ය බැගින් දක්වන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <button class="btn reveal" data-target="pa7">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa7">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) Planning → Analysis → Design → Implementation → Testing/Maintenance. Analysis = requirements gathering/DATA modeling/DFD.</li>
+        <li>(b) e.g. Agile: changing requirements, iterative feedback, early delivery; Waterfall: well-defined stages, documentation; Spiral: risk management.</li>
+        <li>(c) Data flow (arrow), external entity (rectangle), process (circle), data store (two lines).</li>
+        <li>(d) Technical = දෘඩ/මෘදු/දත්ත/මානව ධාරිතාව තිබේද; Economic = පිරිවැය vs ප්‍රතිලාභ.</li>
+      </ul>
+    </div>
+  </article>
+</section>
+<section id="p2b2">
+  <article class="paper2-q" id="pq8">
+    <p class="est">ප්‍රශ්නය 8 — දත්ත සමුදාය නිර්මාණය සහ SQL (ලකුණු 10)</p>
+    <p>රෝහලක “Patient”, “Doctor” සහ “Appointment” සම්බන්ධතා සහිත දත්ත සමුදායක් සැලසුම් කරයි.</p>
+    <p><b>(a)</b> <b>Appointment</b> සම්බන්ධතාවයේ සංයුක්ත ප්‍රාථමික අගුවක් සහිත ER සටහනේ <b>කොටසක්</b> (Patient, Doctor, Appointment) ඇඳීමට අවශ්‍ය. Patient–Appointment සම්බන්ධතා ආකාරය ලියන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(b)</b> පහත SQL වගු ප්‍රශ්න ලියන්න:
+      <ol>
+        <li>Patient වගුවේ සියලු පේළි තෝරාගන්න.</li>
+        <li>එක් එක් doctor සඳහා appointment ගණන ගණනය කරන්න.</li>
+      </ol>
+      <span style="color:var(--red)">(ලකුණු 4)</span>
+    </p>
+    <p><b>(c)</b> මෙම දත්ත සමුදායයේ <b>යොමු අඛණ්ඩතාව</b> (referential integrity) සහතික කරන අගුවේ වර්ගය ලියන්න. <span style="color:var(--red)">(ලකුණු 1)</span></p>
+    <p><b>(d)</b> <b>1NF → 2NF → 3NF</b> යන අදියරෙහි අරමුණ එක් වාක්‍ය බැගින් ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <button class="btn reveal" data-target="pa8">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa8">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) Patient–Appointment = <b>1:M</b> (1 patient has many appointments); Doctor–Appointment = 1:M.</li>
+        <li>(b) <code>SELECT * FROM Patient;</code> ; <code>SELECT doctor, COUNT(*) AS total FROM Appointment GROUP BY doctor;</code></li>
+        <li>(c) <b>Foreign key</b> (referential integrity).</li>
+        <li>(d) 1NF = atomic values; 2NF = no partial dependency; 3NF = no transitive dependency.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="paper2-q" id="pq9">
+    <p class="est">ප්‍රශ්නය 9 — ක්‍රමලේඛනය (ලකුණු 10)</p>
+    <p><b>(a)</b> “පරීක්ෂණ ලකුණු තුනක (mark1, mark2, mark3) සාමාන්‍යය ගණනය කොට, සාමාන්‍යය 50ට වැඩි නම් ‘Pass’ නොවේ නම් ‘Fail’ ප්‍රදර්ශනය කරන්න.” මේ සඳහා <b>flowchart</b> ඇඳීමට අවශ්‍ය සංකේත දෙකක් නම් කරන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(b)</b> ඉහත ගැටලුවට <b>pseudocode</b> ලියන්න. <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(c)</b> පහත Python කේතය ක්‍රියාත්මක වූ විට ප්‍රතිදානය ලියන්න:</p>
+    <pre>marks = [65, 42, 78, 90, 55]
+total = 0
+for m in marks:
+    if m > 50:
+        total = total + m
+print(total)</pre>
+    <span style="color:var(--red)">(ලකුණු 2)</span>
+    <p><b>(d)</b> Python හි <b>list</b> සහ <b>dictionary</b> අතර ඇති එක් වෙනසක් ලියන්න. <span style="color:var(--red)">(ලකුණු 1)</span></p>
+    <p><b>(e)</b> <b>Exception handling</b> අවශ්‍ය වන්නේ ඇයි? එක් හේතුවක් ලියන්න. <span style="color:var(--red)">(ලකුණු 1)</span></p>
+    <button class="btn reveal" data-target="pa9">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa9">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) Oval (start/end), rectangle (process), parallelogram (I/O), diamond (decision).</li>
+        <li>(b) READ mark1,mark2,mark3; IF avg>50 THEN 'Pass' ELSE 'Fail'; END.</li>
+        <li>(c) 65+78+90+55 = <b>288</b>.</li>
+        <li>(d) list = ordered/indexed mutable; dict = key→value pairs.</li>
+        <li>(e) Runtime errors (division by zero, file not found) — වැඩසටහන කඩාවැටීමෙන් වළක්වයි.</li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="paper2-q" id="pq10">
+    <p class="est">ප්‍රශ්නය 10 — වෙබ් සංවර්ධනය + IoT/නව ප්‍රවණතා (ලකුණු 10)</p>
+    <p><b>(a)</b> HTML හි <b>form</b> එකක් <b>method="POST"</b> සහිතව යැවීමට අවශ්‍ය අවස්ථාවක් ලියන්න (POST භාවිතා කරන්නේ ඇයි?). <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(b)</b> ඉහත දත්ත ලබාගන්නා <b>PHP</b> කේතයේ උදාහරණයක් ලියන්න (<span class="mono">$_POST['name']</span>). <span style="color:var(--red)">(ලකුණු 3)</span></p>
+    <p><b>(c)</b> <b>Client–server</b> ගෘහ නිර්මාණයේ සේවාදායකයාගේ සහ සේවාදායකයේ භූමිකාව ලියන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <p><b>(d)</b> IoT පද්ධතියක <b>සංවේදක</b> (sensor), <b>ක්‍රියාකාරක</b> (actuator) සහ <b>මයික්‍රොකොන්ට්‍රෝලරය</b> අතර සම්බන්ධය එක් වාක්‍යයකින් දක්වන්න. <span style="color:var(--red)">(ලකුණු 2)</span></p>
+    <button class="btn reveal" data-target="pa10">ලකුණු දීමේ මාර්ගෝපදේශය</button>
+    <div class="answer" id="pa10">
+      <b>මාර්ගෝපදේශය:</b>
+      <ul>
+        <li>(a) e.g. registration/login form — POST hides data, allows larger/sensitive data, server-side processing.</li>
+        <li>(b) <code>&lt;?php $name = $_POST['name']; echo $name; ?&gt;</code></li>
+        <li>(c) Client requests (browser), server processes + returns (HTTP).</li>
+        <li>(d) Sensor gathers environment data → Microcontroller (MCU) processes → Actuator performs action → Network sends to cloud.</li>
+      </ul>
+    </div>
+  </article>
+
+  <div class="key">
+    <h3>📑 පේපර් II — සාරාංශ උපදෙස්</h3>
+    <ul>
+      <li>කොටස A සියලු ප්‍රශ්නවලට කෙටි, සංවිධානාත්මක පිළිතුරු දෙන්න.</li>
+      <li>රචනා සඳහා <b>නිශ්චිත</b> ප්‍රශ්න <b>4ක්</b> තෝරාගෙන <b>එක් එක් ප්‍රශ්නයට</b> වෙනම පිටුව භාවිත කරන්න.</li>
+      <li>සටහන්/චිත්‍ර (DFD, ERD, flowchart, topology) සකස් කරන්න — ලකුණු වැඩි.</li>
+      <li>කාලය කළමනාකරණය: Part A 60මි, Part B 90මි, ඉතිරි පරීක්ෂාවට.</li>
+    </ul>
+  </div>
+</section>
+<section id="master">
+  <h2 class="section-title">6. 🔥 මාස්ටර් පොයින්ට්ස් — ප්‍රශ්නයට සෘජුවම එන කරුණු (ඒකක අනුව නොව)</h2>
+  <div class="warn">මෙම කොටස <b>විෂය අනුව</b> බෙදා නැත. <b>ප්‍රශ්නපත්‍රයේ සෘජුවම අසන ලකුණු</b> දම්මැටි-අනුව (point list) දැක්වේ. ඕනෑම තැනකින් අසා තිබූ දෙයක් — මෙතැනින් මතක් වේවි. <b>දවසේ එක් වරක්</b> මෙය බලන්න = දෝපමින් (dopamine) මතකය!</div>
+
+  <div class="grid2">
+    <div style="background:linear-gradient(135deg,#fff3e0,#ffe0b2);border:2px solid #f5a623;border-radius:14px;padding:14px">
+      <h3 style="margin-top:0;color:#b26a00">⚡ 97% දෙයක් ප්‍රශ්නයට එන ලකුණු — ප්‍රථමයෙන් කටපාඩම්</h3>
+      <ul class="notes">
+        <li>🔢 <b>අංක පද්ධති</b> — 10110₂ → 22₁₀; A3₁₆ → 10100011₂; −5 = 11111011₂ (8-bit 2's complement).</li>
+        <li>🚪 <b>තර්ක ද්වාර</b> — AND/OR/XOR/NAND/NOR සත්‍ය වගු; (A·B)′ = A′+B′ (De Morgan).</li>
+        <li>➕ <b>Adder</b> — Half: Sum=A⊕B, Carry=A·B; Full: Sum=A⊕B⊕Cin.</li>
+        <li>🧠 <b>CPU</b> — Fetch→Decode→Execute; IR, PC, MAR, MDR, Accumulator.</li>
+        <li>📊 <b>CPU උපලේඛන</b> — FCFS, SJF; Waiting = Turnaround − Burst; සාමාන්‍ය = Σ/n.</li>
+        <li>🔄 <b>ක්‍රියාවලි තත්ත්ව</b> — Ready→Running→Waiting→Ready.</li>
+        <li>🌐 <b>OSI 7</b> — Physical→Application; Transport=ports+TCP/UDP; Network=IP+routing.</li>
+        <li>📮 <b>IP Subnet</b> — /26 → mask 255.255.255.192; usable = 2<sup>6</sup>−2 = 62.</li>
+        <li>🗺️ <b>DFD</b> — Process (රවුම), Data Store (සමාන්තර රේඛා), External (සෘජුකෝණාස්‍රය), Flow (ඊතලය).</li>
+        <li>📜 <b>SDLC</b> — Planning→Analysis→Design→Implementation→Testing→Maintenance.</li>
+        <li>💾 <b>DBMS Keys</b> — PK (අනන්‍ය+NOT NULL), FK (යොමු අඛණ්ඩතාව), Composite.</li>
+        <li>🔑 <b>Normalization</b> — 1NF (පරමාණුක), 2NF (අංශ නැත), 3NF (අනුයාත නැත).</li>
+        <li>🐍 <b>Python</b> — list index 0 සිට; dict key-value; def; file open('r'); try/except.</li>
+        <li>🌍 <b>HTML/PHP</b> — semantic tags; form method POST; $_POST; mysqli_query.</li>
+      </ul>
+    </div>
+
+    <div style="background:linear-gradient(135deg,#e8f5e9,#c8e6c9);border:2px solid #43a047;border-radius:14px;padding:14px">
+      <h3 style="margin-top:0;color:#2e7d32">💎 පේපර් II — රචනාවලට එන “වැදගත්ම” කුඩා න්‍යාය පහක්</h3>
+      <ol class="notes">
+        <li><b>වොන් නියුමන් ගෘහ නිර්මාණය</b> — සංරචක 4 + stored-program + fetch-execute චක්‍රය. <i>(චිත්‍රය අඳින්න.)</i></li>
+        <li><b>මතක ධුරාවලිය</b> — Registers→Cache→RAM→ROM→Secondary; අස්ථායි (RAM/cache) vs ස්ථායි (ROM/HDD).</li>
+        <li><b>ජාල ස්වරූප සහ උපාංග</b> — Star/Bus/Ring/Mesh; Router vs Switch vs Hub; Firewall. <i>(topology චිත්‍රය.)</i></li>
+        <li><b>තොරතුරු පද්ධති වර්ග</b> — TPS (ගනුදෙනු), MIS (වාර්තා), DSS (තීරණ/what-if), EIS (උපාය).</li>
+        <li><b>සංවර්ධන ආකෘති</b> — Waterfall (අදියර), Agile (කුඩා/නිතර), Spiral (අවදානම්).</li>
+      </ol>
+      <div class="tip"><b>ඉලාස්ටර්:</b> පේපර් II හි කොටස A හරියටම “චිත්‍ර + අකුරු + කෙටි ප්‍රශ්න 3-4” අඩංගුයි. එබැවින් මෙම 5 න්‍යායන් “ඇඳීමට-හැකි” විය යුතුයි.</div>
+    </div>
+  </div>
+
+  <!-- HTML Tag Master -->
+  <div style="margin-top:20px;background:linear-gradient(120deg,#1a1a2e,#16213e,#0f3460);border-radius:20px;padding:18px;color:#fff">
+    <h3 style="margin-top:0;color:#ffd93d;text-align:center;font-size:1.6rem">🌈 HTML TAG MASTER — දෝපමින් ස්ටෝර්ම් 💣</h3>
+    <p style="text-align:center;color:#e0e0e0">TP එකක් මෙන් — වර්ණයක්, අකුරක් = එක් මතකයක්. සෑම සටහනක්ම HTML “tag” — මේ පිළිතුරු 10 රචනාවට යනවා.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px">
+      <div style="background:#ef5350;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.6rem;font-weight:800">&lt;html&gt;</div><div style="font-size:.8rem">මුල මූලික ඇමරුම</div></div>
+      <div style="background:#ab47bc;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;head&gt;</div><div style="font-size:.8rem">මෙටා/ශීර්ෂ</div></div>
+      <div style="background:#7c4dff;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.5rem;font-weight:800">&lt;body&gt;</div><div style="font-size:.8rem">පෙනෙන කොටස</div></div>
+      <div style="background:#42a5f5;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;header&gt;</div><div style="font-size:.8rem">ඉහළ තීරුව</div></div>
+      <div style="background:#26a69a;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;nav&gt;</div><div style="font-size:.8rem">සංචාලන ලින්ක්</div></div>
+      <div style="background:#66bb6a;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;main&gt;</div><div style="font-size:.8rem">ප්‍රධාන අන්තර්ගත</div></div>
+      <div style="background:#ffa726;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;section&gt;</div><div style="font-size:.8rem">කොටස</div></div>
+      <div style="background:#ff7043;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;article&gt;</div><div style="font-size:.8rem">වෙනම ලිපිය</div></div>
+      <div style="background:#ec407a;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;footer&gt;</div><div style="font-size:.8rem">පතුල</div></div>
+      <div style="background:#5c6bc0;border-radius:12px;padding:10px 8px;text-align:center"><div style="font-size:1.4rem;font-weight:800">&lt;form&gt;</div><div style="font-size:.8rem">දත්ත ඇතුළු කිරීම</div></div>
+    </div>
+    <div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px">
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px">
+        <h4 style="color:#ffd93d;margin-top:0">🧩 Semantic Layout මතක ක්‍රමය</h4>
+        <p style="margin:.2em 0;color:#eee"><b>H–N–M–S–A–F</b> = Header, Nav, Main, Section, Article, Footer.<br><i>“හැම නැවත මෙන් සෑම අඳුරේ ෆයිල්.”</i></p>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px">
+        <h4 style="color:#ffd93d;margin-top:0">📝 Form Input ලකුණු</h4>
+        <pre style="margin:0;background:#0d2b30;color:#d8f5f5;font-size:.82rem">&lt;input type="text" name="n"&gt;
+&lt;input type="email"&gt;
+&lt;input type="password"&gt;
+&lt;input type="number"&gt;
+&lt;input type="radio"&gt;
+&lt;input type="checkbox"&gt;
+&lt;button type="submit"&gt;Send&lt;/button&gt;</pre>
+      </div>
+      <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:12px">
+        <h4 style="color:#ffd93d;margin-top:0">🎨 CSS මතක ක්‍රමය</h4>
+        <pre style="margin:0;background:#0d2b30;color:#d8f5f5;font-size:.82rem">selector { property: value; }
+h1 { color: teal; }
+#id { background: #eee; }
+.class { border: 1px solid; }
+/* Box: content→padding→border→margin */</pre>
+      </div>
+    </div>
+  </div>
+
+  <!-- Python Master -->
+  <div style="margin-top:20px;background:linear-gradient(120deg,#0d1b2a,#1b263b,#415a77);border-radius:20px;padding:18px;color:#fff">
+    <h3 style="margin-top:0;color:#ffd166;text-align:center;font-size:1.6rem">🐍 PYTHON MASTER — වැඩිම ලකුණු එන කොටස 🧠</h3>
+    <p style="text-align:center;color:#e0e0e0">Programming (Unit 9) = <b>~25%</b>. මේ කේත කුඩා කොටස් <b>පත්‍රිකාවේ ඉල්ලනවා</b> — පිළිතුරු සෘජුව.</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px">
+      <div style="background:rgba(255,255,255,.10);border-radius:14px;padding:12px">
+        <h4 style="color:#4fc3f7;margin-top:0">1️⃣ List &amp; Loop</h4>
+        <pre style="margin:0;background:#0d2b30;color:#d8f5f5;font-size:.82rem">nums = [3, 1, 5]
+nums[0]      # 3
+nums.append(7)
+total = 0
+for n in nums:
+    total += n
+print(total)   # 16</pre>
+        <p style="color:#eee;font-size:.8rem">👉 list = ordered, mutable; index 0 සිට.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.10);border-radius:14px;padding:12px">
+        <h4 style="color:#f48fb1;margin-top:0">2️⃣ Dict</h4>
+        <pre style="margin:0;background:#0d2b30;color:#d8f5f5;font-size:.82rem">d = {"name":"Kasun","age":20}
+d["city"] = "Colombo"
+print(d["name"])
+for k, v in d.items():
+    print(k, v)</pre>
+        <p style="color:#eee;font-size:.8rem">👉 dict = key→value pairs.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.10);border-radius:14px;padding:12px">
+        <h4 style="color:#ffd54f;margin-top:0">3️⃣ Function</h4>
+        <pre style="margin:0;background:#0d2b30;color:#d8f5f5;font-size:.82rem">def avg(a,b,c):
+    return (a+b+c)/3
+print(avg(6,8,10))  # 8.0</pre>
+        <p style="color:#eee;font-size:.8rem">👉 <code>def</code> → ශ්‍රිතය; return → අගය.</p>
+      </div>
+      <div style="background:rgba(255,255,255,.10);border-radius:14px;padding:12px">
+        <h4 style="color:#81c784;margin-top:0">4️⃣ File / Exception</h4>
+        <pre style="margin:0;background:#0d2b30;color:#d8f5f5;font-size:.82rem">try:
+  f = open("a.txt","r")
+  for line in f: print(line.strip())
+except FileNotFoundError:
+  print("No file")</pre>
+        <p style="color:#eee;font-size:.8rem">👉 open('r') = කියවීම; try/except = runtime error.</p>
+      </div>
+    </div>
+    <div style="margin-top:14px;background:rgba(255,255,255,.12);border-radius:14px;padding:12px">
+      <h4 style="color:#ffd166;margin-top:0">⚙️ Python වචන මතක ක්‍රමය (dopamine flash)</h4>
+      <p style="color:#eee;margin:.3em 0"><b>“IF ELSE FOR WHILE DEF RETURN”</b> → කරුණු 6 = ලකුණු 6. <b>LIST-DICT-FILE</b> → කරුණු 3.</p>
+    </div>
+  </div>
+
+  <!-- Small Important Theories -->
+  <div style="margin-top:20px">
+    <h3>🧨 අතිශය වැදගත් කුඩා න්‍යායන් — එක පේළියකින්ම</h3>
+    <div class="chip-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px">
+      <div style="border:2px solid #ff5252;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🖥️ Stored Program:</b> උපදේශ සහ දත්ත එකම මතකයේ.</div>
+      <div style="border:2px solid #40c4ff;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🧠 Cache:</b> CPU–RAM වේග පරතරය අඩු කරයි.</div>
+      <div style="border:2px solid #69f0ae;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🔄 Process:</b> Running→Waiting = I/O; Ready→Running = CPU.</div>
+      <div style="border:2px solid #ffd740;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🌐 Private IP:</b> 10.x, 172.16–31.x, 192.168.x.</div>
+      <div style="border:2px solid #d500f9;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🍇 DHCP:</b> ස්වයංක්‍රීය IP ලබා දෙයි.</div>
+      <div style="border:2px solid #ff9100;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>📮 M:N:</b> junction table අවශ්‍යයි.</div>
+      <div style="border:2px solid #00e676;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>📦 Virtual Memory:</b> RAM ට වඩා විශාල program — disk swap.</div>
+      <div style="border:2px solid #ff1744;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🔐 SSL/HTTPS:</b> සම්ප්‍රේෂණය ආරක්ෂිත කරයි.</div>
+      <div style="border:2px solid #2979ff;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🤖 IoT:</b> Sensor→MCU→Actuator→Network→Cloud.</div>
+      <div style="border:2px solid #ff6d00;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>📊 Big Data 3V:</b> Volume, Velocity, Variety.</div>
+      <div style="border:2px solid #00b0ff;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🌍 GET vs POST:</b> GET=dadna visible URL; POST=body.</div>
+      <div style="border:2px solid #ff4081;border-radius:14px;padding:12px;background:#fff;color:var(--ink)"><b>🚀 Digital Divide:</b> තාක්ෂණ ප්‍රවේශයේ අසමානතාව.</div>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <h2 class="section-title">7. 💯 මතක තබාගැනීම සඳහා සම්පූර්ණ කෙටි සටහන් (සියලු ඒකක)</h2>
+  <div class="tip">මෙය <b>100 ලකුණු සඳහා</b> සම්පූර්ණ සටහනයි. ප්‍රධාන නිර්වචන, සූත්‍ර, සටහන්, මතක ක්‍රම (mnemonics), උදාහරණ සහ ලකුණු ඉල්ලන කරුණු ඇතුළත්. දිනපතා වරක් නැවත කියවන්න.</div>
+
+  <!-- Unit 1 -->
+  <h3>ඒකකය 1 — තොරතුරු හා සන්නිවේදන තාක්ෂණයේ මූලික සංකල්ප</h3>
+  <div class="grid2">
+    <div>
+      <h4>දත්ත → තොරතුරු → දැනුම → ප්‍රඥාව</h4>
+      <ul class="notes">
+        <li><b>දත්ත (Data):</b> අමු, නොසැකසූ කරුණු; තනිව අර්ථවත් නොවේ.</li>
+        <li><b>තොරතුරු (Information):</b> අර්ථවත් ලෙස <b>සැකසූ</b>, නිශ්චිත අරමුණකට ප්‍රයෝජනවත් දත්ත.</li>
+        <li><b>දැනුම (Knowledge):</b> තොරතුරු + අත්දැකීම් + අවබෝධය → තීරණ ගැනීමේ හැකියාව.</li>
+        <li><b>ප්‍රඥාව (Wisdom):</b> දැනුම නිවැරදිව යෙදවීම.</li>
+      </ul>
+      <h4>තොරතුරුවල ගුණාත්මක ලක්ෂණ</h4>
+      <ul class="notes">
+        <li><b>නිරවද්‍යතාව (Accuracy)</b> — දෝෂ රහිත.</li>
+        <li><b>අදාළත්වය (Relevance)</b> — අවශ්‍යතාවට ගැළපේ.</li>
+        <li><b>සම්පූර්ණත්වය (Completeness)</b> — අවශ්‍ය කරුණු සියල්ල ඇත.</li>
+        <li><b>කාලීනත්වය (Timeliness)</b> — නියම වෙලාවට ලැබේ.</li>
+        <li><b>සංක්ෂිප්තතාව (Conciseness)</b> — අනවශ්‍ය කරුණු නොමැත.</li>
+      </ul>
+      <h4>ICT සංරචක (Computer/ICT System)</h4>
+      <p class="notes">දෘඩාංග (hardware) + මෘදුකාංග (software) + දත්ත (data) + සන්නිවේදනය (communication) + <b>මිනිසුන් (peopleware)</b>. ජාල/ඉන්ටර්නෙට් යනු සන්නිවේදන කොටසයි.</p>
+    </div>
+    <div>
+      <h4>පද්ධති සංකල්පය (System Model)</h4>
+      <ul class="notes">
+        <li><b>ආදාන (Input)</b> → <b>සැකසීම (Processing)</b> → <b>ප්‍රතිදාන (Output)</b> → <b>ප්‍රතිපෝෂණ (Feedback)</b>.</li>
+        <li>පද්ධතියේ සීමාව (boundary), පරිසරය (environment) සහ අරමුණ.</li>
+        <li>විවෘත පද්ධති (open system) vs සංවෘත පද්ධති (closed); භෞතික vs වියුක්ත.</li>
+      </ul>
+      <h4>ICT යෙදීම් (Application Domains)</h4>
+      <p class="notes">අධ්‍යාපනය (e-learning), සෞඛ්‍ය (telemedicine/EHR), කෘෂිකර්මය (smart farming), ව්‍යාපාර/මූල්‍ය (e-banking), ඉංජිනේරු (CAD/CAM), සංචාරක, මාධ්‍ය/ප්‍රවෘත්ති, නීතිය (e-courts), ප්‍රවාහනය (GPS).</p>
+      <h4>සමාජ / ආචාර ධර්ම / නීති ගැටලු</h4>
+      <ul class="notes">
+        <li><b>ඩිජිටල් පරතරය (Digital Divide):</b> තාක්ෂණය භාවිත කිරීමේ හැකියාව හා ප්‍රවේශයේ අසමානතාව (ආදායම, භූගෝලය, අධ්‍යාපනය).</li>
+        <li><b>බුද්ධිමය දේපළ උල්ලංඝනය (IPR):</b> මෘදුකාංග සොරකම (software piracy), ප්‍රකාශන හිමිකම් උල්ලංඝනය.</li>
+        <li><b>පෞද්ගලිකත්වය (Privacy):</b> පුද්ගලික දත්ත අනවසරයෙන් එකතු/හෙළිදරව් කිරීම.</li>
+        <li><b>සයිබර් අපරාධ (Cybercrime):</b> හැකිං, phishing, identity theft, ransomware, cyberbullying.</li>
+        <li><b>e-Waste:</b> පරිගණක/ඉලෙක්ට්‍රොනික අපද්‍රව්‍ය පාරිසරික හානිය.</li>
+        <li><b>Ergonomics / සෞඛ්‍යය:</b> ඇස්වල වෙහෙස, බෙල්ල/පිට වේදනාව, RSI; නිවැරදි පුටුව, විවේකය, ආලෝකය.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unit 2 -->
+  <h3>ඒකකය 2 — පරිගණක හැඳින්වීම / පරිගණක පද්ධති</h3>
+  <div class="grid2">
+    <div>
+      <h4>පරිගණක පරම්පරා</h4>
+      <table>
+        <thead><tr><th>පරම්පරාව</th><th>තාක්ෂණය</th><th>ලක්ෂණ</th></tr></thead>
+        <tbody>
+          <tr><td>1 (1940s)</td><td>Vacuum tubes</td><td>විශාල, විදුලිය/තාපය වැඩි, පරිගණකය අසාර්ථක වීම වැඩි</td></tr>
+          <tr><td>2 (1950s–60s)</td><td>Transistors</td><td>කුඩා, වේගවත්, අඩු තාපය; assembly &amp; high-level languages</td></tr>
+          <tr><td>3 (1960s–70s)</td><td>Integrated Circuits (IC)</td><td>කුඩා පරිපථයක බොහෝ ද්වාර; mini computers; OS</td></tr>
+          <tr><td>4 (1970s+)</td><td>Microprocessor (VLSI)</td><td>එක් චිපයක CPU; personal computers, GUI</td></tr>
+          <tr><td>5 (current)</td><td>AI / parallel processing</td><td>කෘත්‍රිම බුද්ධිය, quantum, big data</td></tr>
+        </tbody>
+      </table>
+      <h4>වොන් නියුමන් (Von Neumann) ගෘහ නිර්මාණය</h4>
+      <ul class="notes">
+        <li>ප්‍රධාන සංරචක: <b>මතකය (Memory)</b>, <b>ගණිත-තර්ක ඒකකය (ALU)</b>, <b>පාලන ඒකකය (Control Unit)</b>, <b>ආදාන/ප්‍රතිදාන (I/O)</b>.</li>
+        <li><b>ගබඩා කළ වැඩසටහන (Stored-program):</b> උපදේශ සහ දත්ත එකම මතකයේ.</li>
+        <li><b>Fetch–Decode–Execute:</b> Fetch (PC ලිපිනය → උපදේශය IR, PC+1) → Decode (CU විග්‍රහය) → Execute (ALU/ලේඛනවල ක්‍රියාත්මකයි).</li>
+      </ul>
+    </div>
+    <div>
+      <h4>CPU සංරචක සහ ලේඛන (Registers)</h4>
+      <ul class="notes">
+        <li><b>ALU:</b> එකතු කිරීම, අඩු කිරීම, AND/OR සංසන්දනය.</li>
+        <li><b>CU:</b> උපදේශ විග්‍රහය + සියලු ඒකක පාලනය.</li>
+        <li><b>PC (Program Counter):</b> ඊළඟ උපදේශයේ ලිපිනය.</li>
+        <li><b>IR (Instruction Register):</b> දැන් ඇති උපදේශය.</li>
+        <li><b>MAR/MDR:</b> මතකයේ ලිපිනය/දත්ත.</li>
+        <li><b>AC (Accumulator):</b> අතරමැදි ප්‍රතිඵල.</li>
+      </ul>
+      <h4>මතක ධුරාවලිය (Memory Hierarchy)</h4>
+      <table>
+        <thead><tr><th>මතකය</th><th>වර්ගය</th><th>කාර්යය</th><th>වේගය/ධාරිතාව</th></tr></thead>
+        <tbody>
+          <tr><td>Registers</td><td>අස්ථායි</td><td>CPU අභ්‍යන්තර</td><td>වේගවත්ම, කුඩාම</td></tr>
+          <tr><td>Cache (L1/L2/L3)</td><td>අස්ථායි</td><td>CPU–RAM වේග පරතරය අඩු</td><td>ඉතා වේගවත්</td></tr>
+          <tr><td>RAM (අනුස්මරණ)</td><td>අස්ථායි</td><td>ක්‍රියාත්මක වැඩසටහන්/දත්ත</td><td>වේගවත්, මධ්‍යම</td></tr>
+          <tr><td>ROM (නිරන්තර)</td><td>ස්ථායි</td><td>BIOS/ආරම්භක කේත</td><td>කියවීමට පමණයි</td></tr>
+          <tr><td>HDD/SSD</td><td>ස්ථායි</td><td>දිගුකාලීන ගබඩාව</td><td>මන්දගාමී, විශාල</td></tr>
+        </tbody>
+      </table>
+      <h4>අතිරේක ගබඩා උපාංග</h4>
+      <ul class="notes">
+        <li><b>HDD:</b> චුම්බක තැටි, ධාරිතාව වැඩි, මිල අඩු, වේගය අඩු.</li>
+        <li><b>SSD:</b> ෆ්ලෑෂ් මතකය, වේගවත්, කම්පනයට ඔරොත්තු, මිල වැඩි.</li>
+        <li><b>Optical (CD/DVD/Blu-ray):</b> දත්ත ගබඩා/බෙදාහැරීම.</li>
+        <li><b>USB / cloud:</b> අතේ ගෙන යා හැකි / ඔන්ලයින් ගබඩාව.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unit 3 -->
+  <h3>ඒකකය 3 — පරිගණකයේ දත්ත නිරූපණය</h3>
+  <div class="grid2">
+    <div>
+      <h4>සංඛ්‍යා පද්ධති (Number Systems)</h4>
+      <ul class="notes">
+        <li><b>ද්විමය (Binary):</b> පාදය 2 — අගයන් 0, 1.</li>
+        <li><b>අෂ්ටක (Octal):</b> පාදය 8 — 0…7.</li>
+        <li><b>දශම (Decimal):</b> පාදය 10 — 0…9.</li>
+        <li><b>ෂඩ්දශම (Hexadecimal):</b> පාදය 16 — 0…9, A–F (A=10 … F=15).</li>
+      </ul>
+      <h4>පරිවර්තන ක්‍රම</h4>
+      <ul class="notes">
+        <li><b>ද්විමය/ෂඩ්දශම → දශම:</b> එක් එක් position × පාදයේ බලය; එකතු කරන්න.</li>
+        <li><b>දශම → ද්විමය:</b> 2න් බෙදා ඉතිරි අගයන් ඉහළ සිට පහළට ලියන්න.</li>
+        <li><b>ද්විමය → ෂඩ්දශම:</b> දකුණේ සිට බිට් 4ක කණ්ඩායම් → එක් ෂඩ්දශම අගයක්.</li>
+        <li><b>ෂඩ්දශම → ද්විමය:</b> එක් එක් ෂඩ්දශම අගය → බිට් 4.</li>
+        <li><b>ද්විමය ↔ අෂ්ටක:</b> බිට් 3ක කණ්ඩායම්.</li>
+      </ul>
+      <div class="key"><b>සූත්‍රය:</b> <span class="formula">N = Σ d<sub>i</sub> × b<sup>i</sup></span> — උදා: 1011<sub>2</sub> = 8+0+2+1 = 11<sub>10</sub>; 64<sub>16</sub> = 6×16+4 = 100<sub>10</sub>.</div>
+    </div>
+    <div>
+      <h4>සෘණ සංඛ්‍යා නිරූපණය</h4>
+      <ul class="notes">
+        <li><b>Sign–magnitude:</b> ලකුණු bit + අගය; ගණිතය සංකීර්ණ.</li>
+        <li><b>1's Complement:</b> සියලු බිට් අතිරේඛනය; දෝෂ සහිත.</li>
+        <li><b>2's Complement:</b> 1's Complement + 1 → සරල එකතු/අඩු කිරීම.</li>
+      </ul>
+      <ol class="notes">
+        <li>ධන අගය <i>n</i> බිට්වලට.</li>
+        <li>සියලු බිට් 1↔0.</li>
+        <li>අවසානයට +1.<br>උදා: −5 (8 bit): 00000101 → 11111010 → <b>11111011</b>.</li>
+      </ol>
+      <p>රේන්ජ් (<i>n</i> බිට්): <span class="formula">−2<sup>n−1</sup> … +2<sup>n−1</sup>−1</span><br>8-bit: −128…+127; 16-bit: −32768…+32767.</p>
+      <h4>අක්ෂර/දත්ත කේතකරණය</h4>
+      <ul class="notes">
+        <li><b>ASCII:</b> බිට් 7 (128); Extended ASCII බිට් 8 (256).</li>
+        <li><b>Unicode (UTF-8/16/32):</b> බහු භාෂා අක්ෂර (සිංහල ඇතුළුව).</li>
+        <li><b>රූප:</b> pixel ජාලයකින්; <b>ධ්වනිය:</b> නියැදි (sampling); <b>වීඩියෝ:</b> රාමු.</li>
+      </ul>
+      <h4>දත්ත ඒකක</h4>
+      <p class="notes">1 bit → 1 Byte=8 bit; 1KB=1024B; 1MB=1024KB; 1GB=1024MB; 1TB=1024GB.</p>
+    </div>
+  </div>
+
+  <!-- Unit 4 -->
+  <h3>ඒකකය 4 — ඩිජිටල් පරිපථ මූලිකාංග</h3>
+  <div class="grid2">
+    <div>
+      <h4>තර්ක ද්වාර (Logic Gates) — සත්‍ය වගු</h4>
+      <table>
+        <thead><tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th><th>NAND</th><th>NOR</th></tr></thead>
+        <tbody>
+          <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+          <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+          <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td></tr>
+        </tbody>
+      </table>
+      <p class="notes"><b>NAND / NOR</b> = සර්වජන ද්වාර (Universal) — සියලු ද්වාර තැනිය හැක.</p>
+      <h4>බූලීය වීජ ගණිත නියම</h4>
+      <ul class="notes">
+        <li>A+0=A; A+1=1; A·0=0; A·1=A; A+A=A; A·A=A.</li>
+        <li>A+A′=1; A·A′=0.</li>
+        <li>Commutative: A+B=B+A; A·B=B·A.</li>
+        <li>Distributive: A(B+C)=AB+AC.</li>
+        <li><b>De Morgan:</b> (A·B)′=A′+B′; (A+B)′=A′·B′. <i>“කැඩීම අතිරේඛනය.”</i></li>
+        <li><b>Absorption:</b> A+AB=A; A(A+B)=A.</li>
+      </ul>
+      <h4>Karnaugh Map (K-map)</h4>
+      <p class="notes">විචල්‍ය 2/3/4 සඳහා 4/8/16 සෛල; යාබද 1 සෛල කණ්ඩායම් කර (powers of 2) ප්‍රකාශනය සරල කරයි. උදා: F=Σm(1,2,3) → F = B + A′C.</p>
+    </div>
+    <div>
+      <h4>සංයෝග පරිපථ (Combinational)</h4>
+      <ul class="notes">
+        <li><b>Half Adder:</b> Sum = A⊕B, Carry = A·B.</li>
+        <li><b>Full Adder:</b> A,B,Cin; Sum = A⊕B⊕Cin; Carry = A·B + Cin·(A⊕B).</li>
+        <li>Encoder, Decoder, Multiplexer (MUX), Demultiplexer, Adder/Subtractor.</li>
+      </ul>
+      <h4>අනුක්‍රමික පරිපථ (Sequential)</h4>
+      <ul class="notes">
+        <li><b>SR:</b> S=R=1 → invalid/prohibited state.</li>
+        <li><b>JK:</b> J=K=1 → toggle.</li>
+        <li><b>D (Data):</b> Q = D.</li>
+        <li><b>T (Toggle):</b> T=1 → flip.</li>
+        <li>Registers, Counters (up/down), Shift registers.</li>
+      </ul>
+      <div class="key"><b>වෙනස:</b> Combinational — දැනට ඇති ආදාන පමණක්; Sequential — pervious output/clock මතකය සහිත (flip-flop).</div>
+    </div>
+  </div>
+</section>
+
+<section id="notes2">
+  <!-- Unit 5 -->
+  <h3>ඒකකය 5 — පරිගණක මෙහෙයුම් පද්ධති</h3>
+  <div class="grid2">
+    <div>
+      <h4>මෙහෙයුම් පද්ධතියේ කාර්යයන්</h4>
+      <ul class="notes">
+        <li><b>ක්‍රියාවලි කළමනාකරණය</b> — නිර්මාණය, උපලේඛන, අන්තර් ක්‍රියාවලි සන්නිවේදනය.</li>
+        <li><b>මතක කළමනාකරණය</b> — RAM වෙන් කිරීම, අතථ්‍ය මතකය.</li>
+        <li><b>ගොනු කළමනාකරණය</b> — නාමාවලි ධුරාවලිය, අවසර.</li>
+        <li><b>ආදාන/ප්‍රතිදාන කළමනාකරණය</b> — උපාංග සම්බන්ධීකරණය (device drivers).</li>
+        <li><b>ආරක්ෂාව / පරිශීලක කළමනාකරණය</b> — authentication, permissions.</li>
+      </ul>
+      <h4>මෙහෙයුම් පද්ධති වර්ග</h4>
+      <ul class="notes">
+        <li><b>Batch:</b> කාර්ය කණ්ඩායම් සැකසීම.</li>
+        <li><b>Realtime:</b> නියමිත වේලාවට ප්‍රතිචාර (aircraft, banking).</li>
+        <li><b>Multi-user / Multitasking:</b> බොහෝ භාවිතයන්/වැඩසටහන්.</li>
+        <li><b>Distributed:</b> බොහෝ පරිගණක අතර.</li>
+      </ul>
+      <h4>ක්‍රියාවලි තත්ත්ව (Process States)</h4>
+      <p class="notes"><b>New</b> → <b>Ready</b> → <b>Running</b> → <b>Waiting/Blocked</b> → <b>Terminated</b>.</p>
+      <ul class="notes">
+        <li>Ready → Running: CPU හිමිවීම.</li>
+        <li>Running → Waiting: I/O ඉල්ලීම.</li>
+        <li>Waiting → Ready: I/O අවසන්.</li>
+        <li>Running → Ready: කාල තැටි අවසන් (preemption).</li>
+      </ul>
+      <h4>Process Control Block (PCB)</h4>
+      <p class="notes">ක්‍රියාවලි අංකය, තත්ත්වය, මතක ලිපින, registers, I/O status.</p>
+    </div>
+    <div>
+      <h4>CPU උපලේඛන ඇල්ගොරිතම</h4>
+      <table>
+        <thead><tr><th>ඇල්ගොරිතම</th><th>මූලධර්මය</th><th>අවාසිය</th></tr></thead>
+        <tbody>
+          <tr><td><b>FCFS</b></td><td>පැමිණීමේ අනුපිළිවෙල</td><td>Convoy effect</td></tr>
+          <tr><td><b>SJF</b></td><td>කෙටිම burst</td><td>දිගු ඒවා starvation</td></tr>
+          <tr><td><b>Round Robin</b></td><td>සමාන කාල තැටි (quantum)</td><td>සියල්ලට සාධාරණ; overhead</td></tr>
+          <tr><td><b>Priority</b></td><td>ප්‍රමුඛතාවය</td><td>Starvation (aging විසඳයි)</td></tr>
+        </tbody>
+      </table>
+      <div class="key"><b>සූත්‍ර (up-schedule):</b> Completion = start + burst; Turnaround = Completion − Arrival; Waiting = Turnaround − Burst; සාමාන්‍ය = Σ / n.<br><b>උදා:</b> P1(0,4), P2(1,3), P3(2,5) FCFS → Waiting (0, 3, 5) avg = 8/3 ≈ 2.67.</div>
+      <h4>මතක කළමනාකරණය</h4>
+      <ul class="notes">
+        <li><b>Paging:</b> තාර්කික/භෞතික මතකය සමාන පිටු (pages/frames) — අභ්‍යන්තර fragmentation.</li>
+        <li><b>Segmentation:</b> තාර්කික කොටස් — බාහිර fragmentation.</li>
+        <li><b>Virtual Memory:</b> RAM ට වඩා විශාල; disk ↔ RAM (page fault/swapping).</li>
+        <li><b>Fragmentation:</b> internal (page) vs external (segment).</li>
+      </ul>
+      <h4>ගොනු පද්ධති</h4>
+      <ul class="notes">
+        <li>නාමාවලි ධුරාවලිය: root → subdirectory → files.</li>
+        <li><b>නිරපේක්ෂ/විශ්ව මාර්ගය</b> = root සිට; <b>සාපේක්ෂ මාර්ගය</b> = වත්මන් නාමාවලියේ සිට.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unit 6 -->
+  <h3>ඒකකය 6 — දත්ත සන්නිවේදනය සහ ජාලකරණය</h3>
+  <div class="grid2">
+    <div>
+      <h4>ජාල වර්ග</h4>
+      <ul class="notes">
+        <li><b>PAN</b> — පුද්ගලික (Bluetooth).</li>
+        <li><b>LAN</b> — ගොඩනැගිල්ල/කාර්යාලය.</li>
+        <li><b>MAN</b> — නගරයක්.</li>
+        <li><b>WAN</b> — රට/ලෝකය (Internet).</li>
+      </ul>
+      <h4>ජාල ස්වරූප (Topology)</h4>
+      <ul class="notes">
+        <li><b>Star:</b> මධ්‍යම switch; එක් අසාර්ථකත්වයක් අනෙකට බලපාන්නේ නැත.</li>
+        <li><b>Bus:</b> එක් කේබල්; අඩු පිරිවැය, collision.</li>
+        <li><b>Ring:</b> token පසුවේ; එක් නෝඩ් අසාර්ථක → සම්පූර්ණ.</li>
+        <li><b>Mesh:</b> redundancy; වියදම් වැඩි.</li>
+      </ul>
+      <h4>සම්ප්‍රේෂණ මාධ්‍ය (Transmission Media)</h4>
+      <ul class="notes">
+        <li><b>Twisted pair:</b> කේබල්; UTP/STP; LAN.</li>
+        <li><b>Coaxial:</b> cable TV/older LAN.</li>
+        <li><b>Fiber optic:</b> වේගවත්, දුර, ආරක්ෂිත.</li>
+        <li><b>Wireless:</b> Wi-Fi, Bluetooth, cellular.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>OSI ස්තර 7 (මතකට: “Please Do Not Throw Sausage Pizza Away”)</h4>
+      <table>
+        <thead><tr><th>ස්තරය</th><th>කාර්යය</th><th>උදා</th></tr></thead>
+        <tbody>
+          <tr><td>7 Application</td><td>පරිශීලක යෙදුම්</td><td>HTTP, FTP, SMTP, DNS</td></tr>
+          <tr><td>6 Presentation</td><td>කේතනය/කේතවින්මෝචනය, encryption</td><td>SSL/TLS, JPEG</td></tr>
+          <tr><td>5 Session</td><td>සැසි පාලනය</td><td>login session</td></tr>
+          <tr><td>4 Transport</td><td>segmenting, ports, reliability</td><td>TCP, UDP</td></tr>
+          <tr><td>3 Network</td><td>IP ලිපින, routing</td><td>IP, ICMP</td></tr>
+          <tr><td>2 Data Link</td><td>frames, MAC, error control</td><td>Ethernet, switch</td></tr>
+          <tr><td>1 Physical</td><td>bits, සංඥා</td><td>cable, radio</td></tr>
+        </tbody>
+      </table>
+      <h4>TCP/IP vs OSI</h4>
+      <p class="notes">TCP/IP: Application | Transport | Internet | Link. Internet ↔ OSI Network; Link ↔ Data Link+Physical; Application ↔ Session+Presentation+Application.</p>
+      <h4>IP ලිපින සහ Subnetting</h4>
+      <ul class="notes">
+        <li><b>IPv4:</b> බිට් 32 — දශම 4 කොටස් (0–255). <b>IPv6:</b> බිට් 128 (IPv4 ඌනතාවයට).</li>
+        <li><b>CIDR:</b> /24 = 255.255.255.0.</li>
+        <li>usable hosts = <span class="formula">2<sup>host bits</sup></span> − 2 (network + broadcast).</li>
+        <li><b>Private IP:</b> 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16.</li>
+      </ul>
+      <h4>ජාල උපාංග</h4>
+      <table>
+        <thead><tr><th>උපාංගය</th><th>ස්තරය</th><th>කාර්යය</th></tr></thead>
+        <tbody>
+          <tr><td>Hub</td><td>1</td><td>සියල්ලට broadcast</td></tr>
+          <tr><td>Switch</td><td>2</td><td>MAC මගින් frames</td></tr>
+          <tr><td>Router</td><td>3</td><td>IP routing</td></tr>
+          <tr><td>Modem</td><td>1/2</td><td>සංඥා පරිවර්තනය</td></tr>
+          <tr><td>Firewall</td><td>3/4</td><td>traffic පෙරීම/ආරක්ෂාව</td></tr>
+          <tr><td>Repeater/Access Point</td><td>1</td><td>සංඥා ප්‍රතිස්ථාපනය/රැහැන් රහිත</td></tr>
+        </tbody>
+      </table>
+      <div class="key"><b>ප්‍රොටොකෝල මතකට:</b> SMTP=යැවීම; POP3/IMAP=ලැබීම; FTP=ගොනු; HTTP/HTTPS=වෙබ්; DNS=නම→IP; DHCP=auto IP; SSH=දුරස්ථ ආරක්ෂිත.</div>
+    </div>
+  </div>
+
+  <!-- Unit 7 -->
+  <h3>ඒකකය 7 — පද්ධති විශ්ලේෂණය සහ සැලසුම (System Analysis &amp; Design)</h3>
+  <div class="grid2">
+    <div>
+      <h4>තොරතුරු පද්ධති වර්ග</h4>
+      <table>
+        <thead><tr><th>පද්ධතිය</th><th>අරමුණ</th><th>උදා</th></tr></thead>
+        <tbody>
+          <tr><td><b>TPS</b></td><td>දෛනික ගනුදෙනු</td><td>POS, payroll</td></tr>
+          <tr><td><b>MIS</b></td><td>කළමනාකරුවන්ට වාර්තා</td><td>Sales reports</td></tr>
+          <tr><td><b>DSS</b></td><td>තීරණ ප්‍රතිඵල (what-if)</td><td>Forecast</td></tr>
+          <tr><td><b>EIS/ESS</b></td><td>ඉහළ උපාය</td><td>Dashboard</td></tr>
+          <tr><td>GIS</td><td>භූගෝලීය</td><td>Map analysis</td></tr>
+          <tr><td>KMS/CMS</td><td>දැනුම/අන්තර්ගත</td><td>Wiki, CMS</td></tr>
+          <tr><td>ERP</td><td>ඒකාබද්ධ ව්‍යාපාර</td><td>SAP, Odoo</td></tr>
+        </tbody>
+      </table>
+      <h4>SDLC අදියර</h4>
+      <ol class="notes">
+        <li><b>සැලසුම්/සමීක්ෂණය (Planning)</b> — ගැටලුව, ශක්‍යතා සමීක්ෂණය.</li>
+        <li><b>අවශ්‍යතා විශ්ලේෂණය (Requirements Analysis)</b> — දත්ත රැස් කිරීම, DFD, ERD.</li>
+        <li><b>සැලසුම (Design)</b> — පිදුරු/PCB, DFD Level-0/1, LDS, screen design.</li>
+        <li><b>ක්‍රියාත්මක කිරීම (Implementation)</b> — program, testing, deployment.</li>
+        <li><b>නඩත්තුව (Maintenance)</b> — corrective, adaptive, perfective.</li>
+      </ol>
+    </div>
+    <div>
+      <h4>ශක්‍යතා (Feasibility)</h4>
+      <ul class="notes">
+        <li><b>තාක්ෂණික:</b> දෘඩ/මෘදු/මිනිස් ධාරිතාව.</li>
+        <li><b>ආර්ථික:</b> පිරිවැය–ප්‍රතිලාභ (cost-benefit).</li>
+        <li><b>මෙහෙයුම්:</b> පරිශීලකයින්ට ගැළපෙනවාද.</li>
+        <li><b>කාලසටහන්:</b> නියමිත කාලයට හැකිද.</li>
+      </ul>
+      <h4>දත්ත රැස් කිරීමේ ක්‍රම</h4>
+      <p class="notes">සම්මුඛ පරීක්ෂාව, ප්‍රශ්නාවලිය, නිරීක්ෂණය, ලේඛන විශ්ලේෂණය, වැඩමුළු.</p>
+      <h4>ආකෘති (SDLC Models)</h4>
+      <ul class="notes">
+        <li><b>Waterfall:</b> අදියර අනුපිළිවෙල; වෙනස්කම් ප්‍රමාද.</li>
+        <li><b>Iterative/Agile:</b> කුඩා කොටස්, නිතර ප්‍රතිපෝෂණ.</li>
+        <li><b>Spiral:</b> අවදානම් විශ්ලේෂණය.</li>
+        <li><b>Prototyping:</b> පරිශීලකට පෙන්වීමට මාදිලියක්.</li>
+      </ul>
+      <h4>විශ්ලේෂණ සැලසුම් මෙවලම්</h4>
+      <ul class="notes">
+        <li><b>DFD:</b> Process (රවුම), Data Store (සමාන්තර රේඛා), External Entity (සෘජුකෝණාස්‍රය), Data Flow (ඊතලය).</li>
+        <li><b>ERD:</b> Entity (සෘජුකෝණාස්‍රය), Attribute (ඕවල්), Relationship (දියමන්තිය).</li>
+        <li><b>BAM (Business Activity Model), LDS (Logical Data Structure), Document Flow Diagram.</b></li>
+      </ul>
+      <h4>ක්‍රියාත්මක කිරීමේ ක්‍රම</h4>
+      <ul class="notes">
+        <li><b>Parallel:</b> පැරණි+නව — අවදානම අඩු, වියදම් වැඩි.</li>
+        <li><b>Direct:</b> එකවර මාරුවීම — වේගවත්, අවදානම්.</li>
+        <li><b>Phased:</b> අදියරෙන්; <b>Pilot:</b> කුඩා කොටසක.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="notes3">
+  <!-- Unit 8 -->
+  <h3>ඒකකය 8 — දත්ත සමුදාය කළමනාකරණය (DBMS)</h3>
+  <div class="grid2">
+    <div>
+      <h4>DBMS සංකල්ප</h4>
+      <ul class="notes">
+        <li><b>Database:</b> අන්තර් සම්බන්ධිත දත්ත කට්ටලයක්.</li>
+        <li><b>DBMS:</b> දත්ත ගබඩා, ප්‍රතිශෝධන, ආරක්ෂාව පාලනය.</li>
+        <li><b>Relational model:</b> tables/relations.</li>
+        <li><b>Row (tuple) = පේළිය</b>, <b>Column (attribute) = තීරුව/ගුණාංගය</b>.</li>
+        <li><b>Domain:</b> ගුණාංගයකට අවසර දෙන අගයන්.</li>
+      </ul>
+      <h4>අගු (Keys)</h4>
+      <table>
+        <thead><tr><th>අගුව</th><th>විස්තරය</th></tr></thead>
+        <tbody>
+          <tr><td><b>Primary Key</b></td><td>අනන්‍ය, NOT NULL; පේළිය හඳුනා ගනී.</td></tr>
+          <tr><td><b>Candidate Key</b></td><td>PK විය හැකි අනන්‍ය අගුව.</td></tr>
+          <tr><td><b>Composite Key</b></td><td>අගු දෙක/වැඩි එකතුව.</td></tr>
+          <tr><td><b>Foreign Key</b></td><td>වෙනත් වගුවේ PK; <b>යොමු අඛණ්ඩතාව (referential integrity)</b>.</td></tr>
+        </tbody>
+      </table>
+      <h4>ER සම්බන්ධතා</h4>
+      <ul class="notes">
+        <li><b>1:1</b> — Student↔ID card.</li>
+        <li><b>1:M</b> — Customer↔Orders (1 customer, many orders).</li>
+        <li><b>M:N</b> — Student↔Course (needs junction/enrollment table).</li>
+        <li>Partial participation (රේඛාව) vs total participation (ද්විත්ව රේඛාව).</li>
+      </ul>
+    </div>
+    <div>
+      <h4>සම්මතකරණය (Normalization)</h4>
+      <table>
+        <thead><tr><th>NF</th><th>අවශ්‍යතාව</th></tr></thead>
+        <tbody>
+          <tr><td><b>1NF</b></td><td>සියලු අගයන් පරමාණුක; repeating groups නැත.</td></tr>
+          <tr><td><b>2NF</b></td><td>1NF + composite key මත <b>අංශ යැපීම (partial dependency)</b> නැත.</td></tr>
+          <tr><td><b>3NF</b></td><td>2NF + <b>අනුයාත යැපීම (transitive dependency)</b> නැත.</td></tr>
+        </tbody>
+      </table>
+      <div class="key"><b>මතක ක්‍රමය:</b> “පරමාණුක → අංශ නැත → අනුයාත නැත.”<br><b>උදා (denormalized):</b> Enroll(SID, Name, Cid, CName) → 2NF split into Student(SID, Name), Course(Cid, CName), Enroll(SID, Cid).</div>
+      <h4>SQL මූලික විධාන</h4>
+      <ul class="notes">
+        <li><b>DDL:</b> CREATE, ALTER, DROP.</li>
+        <li><b>DML:</b> SELECT, INSERT, UPDATE, DELETE.</li>
+        <li><b>DCL:</b> GRANT, REVOKE.</li>
+      </ul>
+      <pre>-- SELECT basic
+SELECT name, age FROM student WHERE age &gt;= 18 ORDER BY name;
+-- aggregate / GROUP BY
+SELECT dept, COUNT(*) FROM emp GROUP BY dept HAVING COUNT(*) &gt; 5;
+-- JOIN
+SELECT s.name, c.cname FROM student s JOIN enroll e ON s.sid=e.sid JOIN course c ON e.cid=c.cid;
+-- INSERT / UPDATE / DELETE
+INSERT INTO student(sid,name) VALUES(1,'Kasun');
+UPDATE student SET name='Nimal' WHERE sid=2;
+DELETE FROM student WHERE sid=3;</pre>
+    </div>
+  </div>
+
+  <!-- Unit 9 -->
+  <h3>ඒකකය 9 — ක්‍රමලේඛනය</h3>
+  <div class="grid2">
+    <div>
+      <h4>Algorithm / Flowchart</h4>
+      <ul class="notes">
+        <li><b>Flowchart symbols:</b> Oval (ආරම්භය/අවසානය), Rectangle (සැකසීම), Parallelogram (ආදාන/ප්‍රතිදාන), Diamond (තීරණය), Arrow (ප්‍රවාහය).</li>
+        <li><b>Pseudocode:</b> ඇල්ගොරිතමයේ පාඨමය අනුවර්තනය.</li>
+        <li>පාලන ව්‍යුහ: sequence, selection (if/elif/else), iteration (while/for).</li>
+      </ul>
+      <h4>Python මූලික</h4>
+      <pre># Variables, input, output
+name = input("Name: ")
+age = int(input("Age: "))
+if age &gt;= 18:
+    print("Adult")
+else:
+    print("Child")</pre>
+      <pre># for loop, list, functions
+def avg(a,b,c):
+    return (a+b+c)/3
+marks=[65,42,78,90,55]
+total=sum(m for m in marks if m&gt;50)  # 288
+print(total)</pre>
+      <pre># dict &amp; file
+d = {"name":"Kasun","age":20}
+with open("a.txt","r") as f:
+    for line in f:
+        print(line.strip())</pre>
+    </div>
+    <div>
+      <h4>Python දත්ත ව්‍යුහ</h4>
+      <table>
+        <thead><tr><th>වර්ගය</th><th>ලක්ෂණය</th><th>උදා</th></tr></thead>
+        <tbody>
+          <tr><td>list</td><td>ordered, mutable</td><td>[1,2,3]</td></tr>
+          <tr><td>tuple</td><td>ordered, immutable</td><td>(1,2,3)</td></tr>
+          <tr><td>dict</td><td>key–value</td><td>{'a':1}</td></tr>
+          <tr><td>set</td><td>uniqueness</td><td>{1,2,3}</td></tr>
+        </tbody>
+      </table>
+      <h4>List / Dict මෙහෙයුම්</h4>
+      <pre># list operations
+nums=[3,1,5]
+nums.append(7); nums.sort(); nums.remove(1)
+len(nums); nums[0]  # index starts 0
+# dict
+d = {"a":1,"b":2}
+d["c"]=3; v=d.get("a")   # 1
+for k,val in d.items(): print(k,val)</pre>
+      <h4>Exception / OOP</h4>
+      <pre>try:
+    x = int(input())
+    print(10/x)
+except ZeroDivisionError:
+    print("Cannot divide by zero")
+
+class Student:
+    def __init__(self,name):
+        self.name = name
+    def greet(self):
+        return "Hi "+self.name
+s = Student("Kasun")
+print(s.greet())</pre>
+      <p class="notes"><b>OOP:</b> class (blueprint) → object (instance); <b>Encapsulation, Inheritance, Polymorphism.</b></p>
+    </div>
+  </div>
+
+  <!-- Unit 10 -->
+  <h3>ඒකකය 10 — වෙබ් සංවර්ධනය</h3>
+  <div class="grid2">
+    <div>
+      <h4>Client–Server Architecture</h4>
+      <ul class="notes">
+        <li><b>සේවාලාභියා (Client/browser):</b> ඉල්ලීම (request) යවයි.</li>
+        <li><b>සේවාදායකයා (Server):</b> සැකසීම → ප්‍රතිචාරය (response HTML/CSS).</li>
+        <li>HTTP request/response; HTTPS = ආරක්ෂිත (SSL/TLS).</li>
+      </ul>
+      <h4>HTML5 මූලික</h4>
+      <ul class="notes">
+        <li>Structure: &lt;!DOCTYPE html&gt;, &lt;html&gt;, &lt;head&gt;, &lt;body&gt;.</li>
+        <li><b>Semantic:</b> header, nav, main, section, article, footer.</li>
+        <li>Form: <code>&lt;form action="process.php" method="POST"&gt; &lt;input name="name" type="text"&gt; &lt;/form&gt;</code>.</li>
+        <li>Input types: text, email, number, password, radio, checkbox, submit.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>CSS මූලික</h4>
+      <pre>/* selector { property: value; } */
+h1 { color: teal; font-size: 2rem; }
+.card { width: 300px; padding: 10px; border: 1px solid #ccc; margin: 5px; }
+@media (max-width: 600px) { .card { width: 100%; } }</pre>
+      <p class="notes"><b>Box model:</b> content → padding → border → margin. Selectors: element, .class, #id.</p>
+      <h4>PHP–MySQL</h4>
+      <pre>&lt;?php
+$conn = mysqli_connect("localhost","root","","school");
+$res = mysqli_query($conn, "SELECT * FROM student");
+while($row = mysqli_fetch_assoc($res)){
+    echo $row["name"] . "&lt;br/&gt;";
+}
+mysqli_close($conn);
+?&gt;</pre>
+      <p class="notes"><b>GET</b> → URL හරහා දෘශ්‍ය; <b>POST</b> → body හරහා වැඩි දත්ත, ආරක්ෂිත. Session/cookie මගින් පරිශීලක තත්ත්වය.</p>
+    </div>
+  </div>
+</section>
+
+<section id="notes4">
+  <!-- Unit 11 -->
+  <h3>ඒකකය 11 — IoT (Internet of Things)</h3>
+  <div class="grid2">
+    <div>
+      <h4>IoT ගෘහ නිර්මාණය (Architecture)</h4>
+      <ul class="notes">
+        <li><b>සංවේදකය (Sensor)</b> — පරිසරයෙන් දත්ත: උෂ්ණත්වය, චලනය, ආලෝකය.</li>
+        <li><b>ක්ෂුද්‍ර පාලකය (Microcontroller/MCU)</b> — දත්ත සැකසීම (Arduino, ESP32, Raspberry Pi).</li>
+        <li><b>ක්‍රියාකාරකය (Actuator)</b> — ක්‍රියාව: LED, servo, relay, buzzer.</li>
+        <li><b>ජාලකරණය</b> — Wi-Fi, Bluetooth, MQTT, CoAP.</li>
+        <li><b>Cloud / Edge</b> — දත්ත ගබඩා/විශ්ලේෂණය.</li>
+      </ul>
+      <h4>සංවේදක / ක්‍රියාකාරක උදා</h4>
+      <p class="notes">සංවේදක: DHT11 (temp/humidity), PIR (motion), LDR (light), ultrasonic. ක්‍රියාකාරක: servo motor, LED, relay, piezo buzzer.</p>
+    </div>
+    <div>
+      <h4>IoT යෙදීම් (Applications)</h4>
+      <ul class="notes">
+        <li><b>Smart Home</b> — ආලෝකය/AC/දොර.</li>
+        <li><b>Smart Agriculture</b> — ජල සම්පාදනය, පාංශු තෙතමනය.</li>
+        <li><b>Smart Health</b> — රෝගී නිරීක්ෂණය, wearable.</li>
+        <li><b>Smart City</b> — traffic, waste, street lights.</li>
+      </ul>
+      <h4>IoT අභියෝග</h4>
+      <ul class="notes">
+        <li><b>ආරක්ෂාව/පෞද්ගලිකත්වය</b> — data leakage.</li>
+        <li><b>බලශක්තිය</b> — battery power.</li>
+        <li><b>Interoperability</b> — විවිධ ප්‍රොටොකෝල.</li>
+        <li><b>Big data</b> — විශාල දත්ත ප්‍රමාණය.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unit 12 -->
+  <h3>ඒකකය 12 — ව්‍යාපාරයේ ICT (e-Business)</h3>
+  <div class="grid2">
+    <div>
+      <h4>e-Commerce ආකෘති</h4>
+      <table>
+        <thead><tr><th>ආකෘතිය</th><th>විස්තරය</th><th>උදා</th></tr></thead>
+        <tbody>
+          <tr><td><b>B2B</b></td><td>ව්‍යාපාර → ව්‍යාපාර</td><td>තොග වෙළඳාම</td></tr>
+          <tr><td><b>B2C</b></td><td>ව්‍යාපාර → පාරිභෝගික</td><td>Online shop</td></tr>
+          <tr><td><b>C2C</b></td><td>පාරිභෝගික → පාරිභෝගික</td><td>Marketplace</td></tr>
+          <tr><td><b>G2C</b></td><td>රාජ්‍ය → පුරවැසි</td><td>e-services</td></tr>
+          <tr><td><b>B2G</b></td><td>ව්‍යාපාර → රාජ්‍ය</td><td>Tenders</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div>
+      <h4>ඩිජිටල් ගෙවීම් ක්‍රම</h4>
+      <p class="notes">Credit/Debit card, e-wallet (mobile pay), bank transfer, digital currency/crypto.</p>
+      <h4>ගෙවීම් ආරක්ෂාව</h4>
+      <ul class="notes">
+        <li><b>SSL/HTTPS</b> — සම්ප්‍රේෂණය ආරක්ෂිත.</li>
+        <li><b>Encryption</b> — public/private key.</li>
+        <li><b>Digital Signature</b> — අනන්‍යතාව/නොවෙනස්බව.</li>
+        <li><b>OTP, CAPTCHA</b> — අනවසර භාවිතය වැළැක්වීම.</li>
+      </ul>
+      <h4>ඩිජිටල් මාර්කටිං</h4>
+      <p class="notes"><b>SEO</b> (search engine optimization), social media marketing, email marketing, Google analytics, content marketing.</p>
+      <h4>e-Commerce ප්‍රතිලාභ/අවාසි</h4>
+      <ul class="notes">
+        <li>ප්‍රතිලාභ: පහසුව, 24/7, ගෝලීය වෙළඳපොළ, අඩු පිරිවැය.</li>
+        <li>අවාසි: ආරක්ෂාව, විශ්වාසය, logistics, digital divide.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Unit 13 -->
+  <h3>ඒකකය 13 — නව ප්‍රවණතා සහ අනාගත දිශාවන්</h3>
+  <div class="grid2">
+    <div>
+      <h4>කෘත්‍රිම බුද්ධිය (AI) / Machine Learning</h4>
+      <ul class="notes">
+        <li><b>AI:</b> මානව බුද්ධිය අනුකරණය කරන පද්ධති.</li>
+        <li><b>Machine Learning (ML):</b> දත්ත වලින් ඉගෙනීම (supervised, unsupervised, reinforcement).</li>
+        <li><b>Deep Learning:</b> neural networks — image/speech recognition.</li>
+      </ul>
+      <h4>Cloud Computing</h4>
+      <ul class="notes">
+        <li><b>IaaS:</b> infrastructure (VM, storage).</li>
+        <li><b>PaaS:</b> platform (runtime, DB).</li>
+        <li><b>SaaS:</b> software (Google Workspace, Office 365).</li>
+        <li>Public, Private, Hybrid cloud.</li>
+      </ul>
+      <h4>Blockchain</h4>
+      <p class="notes">විමධ්‍යගත, වෙනස් කළ නොහැකි දත්ත වාර්තා (ledger); crypto currency, smart contracts.</p>
+    </div>
+    <div>
+      <h4>Big Data</h4>
+      <ul class="notes">
+        <li><b>3V:</b> Volume (විශාලත්වය), Velocity (වේගය), Variety (විවිධත්වය).</li>
+        <li>Big data analytics → business intelligence.</li>
+      </ul>
+      <h4>VR / AR</h4>
+      <ul class="notes">
+        <li><b>VR (Virtual Reality):</b> අතථ්‍ය පරිසරය (headset).</li>
+        <li><b>AR (Augmented Reality):</b> සැබෑ පරිසරයට ඩිජිටල් අංක ඇතුළත් කිරීම.</li>
+      </ul>
+      <h4>සයිබර් ආරක්ෂාව</h4>
+      <p class="notes">Firewall, antivirus, encryption, VPN, multi-factor authentication, backup, security awareness.</p>
+      <h4>ආරක්ෂක තර්ජන</h4>
+      <p class="notes">Virus, worm, Trojan, ransomware, phishing, social engineering, DDoS, man-in-the-middle.</p>
+    </div>
+  </div>
+</section>
+
+<section id="strategy">
+  <h2 class="section-title">8. 🎯 100 ලකුණු සඳහා උපාය මාර්ග සහ මතක වාක්‍ය</h2>
+  <div class="grid2">
+    <div>
+      <h4>පේපර් I — MCQ උපාය</h4>
+      <ul class="notes">
+        <li>ප්‍රශ්න 50 ක් — හරියටම 2h. “දුෂ්කර” ප්‍රශ්න mark කර පසුව.</li>
+        <li>ගණනය කිරීම් (number system, subnet, CPU scheduling) ප්‍රථමයෙන්.</li>
+        <li>කියවීමේ කාලය (10min) භාවිත කරන්න.</li>
+        <li>සෑම MCQ එකකම වරදවා ඇති දෙයක් “දැනගන්න” — නිවැරදි කියවීම.</li>
+      </ul>
+    </div>
+    <div>
+      <h4>පේපර් II — රචනා උපාය</h4>
+      <ul class="notes">
+        <li>කොටස A සියලු 4ටම කෙටි “ඉල්ලූ දේ පමණක්”.</li>
+        <li>කොටස B සඳහා <b>ඔබට හොඳම</b> ප්‍රශ්න 4 තෝරන්න.</li>
+        <li>සටහන්/චිත්‍ර සමඟ පිළිතුරු — ලකුණු ඉහළයි.</li>
+        <li>ලකුණු බෙදාගැනීම: ලකුණු 3 ක් ඇති අංශයට කරුණු 3.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="key">
+    <h4>📌 මතක තබාගන්න — ඉන්ද්‍රිය මතක වාක්‍ය</h4>
+    <ul class="notes">
+      <li><b>OSI 7:</b> <i>“Please Do Not Throw Sausage Pizza Away”</i> → Physical, Data Link, Network, Transport, Session, Presentation, Application.</li>
+      <li><b>SDLC:</b> <i>“Plan Analyze Design Implement Test Maintain”</i>.</li>
+      <li><b>SQL:</b> SELECT → FROM → WHERE → GROUP BY → HAVING → ORDER BY.</li>
+      <li><b>1NF/2NF/3NF:</b> <i>“Atomic → No partial → No transitive.”</i></li>
+      <li><b>2's complement:</b> flip + 1.</li>
+      <li><b>De Morgan:</b> “split and complement.”</li>
+      <li><b>IP subnet:</b> usable = 2<sup>host</sup> − 2.</li>
+      <li><b>Flowchart:</b> Oval start/end, Rectangle process, Diamond decision, Parallelogram I/O.</li>
+      <li><b>e-Commerce:</b> B2B, B2C, C2C, G2C.</li>
+      <li><b>IoT:</b> Sensor → MCU → Actuator → Network → Cloud.</li>
+    </ul>
+  </div>
+  <div class="warn"><b>අවසාන අනුමතය:</b> මෙම ප්‍රශ්නපත්‍රය සහ සටහන් අධ්‍යයනය කිරීමේදී <b>නිල ප්‍රශ්නපත්‍ර 2020–2025</b> ද විසඳන්න. මෙය නිල විභාග පත්‍රයක් නොවේ — මාතෘකා අනාවැකියක් හා පුහුණු සම්පතක් පමණි.</div>
+</section>
+
+<section id="flip">
+  <h2 class="section-title">9. 🃏 FLIP CARD GAME — සියල්ල මතක තබාගන්න (Game Mode)</h2>
+  <div class="warn" style="background:#1b1032;border-left-color:#8e44ad;color:#f0e6ff">
+    🎮 <b>ක්‍රීඩාව:</b> කාඩ්පත <b>ඔබන්න</b> → 3D flip වී උත්තරය පෙන්වයි → උත්තරය මතක් නම් <b>“✅ දන්නවා”</b> ඔබන්න. <b>🔀 Shuffle</b> මගින් කාඩ් මිශ්‍ර වේ. <b>හරිත රාමුව</b> = ඔබ දන්නා කාඩ්. <b>කාඩ්පත් 400+</b> — සියලු ඒකක සහ සියලු කුඩා න්‍යායන්.
+  </div>
+
+  <div style="background:#0d1b2a;border-radius:18px;padding:14px;color:#fff;margin-bottom:14px">
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between">
+      <div>
+        <div style="font-size:1.1rem;font-weight:800">📊 ඔබේ ප්‍රගතිය</div>
+        <div id="flipScore" style="color:#8ee6c4;font-weight:700;font-size:1.2rem">0 / 0</div>
+        <div id="flipRemain" style="color:#ffd166;font-size:.9rem"></div>
+      </div>
+      <div>
+        <button class="btn small" id="flipShuffle" style="background:#ff9800">🔀 Shuffle</button>
+        <button class="btn small" id="flipReview" style="background:#7c4dff">🔄 තවම නොදත්</button>
+        <button class="btn small" id="flipReset" style="background:#e53935">↻ මුලින්ම</button>
+      </div>
+    </div>
+    <div style="height:14px;background:#223547;border-radius:8px;margin-top:10px;overflow:hidden">
+      <div id="flipBar" style="height:14px;width:0%;background:linear-gradient(90deg,#4caf50,#8ee6c4);transition:width .5s"></div>
+    </div>
+    <div id="flipCats" style="display:flex;flex-wrap:wrap;gap:8px;margin-top:12px"></div>
+    <div id="flipDone" style="display:none;margin-top:12px;background:#1e3a2f;border:2px solid #4caf50;border-radius:12px;padding:12px;text-align:center;font-weight:800;color:#8ee6c4;animation:popIn .5s">🎉 සුපිරි! ඔබ සියලු කාඩ්පත් දන්නවා! ආයෙත් Shuffle දාලා නැවත කරන්න.</div>
+  </div>
+
+  <div id="flipGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px"></div>
+
+  <div style="margin-top:20px;background:#1b1032;border:2px solid #8e44ad;border-radius:16px;padding:14px;color:#f0e6ff">
+    <div style="font-weight:800;margin-bottom:8px">💡 ක්‍රීඩා උපදෙස් (Game Tips)</div>
+    <ul style="margin:.4em 0;padding-left:1.2em;color:#e6d9ff">
+      <li>මුලින්ම <b>කාණ්ඩයක්</b> තෝරන්න — ඒකකයෙන් ඒකකයට.</li>
+      <li>කාඩ්පත ඔබා හැරී උත්තරය බලන්න; උත්තරය මතක් නම් <b>✅ දන්නවා</b>.</li>
+      <li>හරිත රාමුව = දැනගත් කාඩ්; එය අඳුරු වේ.</li>
+      <li>නොදන්නක් නම් <b>🔄 තවම නොදත්</b> — එයට පමණක් කාඩ් පෙන්වයි.</li>
+    </ul>
+  </div>
+
+  <style>
+    @keyframes popIn{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+    @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+    #flipGrid .fcard{perspective:1200px;cursor:pointer;height:240px;position:relative}
+    #flipGrid .fcard .inner{position:absolute;inset:0;transition:transform .6s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+    #flipGrid .fcard.flipped .inner{transform:rotateY(180deg)}
+    #flipGrid .face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:16px;display:flex;flex-direction:column;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.22);pointer-events:none}
+    #flipGrid .front{background:linear-gradient(135deg,#232526,#414345);color:#fff;border:2px solid #7b6fc9;pointer-events:auto}
+    #flipGrid .front .catpill{position:absolute;top:10px;left:12px;font-size:.72rem;background:rgba(255,255,255,.16);padding:3px 10px;border-radius:999px;font-weight:700}
+    #flipGrid .front .q{font-size:1.05rem;font-weight:700;line-height:1.6}
+    #flipGrid .front .hint{position:absolute;bottom:10px;right:14px;font-size:.72rem;color:#cfd8dc}
+    #flipGrid .back{transform:rotateY(180deg);background:linear-gradient(135deg,#0d3b36,#0f5a52);color:#eafff7;border:2px solid #4caf50;pointer-events:none}
+    #flipGrid .fcard.flipped .back{pointer-events:auto}
+    #flipGrid .fcard.flipped .front{pointer-events:none}
+    #flipGrid .back .a{font-size:.94rem;line-height:1.7;overflow:auto}
+    #flipGrid .back .actions{position:absolute;bottom:8px;left:10px;right:10px;display:flex;gap:6px}
+    #flipGrid .fcard.known .inner{box-shadow:0 0 0 3px #4caf50 inset}
+    #flipGrid .fcard .knowbtn,#flipGrid .fcard .forgetbtn{flex:1;font-family:inherit;border:none;border-radius:8px;padding:7px 8px;font-size:.78rem;font-weight:700;cursor:pointer}
+    #flipGrid .knowbtn{background:#4caf50;color:#fff}
+    #flipGrid .forgetbtn{background:#9e9e9e;color:#fff}
+    #flipGrid .catbtn{background:#223547;color:#fff;border:1px solid #37506b;padding:6px 12px;border-radius:999px;font-size:.8rem;cursor:pointer;font-family:inherit}
+    #flipGrid .catbtn.on{background:#4caf50;border-color:#4caf50}
+    @media(max-width:520px){#flipGrid{grid-template-columns:1fr}}
+  </style>
+
+  <script>
+  (function(){
+    var DATA = [
+      // ICT Basics
+      ["මූලික", "දත්ත (Data) යනු කුමක්ද?", "අමු, නොසැකසූ කරුණු"],
+      ["මූලික", "තොරතුරු (Information) යනු?", "අර්ථවත් ලෙස සැකසූ දත්ත"],
+      ["මූලික", "දැනුම (Knowledge) යනු?", "තොරතුරු + අත්දැකීම් + අවබෝධය"],
+      ["මූලික", "ICT පද්ධති සංරචක 5?", "දෘඩාංග, මෘදුකාංග, දත්ත, සන්නිවේදනය, මිනිසුන්"],
+      ["මූලික", "පද්ධති ආදාන→සැකසීම→…", "ප්‍රතිදාන → ප්‍රතිපෝෂණ"],
+      ["මූලික", "Digital Divide යනු?", "තාක්ෂණ ප්‍රවේශයේ අසමානතාව"],
+      ["මූලික", "Software Piracy?", "අනුමැතිය නැතිව මෘදුකාංග පිටපත් කිරීම"],
+      ["මූලික", "Cybercrime එකක්?", "Hacking, phishing, ransomware, identity theft"],
+      ["මූලික", "Smart Farming කියන්නේ?", "IoT + sensors මගින් කෘෂිකර්මය"],
+      ["මූලික", "තොරතුරු ගුණාත්මක ලක්ෂණ 3?", "නිරවද්‍ය, සම්පූර්ණ, කාලීන"],
+      ["පරිගණක", "Von Neumann සංරචක 4?", "මතකය, ALU, පාලන ඒකකය, I/O"],
+      ["පරිගණක", "Stored-program concept?", "උපදේශ සහ දත්ත එකම මතකයේ"],
+      ["පරිගණක", "Fetch-Decode-Execute අනුපිළිවෙල?", "Fetch → Decode → Execute"],
+      ["පරිගණක", "IR (Instruction Register) කරන දේ?", "දැන් ඇති උපදේශය තබා ගැනීම"],
+      ["පරිගණක", "PC (Program Counter)?", "ඊළඟ උපදේශයේ ලිපිනය"],
+      ["පරිගණක", "ALU කරන දේ?", "ගණිත + තර්ක මෙහෙයුම් (add, AND, OR)"],
+      ["පරිගණක", "Control Unit කාර්යය?", "උපදේශ විග්‍රහය + පාලනය"],
+      ["පරිගණක", "බලය විසන්ධි වූ විට මැකෙන මතකය?", "RAM (volatile)"],
+      ["පරිගණක", "Cache කාර්යය?", "CPU–RAM වේග පරතරය අඩු කරයි"],
+      ["පරිගණක", "1 GB = ?", "1024 MB"],
+      ["පරිගණක", "Memory hierarchy අනුපිළිවෙල?", "Registers→Cache→RAM→ROM→Secondary"],
+      ["පරිගණක", "4th generation තාක්ෂණය?", "Microprocessor (VLSI)"],
+      ["පරිගණක", "HDD vs SSD — එක් වෙනසක්?", "HDD චුම්බක තැටි, SSD ෆ්ලෑෂ් — SSD වේගවත්"],
+      ["සංඛ්‍යා", "10110₂ දශම?", "22"],
+      ["සංඛ්‍යා", "A3₁₆ ද්විමය?", "10100011"],
+      ["සංඛ්‍යා", "−5 (8-bit 2's complement)?", "11111011"],
+      ["සංඛ්‍යා", "8-bit 2's range?", "−128 … +127"],
+      ["සංඛ්‍යා", "ASCII අක්ෂර සඳහා බිට්?", "7 (128) / Extended 8"],
+      ["සංඛ්‍යා", "Unicode කාර්යය?", "බහු භාෂා අක්ෂර (සිංහල)"],
+      ["සංඛ්‍යා", "1 Byte = ?", "8 bits"],
+      ["සංඛ්‍යා", "1010.11₂ දශම?", "10.75"],
+      ["සංඛ්‍යා", "Hex A = දශම?", "10"],
+      ["සංඛ්‍යා", "දශම 22 ද්විමය?", "10110"],
+      ["තර්ක", "NAND/NOR ද්වාර හඳුන්වන්නේ?", "සර්වජන (Universal)"],
+      ["තර්ක", "(A·B)′ = ?", "A′ + B′ (De Morgan)"],
+      ["තර්ක", "XOR ප්‍රතිදාන 1 වන්නේ?", "ආදාන දෙක වෙනස් විට"],
+      ["තර්ක", "Half Adder Sum / Carry?", "Sum = A⊕B, Carry = A·B"],
+      ["තර්ක", "Full Adder Sum?", "A ⊕ B ⊕ Cin"],
+      ["තර්ක", "SR flip-flop invalid?", "S=1, R=1"],
+      ["තර්ක", "JK flip-flop J=K=1?", "Toggle"],
+      ["තර්ක", "Combinational උදා?", "Adder, MUX, decoder"],
+      ["තර්ක", "K-map කරන්නේ?", "බූලීය ප්‍රකාශනය සරල කිරීම"],
+      ["OS", "Ready→Running?", "CPU ලබා දීම"],
+      ["OS", "Running→Waiting?", "I/O ඉල්ලීම"],
+      ["OS", "FCFS = ?", "පැමිණීමේ අනුපිළිවෙලට"],
+      ["OS", "SJF = ?", "කෙටිම burst — අවම සාමාන්‍ය පොරොත්තු"],
+      ["OS", "Waiting formula?", "Turnaround − Burst"],
+      ["OS", "Paging ප්‍රධාන විසඳුම?", "මතක ඛණ්ඩනය අඩු කිරීම"],
+      ["OS", "Virtual Memory?", "RAM ට වඩා විශාල — disk swap"],
+      ["OS", "OS කාර්යයන් 3?", "Process, Memory, File management"],
+      ["OS", "absolute vs relative path?", "Root සිට vs වත්මන් නාමාවලියේ"],
+      ["ජාල", "OSI 7th layer?", "Application"],
+      ["ජාල", "Routing සිදුවන්නේ?", "Network (Layer 3)"],
+      ["ජාල", "MAC address — ස්තරය?", "Data Link"],
+      ["ජාල", "TCP/IP Application maps OSI?", "Session+Presentation+Application"],
+      ["ජාල", "/26 usable hosts?", "62"],
+      ["ජාල", "Email යැවීමට?", "SMTP"],
+      ["ජාල", "Email ලැබීමට?", "POP3 / IMAP"],
+      ["ජාල", "Router vs Switch වෙනස?", "Router=IP, Switch=MAC"],
+      ["ජාල", "Private IP?", "10.x, 172.16–31.x, 192.168.x"],
+      ["ජාල", "DHCP කරන්නේ?", "ස්වයංක්‍රීය IP ලබා දීම"],
+      ["සිස්ටම්", "DFD process symbol?", "රවුම"],
+      ["සිස්ටම්", "DFD data store symbol?", "සමාන්තර රේඛා දෙකක්"],
+      ["සිස්ටම්", "SDLC පළමු අදියර?", "Planning"],
+      ["සිස්ටම්", "TPS?", "දෛනික ගනුදෙනු සැකසීම (POS)"],
+      ["සිස්ටම්", "MIS?", "කළමනාකරුවන්ට වාර්තා"],
+      ["සිස්ටම්", "DSS?", "තීරණ/what-if"],
+      ["සිස්ටම්", "EIS/ESS?", "ඉහළ උපාය / dashboard"],
+      ["සිස්ටම්", "Technical feasibility?", "දෘඩ/මෘදු/මිනිස් ධාරිතාව"],
+      ["සිස්ටම්", "Waterfall ලක්ෂණය?", "අදියර අනුපිළිවෙල, වෙනස්කම් අපහසු"],
+      ["සිස්ටම්", "Agile ලක්ෂණය?", "කුඩා කොටස්, නිතර ප්‍රතිපෝෂණ"],
+      ["සිස්ටම්", "Parallel deployment?", "පැරණි+නව දෙකම — අඩු අවදානම"],
+      ["DBMS", "Primary Key ලක්ෂණය?", "අනන්‍ය + NOT NULL"],
+      ["DBMS", "Foreign Key?", "වෙනත් වගුවේ PK — යොමු අඛණ්ඩතාව"],
+      ["DBMS", "M:N සඳහා අවශ්‍ය?", "Junction/Enrollment table"],
+      ["DBMS", "1NF?", "පරමාණුක අගයන්"],
+      ["DBMS", "2NF?", "අංශ යැපීම් නැත"],
+      ["DBMS", "3NF?", "අනුයාත යැපීම් නැත"],
+      ["DBMS", "SELECT ... GROUP BY — ෆිල්ටරය?", "HAVING"],
+      ["DBMS", "පේළියක් එකතු කිරීමේ SQL?", "INSERT INTO ... VALUES"],
+      ["DBMS", "වගු දෙකක් සම්බන්ධ කිරීම?", "JOIN"],
+      ["DBMS", "Row = ? Column = ?", "tuple / attribute"],
+      ["Python", "nums=[3,1,5]; nums[0]=?", "3"],
+      ["Python", "list ලක්ෂණය?", "ordered + mutable"],
+      ["Python", "dict ලක්ෂණය?", "key→value pairs"],
+      ["Python", "ශ්‍රිතය define කිරීම?", "def name(...):"],
+      ["Python", "file කියවීමට open mode?", "'r'"],
+      ["Python", "runtime error catch?", "try / except"],
+      ["Python", "OOP class→?", "object (instance)"],
+      ["Python", "Encapsulation?", "දත්ත + ක්‍රම එකට (private data)"],
+      ["Python", "Pseudocode?", "ඇල්ගොරිතමයේ පාඨමය විස්තරය"],
+      ["Python", "Flowchart decision symbol?", "Diamond"],
+      ["වෙබ්", "Semantic tags 5?", "header, nav, main, section, article (footer)"],
+      ["වෙබ්", "Form data යැවීමට?", "method=\"POST\""],
+      ["වෙබ්", "PHP දත්ත ලබාගන්නේ?", "$_POST['name']"],
+      ["වෙබ්", "Client–server?", "Browser request → server process → response"],
+      ["වෙබ්", "CSS box model?", "content→padding→border→margin"],
+      ["වෙබ්", "Responsive media query?", "@media (max-width:600px)"],
+      ["වෙබ්", "DB query PHP?", "mysqli_query($conn, sql)"],
+      ["වෙබ්", "HTTPS/SSL?", "සම්ප්‍රේෂණය ආරක්ෂිත කරයි"],
+      ["IoT", "Sensor කරන දේ?", "පරිසරයෙන් දත්ත ලබා ගැනීම"],
+      ["IoT", "Actuator උදා?", "LED, servo, relay"],
+      ["IoT", "IoT flow?", "Sensor→MCU→Actuator→Network→Cloud"],
+      ["IoT", "B2B?", "ව්‍යාපාර→ව්‍යාපාර"],
+      ["IoT", "B2C?", "ව්‍යාපාර→පාරිභෝගික"],
+      ["IoT", "G2C?", "රාජ්‍ය→පුරවැසියා"],
+      ["IoT", "Blockchain?", "විමධ්‍යගත, වෙනස් නොකළ හැකි ledger"],
+      ["IoT", "Big Data 3V?", "Volume, Velocity, Variety"],
+      ["IoT", "Cloud IaaS/PaaS/SaaS?", "Infrastructure/Platform/Software"],
+      ["IoT", "Machine Learning?", "දත්ත වලින් ඉගෙනීම"],
+      ["IoT", "VR vs AR?", "VR=අතථ්‍යය; AR=සැබෑ ලෝකයට ඩිජිටල්"],
+      ["IoT", "Firewall කරන දේ?", "traffic පෙරීම/ආරක්ෂාව"],
+      ["IoT", "Phishing?", "ව්‍යාජ ඊමේල්/සයිට් මගින් දත්ත සොරකම"],
+      ["මූලික", "දත්ත හා තොරතුරු වෙනස?", "දත්ත අමුයි; තොරතුරු සැකසූ/අර්ථවත්"],
+      ["මූලික", "තොරතුරුවල ගුණාත්මක ලක්ෂණ 3?", "නිරවද්‍ය, අදාළ, කාලීන"],
+      ["මූලික", "පද්ධතියක අදියර 4?", "ආදාන→සැකසීම→ප්‍රතිදාන→ප්‍රතිපෝෂණ"],
+      ["මූලික", "ප්‍රතිපෝෂණ (Feedback)?", "ප්‍රතිදානය නැවත ආදානයට යොමු කිරීම"],
+      ["මූලික", "ICT වල වාසි එකක්?", "වේගය, නිරවද්‍යතාව, ස්වයංක්‍රීයකරණය"],
+      ["මූලික", "පද්ධති මෘදුකාංග vs යෙදුම් මෘදුකාංග?", "OS/utility vs apps (Word, browser)"],
+      ["මූලික", "Open-source මෘදුකාංගයක්?", "මූලාශ්‍ර කේත නිදහසේ පෙනේ (Linux, Firefox)"],
+      ["මූලික", "e-Learning එකක්?", "විද්‍යුත් අධ්‍යාපනය (online classes)"],
+      ["මූලික", "Telemedicine?", "දුරස්ථ සෞඛ්‍ය සේවා"],
+      ["මූලික", "e-Government?", "රාජ්‍ය සේවා අන්තර්ජාලයෙන් (G2C/G2B)"],
+      ["මූලික", "e-Waste?", "පරිගණක/ඉලෙක්ට්‍රොනික අපද්‍රව්‍ය — පරිසර හානිය"],
+      ["මූලික", "Copyright?", "කතෘගේ අයිතිය ආරක්ෂා කරයි"],
+      ["මූලික", "Phishing?", "ව්‍යාජ email/site මගින් දත්ත සොරකම"],
+      ["මූලික", "Computer Security අරමුණු?", "Confidentiality, Integrity, Availability"],
+      ["මූලික", "Ergonomics ගැටලු?", "ඇස්/බෙල්ල/පිට වේදනාව, RSI"],
+      ["මූලික", "Digital literacy?", "තාක්ෂණය භාවිත කිරීමේ හැකියාව"],
+      ["පරිගණක", "Supercomputer vs Mainframe?", "Super=ඉතා වේග; Mainframe=විශාල කාර්යභාර"],
+      ["පරිගණක", "ආදාන උපාංග උදා?", "යතුරුපුවරුව, මවුසය, ස්කෑනර්, microphone"],
+      ["පරිගණක", "ප්‍රතිදාන උපාංග උදා?", "මොනිටරය, printer, speaker, plotter"],
+      ["පරිගණක", "Request/Response?", "Client→request→server→response"],
+      ["පරිගණක", "ROM වර්ග?", "PROM, EPROM, EEPROM"],
+      ["පරිගණක", "RAM වර්ග?", "SRAM (Cache), DRAM (main)"],
+      ["පරිගණක", "Bus යනු?", "දත්ත/ලිපින/පාලන දත්ත මාර්ගය"],
+      ["පරිගණක", "Address bus?", "මතක ලිපිනය යැවීමට"],
+      ["පරිගණක", "Data bus?", "දත්ත ගෙනයාමට"],
+      ["පරිගණක", "Control bus?", "පාලන සංඥා (read/write)"],
+      ["පරිගණක", "Clock speed?", "GHz/MHz — CPU වේගය"],
+      ["පරිගණක", "Word size?", "CPU එකවර සැකසිය හැකි bits"],
+      ["පරිගණක", "1 KB?", "1024 Bytes"],
+      ["පරිගණක", "1 MB?", "1024 KB"],
+      ["පරිගණක", "1 TB?", "1024 GB"],
+      ["පරිගණක", "Batch processing?", "ගනුදෙනු කණ්ඩායම් එකවර"],
+      ["පරිගණක", "Real-time system උදා?", "අභ්‍යවකාශ/හෘද රෝග monitor"],
+      ["පරිගණක", "I/O device interface?", "උපාංගය CPU එකට සම්බන්ධ කරයි"],
+      ["පරිගණක", "Firmware?", "ROM හි ඇති මෘදුකාංග"],
+      ["සංඛ්‍යා", "01011 + 00110 = ?", "10001"],
+      ["සංඛ්‍යා", "10101 + 01101 = ?", "100010"],
+      ["සංඛ්‍යා", "15₁₀ ද්විමය?", "1111"],
+      ["සංඛ්‍යා", "255₁₀ ෂඩ්දශම?", "FF"],
+      ["සංඛ්‍යා", "0x1A දශම?", "26"],
+      ["සංඛ්‍යා", "Octal→binary: එක් digit =?", "බිට් 3"],
+      ["සංඛ්‍යා", "Binary→octal: බිට් කීයක්?", "බිට් 3 කණ්ඩායම්"],
+      ["සංඛ්‍යා", "Hex→binary: එක් digit =?", "බිට් 4"],
+      ["සංඛ්‍යා", "Binary→hex: බිට් කීයක්?", "බිට් 4 කණ්ඩායම්"],
+      ["සංඛ්‍යා", "2's Complement සෘණ අගය?", "1's + 1"],
+      ["සංඛ්‍යා", "1's Complement කිරීම?", "සියලු bits 1↔0"],
+      ["සංඛ්‍යා", "10.5 decimal binary?", "1010.1"],
+      ["සංඛ්‍යා", "0.25 decimal binary?", "0.01"],
+      ["සංඛ්‍යා", "Unsigned 8-bit max?", "255"],
+      ["සංඛ්‍යා", "Signed 8-bit max?", "+127"],
+      ["සංඛ්‍යා", "Unicode UTF-8?", "වෙනස් දිග අක්ෂර — සිංහලට"],
+      ["සංඛ්‍යා", "Image resolution?", "pixels ගණන (width×height)"],
+      ["සංඛ්‍යා", "Audio sampling?", "වේලා සීමාවකදී අගයන් ලබා ගැනීම"],
+      ["සංඛ්‍යා", "Lossy compression උදා?", "JPEG, MP3"],
+      ["සංඛ්‍යා", "Lossless compression උදා?", "PNG, ZIP"],
+      ["තර්ක", "NOT 0 = ?", "1"],
+      ["තර්ක", "OR ප්‍රතිදාන 1 වන්නේ?", "එක් ආදානයක් 1 විට"],
+      ["තර්ක", "AND ප්‍රතිදාන 1?", "සියලු ආදාන 1 විට"],
+      ["තර්ක", "A + 0 = ?", "A"],
+      ["තර්ක", "A · 1 = ?", "A"],
+      ["තර්ක", "A + A′ = ?", "1"],
+      ["තර්ක", "A · A′ = ?", "0"],
+      ["තර්ක", "A + AB = ?", "A (Absorption)"],
+      ["තර්ක", "A(A+B) = ?", "A"],
+      ["තර්ක", "XOR = ?", "A′B + AB′"],
+      ["තර්ක", "XNOR ද්වාර?", "ආදාන සමාන විට 1"],
+      ["තර්ක", "Half adder carry?", "A·B"],
+      ["තර්ක", "Full adder carry?", "AB + Cin(A⊕B)"],
+      ["තර්ක", "MUX භාවිතය?", "බොහෝ ආදානයෙන් එකක් තෝරාගැනීම"],
+      ["තර්ක", "Decoder?", "කේතය විග්‍රහ කර ප්‍රතිදාන"],
+      ["තර්ක", "Counter?", "පරිගණක — sequential circuit"],
+      ["තර්ක", "Register?", "බිට් කිහිපයක් ගබඩා කරන sequential"],
+      ["තර්ක", "D flip-flop Q = ?", "Q = D"],
+      ["තර්ක", "T flip-flop T=1?", "Toggle"],
+      ["තර්ක", "K-map group size?", "1,2,4,8 (powers of 2)"],
+      ["තර්ක", "Boolean F=(A+B)(A+B′)=", "A"],
+      ["තර්ක", "Sum of Products උදා?", "F=AB+AB′"],
+      ["OS", "Kernel?", "OS හි මධ්‍යම කොටස — hardware control"],
+      ["OS", "GUI vs CLI?", "ග්‍රැෆික් vs පාඨ කමාන්ඩ්"],
+      ["OS", "Multi-user OS උදා?", "Linux server, UNIX"],
+      ["OS", "Time-sharing?", "බොහෝ පරිශීලකයින්ට සමාන කාලය"],
+      ["OS", "Process vs Program?", "Program=ගබඩා කේත; Process=ක්‍රියාත්මක වන"],
+      ["OS", "PCB?", "Process Control Block — process දත්ත"],
+      ["OS", "Context switch?", "එක් process සිට අනෙකට මාරුවීම"],
+      ["OS", "Preemptive vs Non-preemptive?", "මැදට කපා දැමිය හැක vs නැත"],
+      ["OS", "Round Robin වෙනස?", "සමාන quantum — සියල්ලට"],
+      ["OS", "Starvation?", "දිගු/low priority ක්‍රියාවලින්ට CPU නොලැබීම"],
+      ["OS", "Paging page/frame?", "තාර්කික page→භෞතික frame"],
+      ["OS", "Page fault?", "අවශ්‍ය page RAM හි නොමැත"],
+      ["OS", "Deadlock කොන්දේසි 4?", "Mutual exclusion, hold&wait, no preemption, circular wait"],
+      ["OS", "Thrashing?", "බොහෝ page faults — CPU ක්‍රියා විරහිත"],
+      ["OS", "Spooling?", "දත්ත තාවකාලික ගබඩා (\"print spooler\")"],
+      ["OS", "Device driver?", "උපාංගය හඳුනාගන්න OS මෘදුකාංග"],
+      ["OS", "File extension .py?", "Python script"],
+      ["OS", "Directory ධුරාවලිය?", "Root → folder → subfolder → file"],
+      ["OS", "ලිපින මාර්ගය?", "Path — file location"],
+      ["ජාල", "PAN උදා?", "Bluetooth headphones"],
+      ["ජාල", "MAN?", "නගර ජාලයක් (city network)"],
+      ["ජාල", "WAN?", "ජාතික/ගෝලීය — Internet"],
+      ["ජාල", "Guided media උදා?", "UTP, coaxial, fiber"],
+      ["ජාල", "Unguided media?", "radio, microwave, infrared"],
+      ["ජාල", "Fiber optic වාසිය?", "වේගවත්, දුර, ආරක්ෂිත"],
+      ["ජාල", "Bandwidth?", "දත්ත ධාරිතාව (bps)"],
+      ["ජාල", "Latency?", "ප්‍රමාදය (delay)"],
+      ["ජාල", "Simplex?", "එක් දිශාවකට (radio)"],
+      ["ජාල", "Half-duplex?", "දෙදිශාව — එකවර නොවේ (walkie-talkie)"],
+      ["ජාල", "Full-duplex?", "දෙදිශාව එකවර (phone)"],
+      ["ජාල", "Packet switching?", "දත්ත කුඩා packets ලෙස — Internet"],
+      ["ජාල", "Circuit switching?", "සම්පූර්ණ මාර්ගය අල්ලාගැනීම (phone)"],
+      ["ජාල", "IP address බිට්?", "IPv4=32, IPv6=128"],
+      ["ජාල", "MAC address බිට්?", "48-bit"],
+      ["ජාල", "/27 usable hosts?", "30"],
+      ["ජාල", "/28 usable hosts?", "14"],
+      ["ජාල", "/30 usable hosts?", "2"],
+      ["ජාල", "HTTP port?", "80 (HTTPS 443)"],
+      ["ජාල", "SMTP port?", "25 (email send)"],
+      ["ජාල", "POP3 port?", "110 (email receive)"],
+      ["ජාල", "FTP port?", "21 (file transfer)"],
+      ["ජාල", "TCP vs UDP?", "TCP=රැඳි (reliable); UDP=fast/connectionless"],
+      ["ජාල", "Hub?", "බිට් broadcast — Layer 1"],
+      ["ජාල", "Switch?", "MAC frames — Layer 2"],
+      ["ජාල", "Router?", "IP routing — Layer 3"],
+      ["ජාල", "Repeater?", "සංඥා ප්‍රතිස්ථාපනය"],
+      ["ජාල", "Access Point?", "රැහැන් රහිත සම්බන්ධතාව"],
+      ["ජාල", "Modem?", "ඩිජිටල්↔ඇනලොග් පරිවර්තනය"],
+      ["ජාල", "ISP?", "අන්තර්ජාල සේවා සපයන්නා"],
+      ["ජාල", "ADSL?", "දුරකථන රේඛාවෙන් අන්තර්ජාලය"],
+      ["ජාල", "DNS?", "Domain name → IP"],
+      ["ජාල", "DHCP?", "ස්වයංක්‍රීය IP ලබා දීම"],
+      ["ජාල", "NIC?", "Network Interface Card — LAN සම්බන්ධය"],
+      ["ජාල", "Star topology වාසිය?", "එක් නෝඩ් අසාර්ථකත්වය අනෙකට නොබලපායි"],
+      ["සිස්ටම්", "System?", "අන්තර් සම්බන්ධිත සංරචක කට්ටලයක්"],
+      ["සිස්ටම්", "Hardware ↔ Software?", "දෘඩ + මෘදු ප්‍රතිලාභ"],
+      ["සිස්ටම්", "Requirement?", "පද්ධතිය සපුරාලිය යුතු අවශ්‍යතා"],
+      ["සිස්ටම්", "Functional requirement?", "පද්ධතිය කරන දේ (normalize, print)"],
+      ["සිස්ටම්", "Non-functional requirement?", "වේගය, ආරක්ෂාව, usability"],
+      ["සිස්ටම්", "Data gathering ක්‍රම?", "interview, questionnaire, observation, document analysis"],
+      ["සිස්ටම්", "DFD context diagram?", "මුල් මට්ටම — system + external entities"],
+      ["සිස්ටම්", "Level-0 DFD?", "ප්‍රධාන processes + flows"],
+      ["සිස්ටම්", "Decision table?", "කොන්දේසි/ක්‍රියා වගුව"],
+      ["සිස්ටම්", "Testing Unit vs System?", "කුඩා කොටස vs සම්පූර්ණ පද්ධතිය"],
+      ["සිස්ටම්", "Integration testing?", "මොඩියුල අතර සම්බන්ධය"],
+      ["සිස්ටම්", "Maintenance types?", "corrective, adaptive, perfective, preventive"],
+      ["සිස්ටම්", "Prototype?", "මුල් ආදර්ශ මෘදුකාංගය"],
+      ["සිස්ටම්", "RAD?", "ඉක්මන් සංවර්ධන — prototype"],
+      ["සිස්ටම්", "UML use case?", "පරිශීලක අන්තර්ක්‍රියා පෙන්වයි"],
+      ["සිස්ටම්", "BAM?", "Business Activity Model — ව්‍යාපාර ක්‍රියාකාරකම්"],
+      ["සිස්ටම්", "LDS?", "Logical Data Structure — දත්ත සම්බන්ධතා සටහන"],
+      ["සිස්ටම්", "Document flow?", "ලේඛන ගලායාම සටහන"],
+      ["සිස්ටම්", "COTS?", "Commercial Off-The-Shelf software"],
+      ["සිස්ටම්", "ERP?", "ඒකාබද්ධ ව්‍යාපාර පද්ධතිය (SAP)"],
+      ["සිස්ටම්", "GIS?", "භූගෝලීය තොරතුරු පද්ධතිය"],
+      ["සිස්ටම්", "Knowledge Management?", "දැනුම එකතු/බෙදාගැනීම — KMS"],
+      ["සිස්ටම්", "Expert system?", "විශේෂඥ දැනුම භාවිතයෙන් තීරණ"],
+      ["DBMS", "Database?", "සංවිධානාත්මක දත්ත කට්ටලය"],
+      ["DBMS", "DBMS උදා?", "MySQL, PostgreSQL, Oracle, SQL Server"],
+      ["DBMS", "Table?", "Relation — rows+columns"],
+      ["DBMS", "Attribute?", "Column — ගුණාංගය"],
+      ["DBMS", "Tuple?", "Row — පේළිය"],
+      ["DBMS", "Domain?", "ගුණාංගයේ අගය කොටස"],
+      ["DBMS", "Primary key වෙනස?", "අනන්‍ය + NULL නැත"],
+      ["DBMS", "Alternate key?", "Candidate අතර තෝරාගත් නොවන එක"],
+      ["DBMS", "Super key?", "අනන්‍ය වන attribute set"],
+      ["DBMS", "Entity integrity?", "PK NULL නොවිය යුතුය"],
+      ["DBMS", "Referential integrity?", "FK අගය PK හි පවතී"],
+      ["DBMS", "Redundancy?", "දත්ත අනවශ්‍ය ප්‍රතිරාවය — අඩු කළ යුතුය"],
+      ["DBMS", "Data dictionary?", "දත්ත ව්‍යුහය/ගුණාංග විස්තර"],
+      ["DBMS", "Normalization අරමුණ?", "redunancy අඩු + integrity වැඩි"],
+      ["DBMS", "Denormalization?", "වේගය සඳහා ප්‍රතිරාවය වැඩි"],
+      ["DBMS", "SELECT DISTINCT?", "අනන්‍ය අගයන් පමණක්"],
+      ["DBMS", "WHERE vs HAVING?", "WHERE=පේළි; HAVING=group"],
+      ["DBMS", "ORDER BY DESC?", "අගය අඩු→වැඩි දෙස"],
+      ["DBMS", "LIKE ‘a%’?", "‘a’ සිට ආරම්භ වන"],
+      ["DBMS", "IN (1,2)?", "අගයන් 1 හෝ 2"],
+      ["DBMS", "BETWEEN 10 AND 20?", "10–20 අතර"],
+      ["DBMS", "COUNT(*)?", "පේළි ගණන"],
+      ["DBMS", "SUM(marks)?", "marks එකතුව"],
+      ["DBMS", "AVG()?", "සාමාන්‍යය"],
+      ["DBMS", "MAX()?", "ඉහළම අගය"],
+      ["DBMS", "CREATE TABLE?", "වගුවක් නිර්මාණය"],
+      ["DBMS", "ALTER TABLE?", "වගුවේ ව්‍යුහය වෙනස්"],
+      ["DBMS", "DROP TABLE?", "වගුව ඉවත් කිරීම"],
+      ["DBMS", "NOT NULL?", "අගය හිස් නොවිය යුතුය"],
+      ["DBMS", "UNIQUE?", "අනන්‍ය අගයන්"],
+      ["DBMS", "ON DELETE CASCADE?", "PK මකා දැමීමේදී FK ද මැකේ"],
+      ["DBMS", "INNER JOIN?", "ගැළපෙන rows පමණක්"],
+      ["DBMS", "LEFT JOIN?", "වම් table සියලු rows"],
+      ["DBMS", "Transaction?", "කාර්ය ඒකකය — සම්පූර්ණ හෝ නැත"],
+      ["DBMS", "ACID?", "Atomic, Consistent, Isolated, Durable"],
+      ["Python", "int()?", "str→int පරිවර්තනය"],
+      ["Python", "str()?", "යමක්→string"],
+      ["Python", "float()?", "දශම සංඛ්‍යාවක්"],
+      ["Python", "bool?", "True/False"],
+      ["Python", "input() returns?", "string (සැමවිටම)"],
+      ["Python", "+ operator?", "එකතුව/string එකතුව"],
+      ["Python", "% operator?", "ඉතිරිය (modulus)"],
+      ["Python", "== vs =?", "සංසන්දනය vs පවරමින්"],
+      ["Python", "and/or/not?", "Boolean operators"],
+      ["Python", "if ... else?", "තීරණ පාලනය"],
+      ["Python", "elif?", "තවත් condition"],
+      ["Python", "range(1,5)?", "1,2,3,4"],
+      ["Python", "while loop?", "කොන්දේසිය සත්‍ය වනතුරු"],
+      ["Python", "for n in nums?", "Item loop"],
+      ["Python", "list append()?", "අගය එකතු"],
+      ["Python", "list sort()?", "ආරෝහණ"],
+      ["Python", "list pop()?", "අවසානය ඉවත්"],
+      ["Python", "len(list)?", "item ගණන"],
+      ["Python", "tuple immutable?", "වෙනස් කළ නොහැක"],
+      ["Python", "set?", "අනන්‍ය අගයන්"],
+      ["Python", "dict keys()?", "සියලු keys"],
+      ["Python", "dict values()?", "සියලු values"],
+      ["Python", "dict get()?", "key value (no error)"],
+      ["Python", "f-string?", "f\"{name}\""],
+      ["Python", "return?", "ශ්‍රිතයෙන් අගය"],
+      ["Python", "print()?", "ප්‍රතිදාන ලබා දීම"],
+      ["Python", "def function?", "ශ්‍රිත නිර්මාණය"],
+      ["Python", "try/except/finally?", "අසාර්ථක හසුරුවයි"],
+      ["Python", "open('w')?", "ලිවීමට"],
+      ["Python", "open('a')?", "අනුයුක්ත කිරීමට"],
+      ["Python", "with open()?", "ස්වයංක්‍රීය වැසීම"],
+      ["Python", "import?", "module භාවිතය"],
+      ["Python", "class __init__?", "object ආරම්භකය"],
+      ["Python", "self?", "object තමන්ටම"],
+      ["Python", "Inheritance?", "class දෙමාපියෙකුගෙන්"],
+      ["Python", "Indentation?", "code block සලකුණු"],
+      ["Python", "#?", "comment"],
+      ["Python", "Syntax error?", "කේතය ව්‍යාකරණ වැරදි"],
+      ["Python", "Runtime error?", "ක්‍රියාත්මක වන විට ඇතිවේ"],
+      ["Python", "Logic error?", "ප්‍රතිඵල වැරදි (no crash)"],
+      ["වෙබ්", "DOCTYPE?", "HTML5 document මාදිලිය"],
+      ["වෙබ්", "<h1>?", "ශීර්ෂකය — ප්‍රධාන"],
+      ["වෙබ්", "<p>?", "ඡේදය"],
+      ["වෙබ්", "<img> attribute alt?", "පින්තූරය පැහැදිලි කිරීම"],
+      ["වෙබ්", "<a href>?", "සබැඳිය"],
+      ["වෙබ්", "<ul>/<ol>?", "list — unordered/ordered"],
+      ["වෙබ්", "<table> elements?", "<table>, <tr>, <td>, <th>, <thead>"],
+      ["වෙබ්", "<div>?", "අන්තර්ගත කොටස"],
+      ["වෙබ්", "<span>?", "inline කොටස"],
+      ["වෙබ්", "Form action?", "data යැවීමේ URL"],
+      ["වෙබ්", "Form method GET?", "URL හි දත්ත — දෘශ්‍ය/කෙටි"],
+      ["වෙබ්", "Form method POST?", "body — රහස්‍ය/විශාල"],
+      ["වෙබ්", "<input type=radio>?", "එක තේරීම"],
+      ["වෙබ්", "<input type=checkbox>?", "බොහෝ තේරීම්"],
+      ["වෙබ්", "required?", "අනිවාර්ය පිරවීම"],
+      ["වෙබ්", "<label>?", "input ට නම"],
+      ["වෙබ්", "<select>?", "drop-down list"],
+      ["වෙබ්", "<textarea>?", "බහු පේළි පෙළ"],
+      ["වෙබ්", "CSS selector element?", "h1 { }"],
+      ["වෙබ්", "CSS selector .class?", ".card { }"],
+      ["වෙබ්", "CSS selector #id?", "#main { }"],
+      ["වෙබ්", "CSS padding?", "content ඇතුළත දුර"],
+      ["වෙබ්", "CSS margin?", "පිටත දුර"],
+      ["වෙබ්", "CSS border?", "මායිම් රේඛාව"],
+      ["වෙබ්", "Responsive?", "ඕනෑම screen එකකට ගැළපේ"],
+      ["වෙබ්", "viewport?", "<meta name=viewport> — mobile"],
+      ["වෙබ්", "PHP variable?", "$name = value"],
+      ["වෙබ්", "echo?", "PHP ප්‍රතිදානය"],
+      ["වෙබ්", "$_GET?", "URL query data"],
+      ["වෙබ්", "$_POST?", "form body data"],
+      ["වෙබ්", "$_SESSION?", "server-side session state"],
+      ["වෙබ්", "$_COOKIE?", "client-side small data"],
+      ["වෙබ්", "SQL injection?", "දත්ත SQL code — attack"],
+      ["වෙබ්", "Static vs dynamic?", "HTML fixed vs server-generated"],
+      ["වෙබ්", "Web hosting?", "site server space"],
+      ["වෙබ්", "JS?", "browser-side scripting (client)"],
+      ["වෙබ්", "CMS?", "Content Management System (WordPress)"],
+      ["IoT", "IoT device උදා?", "smart watch, smart AC, sensor node"],
+      ["IoT", "Microcontroller?", "small computer — Arduino/ESP32"],
+      ["IoT", "Sensor types?", "temperature, motion, light, humidity"],
+      ["IoT", "Actuator types?", "servo, motor, relay, LED"],
+      ["IoT", "MQTT?", "IoT lightweight messaging protocol"],
+      ["IoT", "CoAP?", "IoT network protocol (HTTP-like)"],
+      ["IoT", "Edge computing?", "දත්ත near source සැකසීම"],
+      ["IoT", "Smart agriculture?", "soil sensor + auto irrigation"],
+      ["IoT", "IoT security?", "password, encryption, updates"],
+      ["IoT", "B2C උදා?", "Amazon, Daraz"],
+      ["IoT", "C2C උදා?", "eBay, OLX"],
+      ["IoT", "E-wallet?", "mobile wallet — digital money"],
+      ["IoT", "Digital signature?", "ටැම්පර් ආරක්ෂාව + authenticity"],
+      ["IoT", "AI?", "මානව බුද්ධිය අනුකරණය"],
+      ["IoT", "ML?", "දත්ත වලින් ඉගෙනීම"],
+      ["IoT", "Deep learning?", "neural networks"],
+      ["IoT", "NLP?", "භාෂාව විශ්ලේෂණය (language)"],
+      ["IoT", "Computer vision?", "රූප හඳුනාගැනීම"],
+      ["IoT", "Cloud public?", "අන්තර්ජාල service"],
+      ["IoT", "Cloud private?", "organization-only cloud"],
+      ["IoT", "Virtualization?", "එක් server බොහෝ VMs"],
+      ["IoT", "Blockchain block?", "වෙනස් කළ නොහැකි දත්ත ඒකකය"],
+      ["IoT", "Cryptocurrency?", "Bitcoin, Ethereum"],
+      ["IoT", "Big data 5V?", "+Value, Veracity"],
+      ["IoT", "Metaverse?", "virtual world — AR/VR"],
+      ["IoT", "Ransomware?", "දත්ත සංකේත කර මුදල් ඉල්ලයි"],
+      ["IoT", "DDoS?", "බොහෝ requests — server block"],
+      ["IoT", "MITM?", "දත්ත මැදින් පහරදීම"],
+      ["IoT", "Brute force?", "සියලු passwords උත්සාහ"],
+      ["IoT", "Antivirus?", "මැල්වෙයාර් හඳුනා + ඉවත්"],
+      ["IoT", "VPN?", "ආරක්ෂිත රහස්‍ය tunnel"],
+      ["IoT", "Encryption?", "පෙළ→කේත (cipher)"],
+      ["IoT", "Symmetric encryption?", "එකම key (AES)"],
+      ["IoT", "Asymmetric encryption?", "public/private key (RSA)"],
+      ["IoT", "Hashing?", "අගය කෙටි විග්‍රහ (SHA)"],
+      ["IoT", "2FA?", "දෙවන සත්‍යාපනය (OTP)"],
+      ["IoT", "Backup?", "දත්ත ආරක්ෂිත ප්‍රතිපත්ති"],
+      ["IoT", "Privacy?", "පුද්ගලික දත්ත අයිතිය"],
+    ];
+
+
+    var cats = Array.from(new Set(DATA.map(function(c){return c[0];})));
+    var state = {filter:"සියල්ල", known:{}, review:false, order:null, catOrder:{}};
+
+    function getData(){
+      return DATA.filter(function(c){ return state.filter==="සියල්ල" || c[0]===state.filter; });
+    }
+
+    function shuffle(a){
+      for(var i=a.length-1;i>0;i--){ var j=Math.floor(Math.random()*(i+1)); var t=a[i];a[i]=a[j];a[j]=t; }
+      return a;
+    }
+
+    function esc(s){
+      return String(s).replace(/"/g,"&quot;");
+    }
+
+    function baseList(){
+      if(state.filter === "සියල්ල"){
+        if(!state.order || state.order.length !== DATA.length){ state.order = shuffle(DATA.slice()); }
+        return state.order.slice();
+      } else {
+        if(!state.catOrder[state.filter]){ state.catOrder[state.filter] = shuffle(getData()); }
+        return state.catOrder[state.filter].slice();
+      }
+    }
+
+    function build(){
+      var allRelevant;
+      if(state.filter==="සියල්ල"){
+        allRelevant = baseList();
+      } else {
+        allRelevant = getData();
+      }
+      var list;
+      if(state.review){
+        list = allRelevant.filter(function(c){ return !state.known[c[1]+c[2]]; });
+      } else {
+        list = allRelevant.slice();
+      }
+
+      document.getElementById("flipGrid").innerHTML = list.map(function(c){
+        var known = state.known[c[1]+c[2]] ? " known" : "";
+        return '<div class="fcard'+known+'">'+
+          '<div class="inner">'+
+            '<div class="face front"><span class="catpill">'+esc(c[0])+'</span><div class="q">'+esc(c[1])+'</div><span class="hint">👆 ඔබන්න</span></div>'+
+            '<div class="face back"><div class="a">🎉 <b>'+esc(c[2])+'</b></div>'+
+              '<div class="actions">'+
+                '<button class="knowbtn" data-i="'+list.indexOf(c)+'">✅ දන්නවා</button>'+
+                '<button class="forgetbtn" data-i="'+list.indexOf(c)+'">🔁 නැවත</button>'+
+              '</div></div>'+
+          '</div></div>';
+      }).join("");
+
+      document.querySelectorAll("#flipGrid .fcard").forEach(function(card){
+        card.addEventListener("click", function(ev){
+          if(ev.target.closest("button")) return;
+          card.classList.toggle("flipped");
+        });
+      });
+      document.querySelectorAll("#flipGrid .knowbtn").forEach(function(b){
+        b.onclick = function(e){ e.stopPropagation(); mark(list[indexOfFromBtn(b,list)], true); };
+      });
+      document.querySelectorAll("#flipGrid .forgetbtn").forEach(function(b){
+        b.onclick = function(e){ e.stopPropagation(); mark(list[indexOfFromBtn(b,list)], false); };
+      });
+      makeCats(); update();
+    }
+
+    function indexOfFromBtn(btn,list){
+      var idx = parseInt(btn.getAttribute("data-i"),10);
+      return idx;
+    }
+
+    function mark(item, val){
+      if(!item) return;
+      state.known[item[1]+item[2]] = val;
+      build();
+    }
+
+    function makeCats(){
+      var box = document.getElementById("flipCats");
+      var all = ["සියල්ල"].concat(cats);
+      box.innerHTML = all.map(function(c){
+        return '<button class="catbtn'+(state.filter===c?' on':'')+'" data-cat="'+esc(c)+'">'+esc(c)+'</button>';
+      }).join("");
+      box.querySelectorAll(".catbtn").forEach(function(b){
+        b.onclick = function(){
+          state.filter = b.getAttribute("data-cat");
+          state.review = false;
+          build();
+        };
+      });
+    }
+
+    function update(){
+      var total = DATA.length;
+      var known = Object.keys(state.known).length;
+      document.getElementById("flipScore").textContent = known + " / " + total;
+      document.getElementById("flipRemain").textContent = "ඉතිරි: " + (total - known);
+      document.getElementById("flipBar").style.width = ((known/total)*100) + "%";
+      document.getElementById("flipDone").style.display = (known===total) ? "block" : "none";
+    }
+
+    document.getElementById("flipShuffle").onclick = function(){
+      state.order = shuffle(DATA.slice());
+      state.catOrder = {};
+      state.review = false;
+      build();
+    };
+    document.getElementById("flipReview").onclick = function(){
+      state.review = true;
+      build();
+    };
+    document.getElementById("flipReset").onclick = function(){
+      state.known = {}; state.review = false;
+      state.order = shuffle(DATA.slice());
+      state.catOrder = {};
+      build();
+    };
+
+    build();
+  })();
+  </script>
+</section>
+<footer>
+  <p>A/L ICT 2026 — <b>අනාවැකි ප්‍රශ්නපත්‍රය + කෙටි සටහන්</b> | සියලු මාධ්‍ය (mobile/tablet/desktop/print) සඳහා.</p>
+  <p>සම්පාදිතය: පසුගිය විභාග පත්‍රවල රටාව + NIE විෂය නිර්දේශය මත පදනම්ව. සාර්ථකත්වයට සුබ පැතුම්! 🚀</p>
+</footer>
+
+<script>
+  // Reveal answers
+  document.querySelectorAll('.reveal').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      e.preventDefault();
+      var target = document.getElementById(btn.getAttribute('data-target'));
+      if(target){ target.classList.toggle('show'); }
+    });
+  });
+  // Active nav highlight on scroll (simple)
+  var links = document.querySelectorAll('nav.topnav a');
+  var sections = Array.prototype.map.call(links, function(l){
+    return document.querySelector(l.getAttribute('href'));
+  });
+  window.addEventListener('scroll', function(){
+    var cur = sections[0];
+    sections.forEach(function(s){
+      if(s && s.getBoundingClientRect().top <= 80) cur = s;
+    });
+    links.forEach(function(l){
+      l.classList.toggle('active', l.getAttribute('href') === '#'+cur.id);
+    });
+  });
+</script>
+</main>
+</body>
+</html>

@@ -3,13 +3,14 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AL ICT 2026 - Programming & Code MCQ Master (200+)</title>
+<meta name="description" content="A/L ICT 2026 — HTML, CSS, Python, SQL, PHP, JavaScript, IoT සඳහා 4-option MCQ එකතුව. ප්‍රශ්න 200ක්, නිවැරදි පිළිතුරු හා Sinhala පැහැදිලි කිරීම් සහිත.">
+<title>A/L ICT 2026 — Programming &amp; Code MCQ (200)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;500;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#0d7377;--teal2:#0a5a5e;--green:#36a15b;--amber:#e6a817;--red:#d64545;--bg:#f4f7f9;--card:#fff;--ink:#1b2b33;--line:#dfe8ee;--dark:#0e3336}
+:root{--teal:#0d7377;--teal2:#0a5a5e;--green:#36a15b;--amber:#e6a817;--red:#d64545;--bg:#f4f7f9;--card:#fff;--ink:#1b2b33;--muted:#5c6f7a;--line:#dfe8ee;--dark:#0e3336}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;font-family:"Noto Sans Sinhala","Nirmala UI",sans-serif;background:var(--bg);color:var(--ink);line-height:1.8;font-size:16px}
@@ -18,88 +19,144 @@ header h1{margin:.1em 0;font-size:clamp(1.3rem,4vw,2.2rem)}
 header p{max-width:950px;margin:.5em auto;color:#e2f4f5;font-size:clamp(.9rem,2.4vw,1.05rem)}
 .badges{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
 .badge{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);padding:5px 12px;border-radius:999px;font-size:.85rem}
-nav{position:sticky;top:0;z-index:50;background:#083033;overflow-x:auto;white-space:nowrap;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-nav a{display:inline-block;color:#dff3f4;padding:12px 14px;font-size:.92rem;text-decoration:none;border-bottom:3px solid transparent}
-nav a:hover,nav a.active{color:#fff;border-bottom-color:#5fdc9a;background:rgba(255,255,255,.07)}
+a{color:var(--teal2)}
+code,pre{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace}
+code{background:#eef4f5;border:1px solid #dbe8ea;border-radius:5px;padding:0 4px;font-size:.92em;word-break:break-word}
+
+/* sticky tab bar + tools */
+.sticky{position:sticky;top:0;z-index:60;background:#083033;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 10px 0}
+.tab{background:transparent;border:none;border-bottom:3px solid transparent;color:#dff3f4;padding:9px 13px;font:inherit;font-size:.92rem;font-weight:600;cursor:pointer;border-radius:8px 8px 0 0;white-space:nowrap}
+.tab:hover{background:rgba(255,255,255,.08);color:#fff}
+.tab[aria-pressed="true"]{border-bottom-color:#5fdc9a;background:rgba(255,255,255,.12);color:#fff}
+.tab b{font-weight:700;opacity:.75;font-size:.8em}
+.tab:focus-visible,.btn:focus-visible,.opt:focus-visible,input:focus-visible{outline:3px solid #5fdc9a;outline-offset:2px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px}
+.tools input[type=search]{flex:1 1 190px;min-width:140px;font:inherit;font-size:.9rem;padding:6px 10px;border-radius:8px;border:1px solid #7f9ea1;background:#0d3d40;color:#e9f7f8}
+.tools input[type=search]::placeholder{color:#9fc4c6}
+.chk{display:flex;align-items:center;gap:6px;color:#dff3f4;font-size:.86rem;cursor:pointer;user-select:none}
+.chk input{width:16px;height:16px;accent-color:#5fdc9a}
+
 main{max-width:1150px;margin:0 auto;padding:20px 14px 60px}
 section{background:var(--card);border:1px solid var(--line);border-radius:14px;margin:18px 0;padding:20px 18px;box-shadow:0 4px 16px rgba(14,51,54,.06)}
 h2{color:var(--dark);font-size:clamp(1.15rem,3vw,1.6rem);margin:.1em 0 .6em;border-left:6px solid var(--teal);padding-left:12px}
-h3{color:var(--teal);margin:1em 0 .4em}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-.tab{background:#eef3f5;border:2px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer;font-family:inherit;font-size:.92rem;font-weight:600;color:var(--dark)}
-.tab.on{background:var(--teal);border-color:var(--teal);color:#fff}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin:12px 0}
-.stat{background:#f6fbfc;border:2px solid var(--line);border-radius:12px;padding:10px;text-align:center}
-.stat b{display:block;font-size:1.4rem;color:var(--teal)}
-.mcq{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-@media(max-width:680px){.mcq{grid-template-columns:1fr}}
-.qcard{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;position:relative}
-.qcard .num{color:var(--red);font-weight:800}
-.qcard .cat{position:absolute;top:10px;right:12px;background:#eef6f7;border:1px solid #c6e5e7;border-radius:999px;padding:3px 10px;font-size:.75rem;font-weight:700;color:var(--teal2)}
-.qcard .q{font-weight:700;margin:.3em 0}
-.qcard code,pre.mono{font-family:"Roboto Mono",ui-monospace,Menlo,Consolas,monospace}
-pre.mono{background:#0e2b2e;color:#d8f5f5;padding:12px;border-radius:10px;overflow-x:auto;font-size:.86rem;line-height:1.5;margin:.6em 0}
-.qcard .opt{display:block;padding:4px 6px;margin:2px 0;border-radius:8px;border:1px solid transparent;cursor:pointer}
-.qcard .opt:hover{background:#f0f7f9}
-.qcard .opt.sel{background:#e7f6ff;border-color:#40c4ff}
-.qcard .opt.wrong{background:#ffe7e7;border-color:#ff5252}
-.qcard .opt.right{background:#e7fbe9;border-color:#4caf50}
-.btn{display:inline-block;background:var(--teal);color:#fff;border:none;padding:7px 13px;border-radius:8px;font-family:inherit;font-size:.88rem;cursor:pointer;margin-top:6px;font-weight:600}
+.btn{display:inline-block;background:var(--teal);color:#fff;border:none;padding:7px 13px;border-radius:8px;font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;text-decoration:none}
 .btn:hover{background:var(--teal2)}
-.btn.small{padding:5px 10px;font-size:.8rem}
-.answer{display:none;background:#eef9f1;border:1px dashed #9fd6b1;border-radius:8px;padding:8px 12px;margin-top:8px;animation:fadeIn .3s}
+.btn.ghost{background:transparent;border:1px solid rgba(255,255,255,.45);color:#dff3f4}
+.btn.ghost:hover{background:rgba(255,255,255,.12)}
+.btn.small{padding:5px 11px;font-size:.82rem}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px;margin:12px 0}
+.stat{background:#f6fbfc;border:2px solid var(--line);border-radius:12px;padding:8px 10px;text-align:center}
+.stat b{display:block;font-size:1.3rem;color:var(--teal)}
+.stat span{font-size:.78rem;color:var(--muted)}
+.bar-wrap{position:relative;height:12px;background:#e7eef1;border-radius:999px;overflow:hidden;margin:22px 0 14px}
+.bar{height:100%;width:0;background:linear-gradient(90deg,var(--teal),#5fdc9a);transition:width .35s}
+#ptext{margin:.2em 0 0;font-size:.85rem;color:var(--muted)}
+.howto{background:#fff8e6;border-left:5px solid var(--amber);padding:10px 14px;border-radius:8px;margin-bottom:14px;font-size:.92rem}
+.mono{background:#0e2b2e;color:#d8f5f5;padding:12px;border-radius:10px;overflow-x:auto;font-size:.86rem;line-height:1.5;margin:.6em 0}
+
+.mcq{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+@media(max-width:700px){.mcq{grid-template-columns:1fr}}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;background:#fff;position:relative;scroll-margin-top:120px}
+.qcard.done{border-color:#bfe3c9;background:#fcfffc}
+.qcard .num{color:var(--red);font-weight:800;display:inline-block}
+.qcard .cat{position:absolute;top:10px;right:12px;background:#eef6f7;border:1px solid #c6e5e7;border-radius:999px;padding:3px 10px;font-size:.74rem;font-weight:700;color:var(--teal2)}
+.qcard .q{font-weight:700;margin:.25em 0 .5em;padding-right:84px}
+.opts{display:flex;flex-direction:column;gap:2px;margin-top:4px}
+.opt{display:flex;gap:8px;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:8px;padding:5px 8px;margin:1px 0;cursor:pointer;font:inherit;font-size:.92rem;line-height:1.6;color:var(--ink)}
+.opt:hover{background:#f0f7f9;border-color:#b8d4d6}
+.opt .lbl{flex:0 0 auto;font-weight:700;color:var(--muted)}
+.opt.sel{background:#e7f6ff;border-color:#40c4ff}
+.opt.wrong{background:#ffe9e9;border-color:#ff6b6b}
+.opt.right{background:#e7fbe9;border-color:#43a047}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.flag{font-size:.85rem;font-weight:700}
+.flag.ok{color:var(--green)}
+.flag.no{color:var(--red)}
+.answer{display:none;background:#eef9f1;border:1px dashed #9fd6b1;border-radius:8px;padding:8px 12px;margin-top:8px;font-size:.92rem;animation:fadeIn .3s}
 .answer.show{display:block}
 .answer b{color:var(--dark)}
 @keyframes fadeIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-.empty{color:#5c6f7a;font-style:italic;padding:20px;text-align:center}
-.keytable{width:100%;border-collapse:collapse;font-size:.9rem}
-.keytable th,.keytable td{border:1px solid var(--line);padding:6px 8px;text-align:left}
-.keytable th{background:#eef6f7}
-@media print{body{background:#fff}nav{display:none}.mcq{grid-template-columns:1fr 1fr}.answer.show{display:block}}
-footer{background:#083033;color:#cfeff0;text-align:center;padding:20px 14px;font-size:.9rem}
+.empty{color:var(--muted);font-style:italic;padding:20px;text-align:center}
+.keytable{width:100%;border-collapse:collapse;font-size:.88rem}
+.keytable th,.keytable td{border:1px solid var(--line);padding:5px 8px;text-align:left;vertical-align:top}
+.keytable th{background:#eef6f7;position:sticky;top:0}
+.keytable tr:nth-child(even) td{background:#fafcfd}
+.keyscroll{max-height:70vh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin-top:10px}
+.note{font-size:.88rem;color:var(--muted)}
+footer{background:#083033;color:#cfeff0;text-align:center;padding:20px 14px;font-size:.88rem}
+footer a{color:#9fe6d0}
+@media print{
+  .sticky,#keytoggle,#print,footer{display:none!important}
+  body{background:#fff;font-size:11pt;line-height:1.6}
+  section{border:none;box-shadow:none;padding:0;margin:8px 0}
+  .qcard{break-inside:avoid;border:1px solid #bbb}
+  .answer:not(.show){display:none!important}
+  .opt{border-color:#ccc}
+  a{text-decoration:none;color:#000}
+}
 </style>
 </head>
-<body>
+<body id="top">
 <header>
-  <h1>💻 Programming & Code MCQ Master — A/L ICT 2026</h1>
-  <p>HTML · CSS · Python · SQL · PHP · JavaScript · IoT (C++/Arduino) · 2026 අනාවැකි — <b>200+ ප්‍රශ්න</b>, කේත සහිත, පසුගිය පත්‍රවල රටාව + අනුමාන. එක් එක් ප්‍රශ්නයට පිළිතුරු බොත්තමක් ඇත.</p>
-  <div class="badges"><span class="badge">HTML 25</span><span class="badge">CSS 25</span><span class="badge">Python 35</span><span class="badge">SQL 30</span><span class="badge">PHP 20</span><span class="badge">JavaScript 15</span><span class="badge">IoT 25</span><span class="badge">2026 අනාවැකි 25</span></div>
+  <h1>💻 Programming &amp; Code MCQ Master — A/L ICT 2026</h1>
+  <p>HTML · CSS · Python · SQL · PHP · JavaScript · IoT (C++/Arduino) · <b>ප්‍රශ්න 200ක්</b> — පසුගිය පත්‍රිකාවල රටාව + 2026 අනාවැකි. ප්‍රශ්නය කියවා පිළිතුර තෝරා <b>පිළිතුර පෙන්වන්න</b> ඔබන්න.</p>
+  <div class="badges"><span class="badge">අනාවැකි 25</span><span class="badge">HTML 26</span><span class="badge">CSS 25</span><span class="badge">Python 35</span><span class="badge">SQL 30</span><span class="badge">PHP 20</span><span class="badge">JavaScript 15</span><span class="badge">IoT 24</span><span class="badge">මුළු 200</span></div>
 </header>
-<nav>
-  <a href="#all">📋 සියල්ල</a>
-  <a href="#pred">🔮 2026 අනාවැකි</a>
-  <a href="#html">🌐 HTML</a>
-  <a href="#css">🎨 CSS</a>
-  <a href="#py">🐍 Python</a>
-  <a href="#sql">🗄️ SQL</a>
-  <a href="#php">🐘 PHP</a>
-  <a href="#js">⚡ JavaScript</a>
-  <a href="#iot">🔌 IoT</a>
-</nav>
+
+<div class="sticky">
+  <nav id="tabs" aria-label="කාණ්ඩ වලින් තෝරන්න"></nav>
+  <div class="tools">
+    <input id="search" type="search" placeholder="🔍 සොයන්න: JOIN, @media, def, DHT11…" aria-label="ප්‍රශ්න සොයන්න">
+    <label class="chk"><input type="checkbox" id="onlyweak"><span>වැරදි ප්‍රශ්න පමණයි</span></label>
+    <button class="btn ghost" id="reshuffle" type="button" title="විකල්පවල පිළිවෙල මාරු කර නැවත පුහුණු වන්න">🔀 විකල්ප මාරු</button>
+    <button class="btn ghost" id="reset" type="button">↺ ප්‍රගතිය පිරිසිදු</button>
+    <button class="btn ghost" id="print" type="button">🖨️ මුද්‍රණය</button>
+    <a class="btn ghost" href="#key">🔑 පිළිතුරු පත්‍රය</a>
+    <a class="btn ghost" href="index.html">📄 ආකෘති පත්‍රය</a>
+  </div>
+</div>
+
 <main>
 <section id="all">
-  <h2>💻 Programming & Code MCQ Master</h2>
+  <h2>💻 Programming &amp; Code MCQ</h2>
   <div class="stats" id="stats"></div>
-  <div class="tabs" id="tabs"></div>
-  <div class="warn" style="background:#fff8e6;border-left:5px solid var(--amber);padding:10px 14px;border-radius:8px;margin-bottom:12px">
-    💡 <b>ක්‍රීඩා ක්‍රමය:</b> ඔබ කැමති උත්තරයක් click කරන්න → <b>පිළිතුර</b> button එක ඔබන්න. හරි/වැරදි වර්ණය ඔබට පෙන්වයි. පහළ <b>ශීඝ්‍ර පිළිතුරු පත්‍රය</b> ඇත.
+  <div class="bar-wrap" id="barwrap" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="ප්‍රගතිය"><div class="bar" id="bar"></div></div>
+  <p id="ptext" aria-live="polite"></p>
+  <div class="howto">
+    💡 <b>පුහුණු ක්‍රමය:</b> ① ප්‍රශ්නය කියවන්න → ② පිළිතුරක් click කරන්න → ③ <b>පිළිතුර පෙන්වන්න</b> ඔබන්න. හරි/වැරදි වර්ණවලින් පෙන්වා පැහැදිලි කිරීමත් දෙයි.
+    වැරදුණු ප්‍රශ්න <b>“වැරදි ප්‍රශ්න පමණයි”</b> ලෙස රඳවා ගත හැක; <b>🔀 විකල්ප මාරු</b> මගින් පිළිතුරු පිහිටීම වෙනස් කර නැවත පරීක්ෂා වන්න. ඔබේ ප්‍රගතිය මෙම උපාංගයේම සුරැකේ.
   </div>
   <div class="mcq" id="grid"></div>
-  <div id="empty" class="empty" style="display:none">මෙම කාණ්ඩයේ ප්‍රශ්න නැත.</div>
+  <div id="empty" class="empty" hidden>තෝරාගත් කාණ්ඩයෙන්/සෙවීමෙන් ප්‍රශ්න හමු නොවීය.</div>
 </section>
 
 <section id="key">
   <h2>🔑 ශීඝ්‍ර පිළිතුරු පත්‍රය (Answer Key)</h2>
-  <div id="keywrap"></div>
+  <p class="note">පළමුව පිළිතුරු ලියා, ඉන්පසුව පමණක් මෙය බලන්න. කාණ්ඩයක්, සෙවීමක් හෝ <b>🔀 විකල්ප මාරුවක්</b> යොදා ඇත්නම් අංක හා විකල්ප අනුපිළිවෙල ඊට ගැළපෙන පරිදි මෙතැනත් වෙනස් වේ.</p>
+  <button class="btn" id="keytoggle" type="button" aria-expanded="false" aria-controls="keywrap">🔓 පිළිතුරු පත්‍රය පෙන්වන්න</button>
+  <div class="keyscroll" id="keywrap" hidden></div>
 </section>
 </main>
 <footer>
-  💻 Programming & Code MCQ Master — A/L ICT 2026 | පසුගිය විභාග රටාව + අනුමාන ප්‍රශ්න. ගොඩනැගූයේ අනාවැකි ආකෘති පත්‍රයක් ලෙසයි — නිල පත්‍රයක් නොවේ.
+  💻 Programming &amp; Code MCQ Master — A/L ICT 2026 · 2019–2025 පසුගිය පත්‍රිකා රටාව + විෂය නිර්දේශය මත සකස් කළ <b>අනාවැකි</b> ආකෘති ප්‍රශ්නයි — නිල පත්‍රයක් නොවේ.
+  · <a href="index.html">ආකෘති පත්‍රය හා කෙටි සටහන්</a> · <a href="#top">ඉහළට ↑</a>
 </footer>
+
 <script>
-var DATA = [
+(function(){
+"use strict";
+
+/* ------------------------------------------------------------------
+   RAW rows: [category, question, opt1, opt2, opt3, opt4, answerIdx, explanation, (code)]
+   answerIdx points at the right option inside the *data*. The order shown to
+   the student is a seeded shuffle (perm/buildModel) so the answer is never
+   predictable, and the answer key is built from that same model — the two can
+   never disagree, even after a reshuffle.
+   ------------------------------------------------------------------ */
+var RAW = [
   ["අනාවැකි","Python file එකක ඇති පේළි එකින් එක කියවීමට භාවිත කරන loop එක?","for line in f: print(line.strip())","for i in range(len(f))","while line in f","while True: f.readline()",0,"Python හි ෆයිල් එකක පේළි එකින් එක කියවීමට `for line in f:` loop එක භාවිත කරයි. `f.readline()` එකකින් එකක් කියවයි, එහෙත් `for line in f` සියලු පේළි සඳහා කෙටිම ක්‍රමයයි."],
-  ["අනාවැකි","HTML5 form එකක email නිවැරදි දැයි server එකට යැවීමට පෙර browser එකේදී check කරන input type එක?","type=\"email\"","type=\"text\"","type=\"password\"","type=\"number\"",0,"HTML5 form මගින් email ලිපිනය පරීක්ෂා කිරීමට `type=\\\"email\\\"` භාවිත කරයි. මෙය browser හිදී ස්වයංක්‍රීයව නිවැරදි බව පරීක්ෂා කරයි — නිල වෙබ් සංවර්ධන ඒකකයට අදාළ."],
+  ["අනාවැකි","HTML5 form එකක email නිවැරදි දැයි server එකට යැවීමට පෙර browser එකේදී check කරන input type එක?","type=\"email\"","type=\"text\"","type=\"password\"","type=\"number\"",0,"HTML5 form මගින් email ලිපිනය පරීක්ෂා කිරීමට `type=\"email\"` භාවිත කරයි. මෙය browser හිදී ස්වයංක්‍රීයව නිවැරදි බව පරීක්ෂා කරයි — නිල වෙබ් සංවර්ධන ඒකකයට අදාළ."],
   ["අනාවැකි","PHP එකක login form එකකින් username ලබාගන්නේ?","$_POST['username']","$_GET['username']","$POST['username']","$_SESSION['username']",0,"PHP හි login form එකක දත්ත POST හරහා එයි, එබැවින් `$_POST['username']` මගින් ලබා ගනී. `$_GET` query string, `$_SESSION` සැසි දත්ත සඳහායි."],
   ["අනාවැකි","SQL: එක් එක් දෙපාර්තමේන්තුවේ සේවක ගණන ලබාගන්නා විධානය?","SELECT dept, COUNT(*) FROM emp GROUP BY dept","SELECT COUNT(*) FROM emp","SELECT dept FROM emp","SELECT dept, SUM(*) FROM emp GROUP BY dept",0,"`GROUP BY dept` මගින් එක් එක් දෙපාර්තමේන්තුවට rows කණ්ඩායම් වන අතර `COUNT(*)` කණ්ඩායමේ පේළි ගණන ලබා දෙයි. `SUM(*)` වලංගු නොවේ."],
   ["අනාවැකි","CSS: mobile උපාංග සඳහා වෙනස් style එකක් යෙදීමට?","@media (max-width: 600px) { ... }","@import mobile","@viewport","@screen",0,"CSS හි මොබයිල් සඳහා වෙනස් style යෙදීමට `@media (max-width:600px){...}` භාවිත කරයි — responsive web design ඒකකයේ ප්‍රධාන සංකල්පය."],
@@ -109,35 +166,35 @@ var DATA = [
   ["අනාවැකි","PHP: MySQL එකට සම්බන්ධ වන ශ්‍රිතය?","mysqli_connect(\"localhost\",\"root\",\"\",\"db\")","mysql_connect(\"db\")","conn(\"db\")","db_connect(\"db\")",0,"PHP-MySQL සම්බන්ධය සඳහා `mysqli_connect(host,user,pass,db)` භාවිත කරයි — නිල වෙබ් සංවර්ධන අංශයේ MySQL සම්බන්ධතාවය."],
   ["අනාවැකි","Python: hash table වැනි key-value ගබඩා කිරීමට?","d = {\"name\":\"Kasun\"}","d = [\"name\",\"Kasun\"]","d = (\"name\",\"Kasun\")","d = {\"name\",\"Kasun\"}",0,"Python හි key-value ගබඩා කිරීමට `dict` භාවිත කරයි: `{key: value}`. list හෝ tuple key-value අනුවර්තනය නොවේ."],
   ["අනාවැකි","IoT: සංවේදකයකින් ලබාගත් අගයක් ඇනලොග් pin එකකින් කියවීමට?","analogRead(A0)","digitalRead(A0)","analogWrite(A0)","read(A0)",0,"Arduino සංවේදකයකින් ඇනලොග් අගයක් කියවීමට `analogRead(A0)` (0–1023) භාවිත කරයි. `digitalRead` 0/1 පමණි."],
-  ["අනාවැකි","HTML: form data POST method එකෙන් යැවීමට?","<form action=\"process.php\" method=\"post\">","<form action=\"post\" method=\"process.php\">","<form method=\"get\" action=\"process.php\">","<form action=\"process.php\">",0,"`<form>` හි `method=\\\"post\\\"` මගින් දත්ත body එකේ (නොපෙනෙන ලෙස) යැවේ; `action` යැවීමේ පිටුවයි."],
+  ["අනාවැකි","HTML: form data POST method එකෙන් යැවීමට?","<form action=\"process.php\" method=\"post\">","<form action=\"post\" method=\"process.php\">","<form method=\"get\" action=\"process.php\">","<form action=\"process.php\">",0,"`<form>` හි `method=\"post\"` මගින් දත්ත body එකේ (නොපෙනෙන ලෙස) යැවේ; `action` යැවීමේ පිටුවයි."],
   ["අනාවැකි","SQL: ලකුණු 50ට වඩා ඇති සේවකයින්ගේ නම ORDER BY name?","SELECT name FROM emp WHERE salary > 50000 ORDER BY name","SELECT name FROM emp ORDER BY name WHERE salary > 50000","SELECT name FROM emp WHERE salary > 50000 GROUP BY name","SELECT DISTINCT name FROM emp",0,"SQL හි `WHERE` යෙදීම පෙරාගෙන `ORDER BY` පසුව පිළිවෙලට — නිවැරදි අනුපිළිවෙල WHERE → ORDER BY."],
   ["අනාවැකි","Python: try block එකේ අසාර්ථකවීමක් ඇතිවිට අල්ලා ගන්නේ?","except ValueError:","catch ValueError:","finally ValueError:","error ValueError:",0,"Python හි runtime අසාර්ථකවීම අල්ලා ගැනීමට `try/except` භාවිත කරයි; `catch` යනු Java/C++ වල වන අතර Python හිදී `except`."],
   ["අනාවැකි","CSS: අකුරු ඝන (bold) කිරීමට?","font-weight: bold;","text-bold: true;","font-style: bold;","font-size: bold;",0,"CSS හි අකුරු ඝන (bold) කිරීමට `font-weight: bold;` හෝ `700` භාවිත කරයි. `font-style` යනු italic සඳහායි."],
   ["අනාවැකි","PHP: පිටුවක සැසියක් ආරම්භ කරන statement එක?","session_start();","session();","start_session();","$_SESSION();",0,"PHP හි සැසියක් ආරම්භ කිරීමට `session_start();` භාවිත කරයි. එය පිටුව ආරම්භයේදීම තිබිය යුතුය."],
-  ["අනාවැකි","HTML: image එකක් පෙන්වීමට?","<img src=\"logo.png\" alt=\"logo\">","<image src=\"logo.png\">","<img href=\"logo.png\">","<picture src=\"logo.png\">",0,"HTML හි පින්තූරයක් ඇතුළු කිරීමට `<img src=\\\"...\\\" alt=\\\"...\\\">` භාවිත කරයි. `<image>`/`<picture>` සම්මත නොවේ (picture ඇතිවුවත් වෙනස්)."],
+  ["අනාවැකි","HTML: image එකක් පෙන්වීමට?","<img src=\"logo.png\" alt=\"logo\">","<image src=\"logo.png\">","<img href=\"logo.png\">","<picture src=\"logo.png\">",0,"HTML හි පින්තූරයක් ඇතුළු කිරීමට `<img src=\"...\" alt=\"...\">` භාවිත කරයි. `<image>`/`<picture>` සම්මත නොවේ (picture ඇතිවුවත් වෙනස්)."],
   ["අනාවැකි","SQL: emp table එකේ salary column එක 5000 වැඩි කිරීමට?","UPDATE emp SET salary = salary + 5000","UPDATE emp ADD salary += 5000","ALTER emp SET salary + 5000","UPDATE salary = salary + 5000",0,"`UPDATE emp SET salary = salary + 5000` මගින් සියලු rows වල salary 5000 කින් වැඩි කරයි; `+=` SQL හි නොමැත."],
   ["අනාවැකි","Python: ශ්‍රිතයක් නිර්මාණය කිරීමේ වචනය?","def","function","return","define",0,"Python හි ශ්‍රිතයක් නිර්මාණය කිරීමට `def` භාවිත කරයි; `function` යනු JavaScript/Java වලදීයි."],
   ["අනාවැකි","IoT: Arduino sketch එකේ ආරම්භක සැකසුම් සිදුකරන ශ්‍රිතය?","setup()","loop()","init()","start()",0,"Arduino sketch එකේ ආරම්භක සැකසුම් (pin mode, baud) එක් වරක් `setup()` තුළ සිදු වේ; `loop()` නිරන්තරයෙන්."],
   ["අනාවැකි","SQL: අනන්‍ය නගර ලැයිස්තුව ලබාගැනීමට?","SELECT DISTINCT city FROM student","SELECT city FROM student DISTINCT","SELECT UNIQUE city FROM student","SELECT city UNIQUE FROM student",0,"SQL හි අනන්‍ය අගයන් ලබා ගැනීමට `SELECT DISTINCT city` භාවිත කරයි; `UNIQUE` යනු column constraint එකකි, query එකක් නොවේ."],
   ["අනාවැකි","PHP: invalid input නිසා SQL attack වැළැක්වීමට හොඳම ක්‍රමය?","prepared statements / mysqli_real_escape_string","echo input","CONCAT input","just use GET",0,"SQL injection වැළැක්වීමට prepared statements / `mysqli_real_escape_string()` භාවිත කරයි. පරිශීලක input සෘජුව query එකට යෙදීම අනාරක්ෂිතයි."],
-  ["අනාවැකි","CSS: පෙට්ටියක් තුළ අන්තර්ගතයෙන් පිටත දුර?","padding","margin","border","content",0,"CSS box model හි `padding` යනු content එක හා border එක අතර; `margin` යනු border එක පිටත දුරයි."],
+  ["අනාවැකි","CSS: content එකට හා border එකට අතර ඇති දුර?","padding","margin","border","content",0,"CSS box model හි `padding` යනු content එක හා border එක අතර; `margin` යනු border එක පිටත දුරයි."],
   ["අනාවැකි","Python: list එකක නිවැරදි syntax?","x = [1, 2, 3]","x = (1, 2, 3)","x = {1, 2, 3}","x = <1, 2, 3>",0,"Python හි list syntax `[ ]`; tuple `( )`; set `{ }`. එබැවින් list එක `[1, 2, 3]`."],
   ["අනාවැකි","IoT: pinMode(13, OUTPUT) කරන්නේ?","pin 13 output කිරීමට","pin 13 input කිරීමට","pin 13 read කිරීමට","pin 13 interrupt කිරීමට",0,"`pinMode(pin, OUTPUT)` මගින් pin එක output (ලිවීමට) කරයි; input කියවීමට `pinMode(pin, INPUT)`."],
-  ["HTML","Hyperlink එකක් නිර්මාණය කරන tag එක?","<a href=\"...\">link</a>","<link>link</link>","<href>link</href>","<a>link</a>",3,"Hyperlink එකක් නිර්මාණයට `<a href=\\\"URL\\\">පෙළ</a>` භාවිත කරයි; `<link>` යනු CSS file එක සම්බන්ධ කිරීමටයි, `<href>` tag එකක් නොවේ."],
+  ["HTML","Hyperlink එකක් නිර්මාණය කරන tag එක?","<a href=\"...\">link<\/a>","<link>link<\/link>","<href>link<\/href>","<a>link<\/a>",0,"Hyperlink එකක් සඳහා `href` attribute එක සහිත `<a href=\"URL\">පෙළ<\/a>` අවශ්൒ය. href නොමැති `<a>link<\/a>` සබැඳියක් ලෙස ක්‍රියා කරන්නේ නැත; `<link>` යනු CSS/මෙටා සඳහා, `<href>` නම් tag එකක් නැත."],
   ["HTML","ඡේදයක් නිර්මාණය කරන tag එක?","<p>","<para>","<text>","<line>",0,"HTML හි ඡේදයක් `<p>` tag එකෙන් නිර්මාණය කරයි — block-level element."],
   ["HTML","ලොකුම ශීර්ෂකය සඳහා tag එක?","<h1>","<h6>","<head>","<title>",0,"`<h1>` ලොකුම ශීර්ෂකයයි; `<h6>` කුඩාම. `<head>` meta/data, `<title>` පිටුමාතෘකාව."],
   ["HTML","HTML5 semantic tag එකක් නොවන්නේ?","<table>","<header>","<nav>","<article>",0,"Semantic tags: `<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`. `<table>` semantic layout tag එකක් නොවේ — දත්ත වගුවක් පමණි."],
-  ["HTML","Image එකක් ඇතුළු කිරීමට?","<img src=\"x.jpg\" alt=\"x\">","<image src=\"x.jpg\">","<img href=\"x.jpg\">","<picture src=\"x.jpg\">",0,"HTML හි image එක `<img src=\\\"...\\\" alt=\\\"...\\\">`; `<image>` සම්මත tag එකක් නොවේ."],
+  ["HTML","Image එකක් ඇතුළු කිරීමට?","<img src=\"x.jpg\" alt=\"x\">","<image src=\"x.jpg\">","<img href=\"x.jpg\">","<picture src=\"x.jpg\">",0,"HTML හි image එක `<img src=\"...\" alt=\"...\">`; `<image>` සම්මත tag එකක් නොවේ."],
   ["HTML","Table row එකක් නිර්මාණය කරන tag එක?","<tr>","<td>","<th>","<table>",0,"Table row එක `<tr>`; cell දත්ත `<td>`; header cell `<th>`; table `<table>`."],
   ["HTML","Form field එකක් හඳුනාගැනීමට භාවිත කරන attribute එක?","name","action","method","value",0,"Form field එකක් program එකට හඳුනාගැනීමට `name` attribute භාවිත කරයි; `action` යැවීමේ URL."],
-  ["HTML","දත්ත URL එකේ නොපෙන්වා යැවීමට method එක?","POST","GET","PUT","HEAD",0,"`method=\\\"post\\\"` මගින් දත්ත body එකේ යැවේ (ආරක්ෂිත, දෘශ්‍ය නොවේ); `GET` URL එකේ."],
+  ["HTML","දත්ත URL එකේ නොපෙන්වා යැවීමට method එක?","POST","GET","PUT","HEAD",0,"`method=\"post\"` මගින් දත්ත body එකේ යැවේ (ආරක්ෂිත, දෘශ්‍ය නොවේ); `GET` URL එකේ."],
   ["HTML","Unordered list (bullet) සඳහා?","<ul>","<ol>","<li>","<list>",0,"Unordered list (bullet) `<ul>`; ordered list `<ol>`; list item `<li>`."],
-  ["HTML","Radio button එකක් සඳහා input type එක?","radio","checkbox","text","button",0,"Radio button එකකින් එක් තේරීමක් පමණයි — `type=\\\"radio\\\"`."],
+  ["HTML","Radio button එකක් සඳහා input type එක?","radio","checkbox","text","button",0,"Radio button එකකින් එක් තේරීමක් පමණයි — `type=\"radio\"`."],
   ["HTML","එක පේළියකට line break?","<br>","<hr>","<lb>","<break>",0,"පේළි කැඩීමට `<br>`; තිරස් රේඛාව (`horizontal rule`) සඳහා `<hr>`."],
-  ["HTML","Video එකක් embed කිරීමට?","<video controls>...</video>","<video src=\"...\"></video>","<media>video</media>","<movie>...</movie>",0,"HTML5 හි වීඩියෝව `<video controls>...</video>`; `<video src=\\\"...\\\"></video>` සම්මත නොවේ (සම්මතය `<source>` ඇතුළත)."],
+  ["HTML","Video එකක් embed කිරීමට?","<video controls>...<\/video>","<video href=\"x.mp4\"><\/video>","<media>video<\/media>","<movie>...<\/movie>",0,"HTML5 හි වීඩියෝව `<video controls>...<\/video>` තුළ `<source src=\"...\">` සමඟ යොදයි; `<media>`/`<movie>` සම්මත tags නොවේ."],
   ["HTML","Form එකක් නිර්මාණය කරන tag එක?","<form>","<input>","<action>","<submit>",0,"Form එකක් `<form>` tag එකෙන්; `<input>` යනු field එකක්, `<submit>` යනු button එකක්."],
   ["HTML","Dropdown list එකක් සඳහා?","<select>","<dropdown>","<option-list>","<combo>",0,"Drop-down list එක `<select>` හා `<option>` මගින් — form controls ඒකකයට අදාළ."],
-  ["HTML","Single-line text input එකක් සඳහා?","<input type=\"text\">","<input type=\"line\">","<text>","<input type=\"single\">",0,"Single-line text input සඳහා `<input type=\\\"text\\\">`; `<text>` tag එකක් නොවේ."],
+  ["HTML","Single-line text input එකක් සඳහා?","<input type=\"text\">","<input type=\"line\">","<text>","<input type=\"single\">",0,"Single-line text input සඳහා `<input type=\"text\">`; `<text>` tag එකක් නොවේ."],
   ["HTML","Form data යැවීමේ URL නියම කරන attribute එක?","action","method","name","target",0,"`action` මගින් form දත්ත යැවීමේ පිටුව (URL); `method` යනු GET/POST."],
   ["HTML","Navigation links සඳහා HTML5 semantic tag එක?","<nav>","<menu>","<links>","<ul>",0,"Navigation සඳහා HTML5 semantic tag එක `<nav>`; `<ul>` list එකක්, `<menu>` යනු del/menu මෙනුවක්."],
   ["HTML","අන්තර්ගතයක කොටසක් නිරූපණය කරන semantic tag එක?","<section>","<div>","<span>","<p>",0,"අන්තර්ගතයේ කොටසක් අර්ථවත්ව වෙන් කිරීමට `<section>`; `<div>` යනු generic container එකකි."],
@@ -147,8 +204,8 @@ var DATA = [
   ["HTML","Image එක පෙන්විය නොහැකි විට පෙන්වන විකල්ප පෙළ ලබා දෙන attribute එක?","alt","title","src","description",0,"`alt` මගින් image එක පෙන්විය නොහැකි විට විකල්ප පෙළ; `title` tooltip එකක් පමණි."],
   ["HTML","Table header cell එක?","<th>","<td>","<tr>","<thead>",0,"Table header cell `<th>`; දත්ත cell `<td>`."],
   ["HTML","HTML doc හි මුල්ම tag එක?","<html>","<body>","<head>","<doctype>",0,"HTML document හි මුල්ම tag එක `<!DOCTYPE html>` වන අතර එය document ආකාරය දක්වයි. `<html>` root element."],
-  ["HTML","අකුරු ඝන (bold) කිරීමට?","<b>","<strong>","<bold>","<a>",0,"Bold කිරීමට `<b>` හෝ `<strong>`; `<bold>` සම්මත නොවේ."],
-  ["HTML","Input එකක URL ඔට්ටු දැමීමට?","type=\"url\"","type=\"link\"","type=\"http\"","type=\"site\"",0,"URL input සඳහා `type=\\\"url\\\"` — HTML5 form input types."],
+  ["HTML","අකුරු ඝන (bold) කරන semantic tag එක?","<strong>","<bold>","<text-bold>","<head>",0,"වැදගත් අකුරු ඝන කිරීමට semantic tag එක `<strong>` (රූපණයට පමණක් `<b>` ද භාවිත දරයි); `<bold>`/`<text-bold>` නම් tags නැත."],
+  ["HTML","Input එකක URL ඔට්ටු දැමීමට?","type=\"url\"","type=\"link\"","type=\"http\"","type=\"site\"",0,"URL input සඳහා `type=\"url\"` — HTML5 form input types."],
   ["CSS","h1 { color: red; } — මෙහි \"color\" යනු?","property","value","selector","declaration",0,"CSS හි `h1 { color: red; }` — `h1` selector, `color` property (ගුණාංගය), `red` value."],
   ["CSS","class \"box\" සියල්ල තෝරාගන්නා selector එක?",".box","#box","box","*box",0,"Class selector `.box`; id selector `#id`; generic selector `box` නොවේ."],
   ["CSS","id \"main\" තෝරාගන්නා selector එක?","#main",".main","main","*main",0,"ID selector `#main`; class `.main`; element `main`."],
@@ -167,7 +224,7 @@ var DATA = [
   ["CSS","element එක left float කිරීමට?","float: left;","align: left;","position: left;","flow: left;",0,"Float: `float: left;`; `align` text-align/vertical-align."],
   ["CSS","Box model order එක?","content → padding → border → margin","margin → border → padding → content","content → margin → padding → border","padding → content → border → margin",0,"Box model = content → padding → border → margin."],
   ["CSS","ID selector specificity?","#main",".main","main p","*",0,"ID selector specificity වැඩි: `#main` > `.main` > element > `*`."],
-  ["CSS","එකම file එකේ CSS ඇතුළු කිරීමට?","<style>...</style>","<css>...</css>","<script>...<\/script>","<link>",0,"Internal CSS `<style>...`; external CSS `<link rel=\\\"stylesheet\\\">`; `<css>` නොමැත."],
+  ["CSS","එකම file එකේ CSS ඇතුළු කිරීමට?","<style>...<\/style>","<css>...<\/css>","<script>...<\/script>","<link>",0,"Internal CSS `<style>...`; external CSS `<link rel=\"stylesheet\">`; `<css>` නොමැත."],
   ["CSS","පේළි අතර දුර (line spacing)?","line-height","letter-spacing","word-spacing","paragraph-spacing",0,"Line spacing `line-height`; `letter-spacing` අකුරු අතර; `word-spacing` වචන අතර."],
   ["CSS","display:none; vs visibility:hidden;","display:none removes space, visibility keeps space","both same","display none keeps space","visibility removes space",0,"`display:none` removes element+space; `visibility:hidden` keeps space."],
   ["CSS","flex container එකක් සෑදීමට?","display: flex;","display: box;","align: flex;","float: flex;",0,"Flex container: `display: flex;`."],
@@ -252,7 +309,7 @@ var DATA = [
   ["PHP","Cookies ගබඩා කරන්නේ?","$_COOKIE['name']","$_SESSION['name']","$_REQUEST['name']","$_FILE['name']",0,"Cookies = `$_COOKIE['name']`."],
   ["PHP","file එකක් include කිරීමට?","include 'file.php';","add 'file.php';","import 'file.php';","load 'file.php';",0,"Include file = `include 'file.php';`."],
   ["PHP","String concatenation operator?","$a . $b","$a + $b","$a & $b","$a concat $b",0,"Concatenation = `$a . $b`."],
-  ["PHP","PHP code ඇතුළු වන්නේ?","<?php ... ?>","<script>...<\/script>","<php>...</php>","<% %>",0,"PHP code inside `<?php ... ?>`."],
+  ["PHP","PHP code ඇතුළු වන්නේ?","<?php ... ?>","<script>...<\/script>","<php>...<\/php>","<% %>",0,"PHP code inside `<?php ... ?>`."],
   ["PHP","header යැවීමට?","header(\"Location: index.php\");","redirect(\"index.php\");","go(\"index.php\");","location(\"index.php\");",0,"Send header = `header(\"Location: ...\")`."],
   ["PHP","$x = 12; if($x > 10){ echo \"Big\"; }","Big","Small","nothing","error",0,"`$x=12; if($x>10)` → prints Big."],
   ["PHP","SQL injection වැළැක්වීමට?","prepared statements","echo","GET","no validation",0,"Prevent SQL injection = prepared statements."],
@@ -297,89 +354,336 @@ var DATA = [
   ["IoT","IoT දත්ත cloud එකට යැවීමට?","Wi-Fi/MQTT","cable as printer","Bluetooth only","serial only",0,"IoT to cloud = Wi-Fi/MQTT."],
   ["IoT","water level / moisture?","soil moisture sensor","servo","relay","LED",0,"Soil moisture = soil moisture sensor."],
   ["IoT","Arduino board උදා?","Uno","Python","MySQl","Linux",0,"Arduino board example = Uno."],
-  ["IoT","IoT security වැදගත්?","encryption + password","no need","only wifi","only cloud",0,"Security = encryption + password."],
+  ["IoT","IoT security වැදගත්?","encryption + password","no need","only wifi","only cloud",0,"Security = encryption + password."]
 ];
-var tabs=[{id:"all",name:"📋 සියල්ල"},{id:"pred",name:"🔮 2026"},{id:"html",name:"HTML"},{id:"css",name:"CSS"},{id:"py",name:"Python"},{id:"sql",name:"SQL"},{id:"php",name:"PHP"},{id:"js",name:"JavaScript"},{id:"iot",name:"IoT"}];
-var current="all";
-var MAP={"අනාවැකි":"pred","HTML":"html","CSS":"css","Python":"py","SQL":"sql","PHP":"php","JavaScript":"js","IoT":"iot"};
-function norm(c){return MAP[c]||c.toLowerCase();}
-function fltId(c){return norm(c);}
+
+var CATS = [
+  {id:"all",  key:null,           name:"📋 සියල්ල"},
+  {id:"pred", key:"අනාවැකි", name:"🔮 2026 අනාවැකි"},
+  {id:"html", key:"HTML",         name:"🌐 HTML"},
+  {id:"css",  key:"CSS",          name:"🎨 CSS"},
+  {id:"py",   key:"Python",       name:"🐍 Python"},
+  {id:"sql",  key:"SQL",          name:"🗄️ SQL"},
+  {id:"php",  key:"PHP",          name:"🐘 PHP"},
+  {id:"js",   key:"JavaScript",   name:"⚡ JavaScript"},
+  {id:"iot",  key:"IoT",          name:"🔌 IoT"}
+];
+/* a category added to RAW later must get its own tab instead of hiding inside "all" */
+(function(){
+  var known = {};
+  CATS.forEach(function(c){ known[c.key] = 1; });
+  RAW.forEach(function(d){
+    if(!known[d[0]]){ known[d[0]] = 1; CATS.push({id:"cat" + CATS.length, key:d[0], name:d[0]}); }
+  });
+})();
+
+var LS_KEY = "al-ict-mcq-2026-v2";
+var state = {picks:{}, shown:{}, results:{}, weak:{}, salt:0, tab:"all", q:"", onlyWeak:false};
+try{
+  var saved = JSON.parse(localStorage.getItem(LS_KEY) || "{}");
+  if(saved && typeof saved === "object"){
+    Object.keys(state).forEach(function(k){ if(saved[k] !== undefined) state[k] = saved[k]; });
+  }
+}catch(e){}
+function persist(){ try{ localStorage.setItem(LS_KEY, JSON.stringify(state)); }catch(e){} }
+
+/* ---------------- helpers ---------------- */
+function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;"); }
+var CODEISH = /[<>();{}[\]$@#=*]/;
+function inCode(s){ return "<code>" + s + "</code>"; }
+/* One pass over the raw text: Sinhala stays plain, ASCII runs that look like
+   code and `backticked` fragments become <code>. Escaping happens per segment,
+   so nothing can nest or be swallowed by a later replace. */
+/* backtick (0x60) is deliberately excluded from the run class so a `code` span can win */
+var SPAN=/`([^`]*)`|[\x20-\x5F\x61-\x7E]+/g;
+function fmt(src){
+  var s = String(src), out = "", last = 0, m;
+  SPAN.lastIndex = 0;
+  while((m = SPAN.exec(s)) !== null){
+    out += esc(s.slice(last, m.index));
+    if(m[1] !== undefined){
+      out += m[1].trim() ? inCode(esc(m[1])) : esc(m[1]);
+    }else{
+      var run = m[0], core = run.trim();
+      if(CODEISH.test(core)){
+        out += run.match(/^\s*/)[0] + inCode(esc(core)) + run.match(/\s*$/)[0];
+      }else{
+        out += esc(run);
+      }
+    }
+    last = m.index + m[0].length;
+  }
+  return out + esc(s.slice(last));
+}
+
+/* deterministic pseudo-random permutation, so every device gets the same paper */
+function rnd(seed){
+  return function(){
+    seed = (seed + 0x6D2B79F5) | 0;
+    var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function perm(i, salt){
+  var r = rnd((((i + 1) * 1103515245) ^ (salt * 2654435761)) >>> 0);
+  var a = [0, 1, 2, 3], k, j, t;
+  for(k = 3; k > 0; k--){ j = Math.floor(r() * (k + 1)); t = a[k]; a[k] = a[j]; a[j] = t; }
+  return a;
+}
+function catIdOf(cat){
+  for(var i = 0; i < CATS.length; i++){ if(CATS[i].key === cat) return CATS[i].id; }
+  return "all";
+}
+function buildModel(){
+  return RAW.map(function(d, i){
+    var p = perm(i, state.salt);
+    return {
+      n: i + 1, id: "q" + (i + 1), cat: d[0], catId: catIdOf(d[0]), q: d[1],
+      opts: p.map(function(x){ return d[2 + x]; }),
+      ans: p.indexOf(d[6]),
+      exp: d[7], code: d[8] || ""
+    };
+  });
+}
+var MODEL = buildModel();
+var TOTAL = MODEL.length;
+
+/* ---------------- DOM ---------------- */
+function $(id){ return document.getElementById(id); }
+var tabsEl = $("tabs"), grid = $("grid"), emptyEl = $("empty"), statsEl = $("stats");
+var barEl = $("bar"), barWrap = $("barwrap"), ptextEl = $("ptext");
+var searchEl = $("search"), weakEl = $("onlyweak");
+var keyWrap = $("keywrap"), keyToggle = $("keytoggle");
+var counts = {};
+MODEL.forEach(function(m){ counts[m.catId] = (counts[m.catId] || 0) + 1; });
+
 function renderTabs(){
-  document.getElementById("tabs").innerHTML=tabs.map(function(t){
-    return '<button class="tab'+(current===t.id?' on':'')+'" data-t="'+t.id+'">'+t.name+'</button>';
+  tabsEl.innerHTML = CATS.map(function(c){
+    var n = c.id === "all" ? TOTAL : (counts[c.id] || 0);
+    return '<button type="button" class="tab" data-tab="' + c.id + '" aria-pressed="' + (state.tab === c.id) + '">' +
+           esc(c.name) + ' <b>' + n + '</b></button>';
   }).join("");
-  document.querySelectorAll(".tab").forEach(function(b){
-    b.onclick=function(){current=b.getAttribute("data-t");render();};
-  });
 }
-function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+
+function matches(m){
+  if(state.tab !== "all" && m.catId !== state.tab) return false;
+  if(state.onlyWeak && !state.weak[m.n]) return false;
+  var q = String(state.q || "").trim().toLowerCase();
+  if(!q) return true;
+  return (m.q + " " + m.cat + " " + m.opts.join(" ") + " " + m.exp).toLowerCase().indexOf(q) >= 0;
+}
+
+function cardHtml(m){
+  var picked = state.picks[m.n], shown = !!state.shown[m.n];
+  var opts = m.opts.map(function(o, j){
+    var cls = "opt";
+    if(picked === j) cls += " sel";
+    if(shown){
+      if(j === m.ans) cls += " right";
+      else if(picked === j) cls += " wrong";
+    }
+    return '<button type="button" class="' + cls + '" data-n="' + m.n + '" data-o="' + j + '">' +
+           '<span class="lbl">(' + (j + 1) + ')</span><span>' + fmt(o) + '</span></button>';
+  }).join("");
+  var codeBlk = m.code ? '<pre class="mono">' + esc(m.code) + '</pre>' : "";
+  return '<article class="qcard' + (shown ? " done" : "") + '" id="' + m.id + '" data-n="' + m.n + '">' +
+      '<span class="cat">' + esc(m.cat) + '</span>' +
+      '<div class="num">' + m.n + '.</div>' +
+      '<div class="q">' + fmt(m.q) + '</div>' + codeBlk +
+      '<div class="opts">' + opts + '</div>' +
+      '<div class="row">' +
+        '<button type="button" class="btn small reveal" data-n="' + m.n + '" aria-expanded="' + shown + '">' +
+          (shown ? "🙈 පිළිතුර සඟවන්න" : "👀 පිළිතුර පෙන්වන්න") + '</button>' +
+        '<span class="flag"></span>' +
+      '</div>' +
+      '<div class="answer"></div>' +
+    '</article>';
+}
+
+function answerHtml(m){
+  var picked = state.picks[m.n], r = state.results[m.n];
+  var out = "<b>නිවැරදි පිළිතුර: (" + (m.ans + 1) + ") " + fmt(m.opts[m.ans]) + "</b>";
+  if(picked === undefined) out += '<br><span class="flag no">⚠️ ඔබ තෝරාගෙන නැත — පළමුව එකක් තෝරන්න.</span>';
+  else if(r === 1) out += '<br><span class="flag ok">✅ හරි! ඉතා යහපත්යි.</span>';
+  else out += '<br><span class="flag no">❌ ඔබේ තේරීම (' + (picked + 1) + ') වැරදියි — නෝට්බුකේ ලියාගන්න.</span>';
+  return out + "<br>📘 " + fmt(m.exp);
+}
+
 function render(){
-  var list=DATA.filter(function(d){return current==="all"||norm(d[0])===current;});
-  var grid=document.getElementById("grid");
-  var empty=document.getElementById("empty");
-  if(!list.length){grid.innerHTML="";empty.style.display="block";renderStats();return;}
-  empty.style.display="none";
-  var html="";
-  list.forEach(function(item,i){
-    var cat=item[0],q=item[1],opts=item.slice(2,6),ans=item[6],exp=item[7];
-    var codeHtml="";
-    html+='<div class="qcard" id="Q'+i+'">'+
-      '<span class="cat">'+esc(cat)+'</span>'+
-      '<div class="num">'+(i+1)+'.</div>'+
-      '<div class="q">'+esc(q)+'</div>'+codeHtml+
-      opts.map(function(o,j){return '<span class="opt" data-q="'+i+'" data-o="'+j+'" data-a="'+ans+'">('+(j+1)+') '+esc(o)+'</span>';}).join("")+
-      '<button class="btn small reveal" data-q="'+i+'" data-a="'+ans+'">පිළිතුර</button>'+
-      '<div class="answer"></div>'+
-    '</div>';
-  });
-  grid.innerHTML=html;
-  grid.querySelectorAll(".opt").forEach(function(o){
-    o.onclick=function(){
-      // reset
-      var q=o.getAttribute("data-q");
-      grid.querySelectorAll('[data-q="'+q+'"]').forEach(function(x){x.classList.remove("sel","wrong","right");});
-      o.classList.add("sel");
-    };
-  });
-  grid.querySelectorAll(".reveal").forEach(function(b){
-    b.onclick=function(){
-      var q=b.getAttribute("data-q"),a=parseInt(b.getAttribute("data-a"),10);
-      var card=document.getElementById("Q"+q);
-      var ansDiv=card.querySelector(".answer");
-      var sel=card.querySelector(".opt.sel");
-      card.querySelectorAll(".opt").forEach(function(x){
-        var o=parseInt(x.getAttribute("data-o"),10);
-        if(o===a)x.classList.add("right");
-        else if(x.classList.contains("sel"))x.classList.add("wrong");
-      });
-      var item=list[parseInt(q,10)];
-      var correct = sel ? parseInt(sel.getAttribute("data-o"),10)===a : null;
-      var feedback;
-      if(correct===true){ feedback=" ✅ හරි!"; }
-      else if(correct===false){ feedback=" — ඔබ තෝරාගත්තේ ("+(parseInt(sel.getAttribute('data-o'),10)+1)+") ලෙස. මෙය හදාගන්න."; }
-      else { feedback=" — ඔබ තෝරාගෙන නැත. මෙය ඉගෙන ගන්න."; }
-      ansDiv.innerHTML="<b>නිවැරදි පිළිතුර: ("+(a+1)+") "+esc(item[2+a])+"</b><br>📘 "+esc(item[7])+feedback;
-      ansDiv.classList.add("show");
-      b.textContent="🔒 පිළිතුර දකින්න";
-    };
-  });
-  renderStats();
+  renderTabs();
+  var list = MODEL.filter(matches);
+  grid.innerHTML = list.map(cardHtml).join("");
+  emptyEl.hidden = list.length > 0;
+  list.forEach(function(m){ if(state.shown[m.n]) paint(m); });
+  updateStats(list.length);
+  renderKey();
+  persist();
 }
-function renderStats(){
-  var total=DATA.length;
-  var groups={};
-  DATA.forEach(function(d){var k=norm(d[0]);groups[k]=(groups[k]||0)+1;});
-  document.getElementById("stats").innerHTML='<div class="stat"><b>'+total+'</b><span>මුළු ප්‍රශ්න</span></div>'+tabs.filter(function(t){return t.id!=="all";}).map(function(t){return '<div class="stat"><b>'+(groups[t.id]||0)+'</b><span>'+t.name+'</span></div>';}).join("");
+
+/* repaint one card in place — keeps scroll position, focus and other open answers */
+function paint(m){
+  var card = grid.querySelector('.qcard[data-n="' + m.n + '"]');
+  if(!card) return;
+  var shown = !!state.shown[m.n], picked = state.picks[m.n], r = state.results[m.n];
+  Array.prototype.forEach.call(card.querySelectorAll(".opt"), function(b){
+    var o = +b.getAttribute("data-o");
+    b.classList.toggle("sel", picked === o);
+    b.classList.toggle("right", shown && o === m.ans);
+    b.classList.toggle("wrong", shown && o === picked && o !== m.ans);
+  });
+  card.classList.toggle("done", shown);
+  var ans = card.querySelector(".answer"), btn = card.querySelector(".reveal"), flag = card.querySelector(".flag");
+  if(!shown){
+    ans.innerHTML = "";
+    ans.classList.remove("show");
+    flag.textContent = "";
+    btn.textContent = "👀 පිළිතුර පෙන්වන්න";
+    btn.setAttribute("aria-expanded", "false");
+    return;
+  }
+  ans.innerHTML = answerHtml(m);
+  ans.classList.add("show");
+  flag.textContent = r === 1 ? "✅ හරි" : (r === 0 ? "❌ වැරදියි" : "");
+  flag.className = "flag " + (r === 1 ? "ok" : "no");
+  btn.textContent = "🙈 පිළිතුර සඟවන්න";
+  btn.setAttribute("aria-expanded", "true");
 }
+
+function grade(m){
+  var picked = state.picks[m.n];
+  if(picked === undefined){ delete state.results[m.n]; return; }
+  if(picked === m.ans){ delete state.weak[m.n]; state.results[m.n] = 1; }
+  else{ state.weak[m.n] = 1; state.results[m.n] = 0; }
+}
+
+function updateStats(curCount){
+  var keys = Object.keys(state.results);
+  var graded = keys.length;
+  var right = keys.filter(function(k){ return state.results[k] === 1; }).length;
+  var weakN = Object.keys(state.weak).length;
+  var cur = curCount === undefined ? MODEL.filter(matches).length : curCount;
+  var acc = graded ? Math.round(right / graded * 100) : 0;
+  statsEl.innerHTML =
+    '<div class="stat"><b>' + TOTAL + '</b><span>මුළු ප්‍රශ්න</span></div>' +
+    '<div class="stat"><b>' + cur + '</b><span>දැන් පෙන්වන ප්‍රශ්න</span></div>' +
+    '<div class="stat"><b>' + graded + '</b><span>පරීක්ෂා කළ</span></div>' +
+    '<div class="stat"><b>' + right + '</b><span>හරි පිළිතුරු</span></div>' +
+    '<div class="stat"><b>' + (graded ? acc + "%" : "—") + '</b><span>නිරවද්‍යතාව</span></div>' +
+    '<div class="stat"><b>' + weakN + '</b><span>නැවත කියවිය යුතු</span></div>';
+  var pct = TOTAL ? Math.round(graded / TOTAL * 100) : 0;
+  barEl.style.width = pct + "%";
+  barWrap.setAttribute("aria-valuenow", pct);
+  ptextEl.textContent = "ප්‍රගතිය: " + graded + " / " + TOTAL + " (" + pct + "%) · නැවත පුහුණු කළ යුතු ප්‍රශ්න " + weakN + "ක්";
+}
+
 function renderKey(){
-  var rows=[];
-  DATA.forEach(function(item,i){
-    var cat=item[0],q=item[1],ans=item[6];
-    rows.push("<tr><td>"+(i+1)+"</td><td>"+esc(q)+"</td><td>"+esc(cat)+"</td><td>("+(ans+1)+") "+esc(item[2+ans])+"</td></tr>");
-  });
-  document.getElementById("keywrap").innerHTML="<table class=\"keytable\"><thead><tr><th>#"+"</th><th>ප්‍රශ්නය</th><th>කාණ්ඩය</th><th>පිළිතුර</th></tr></thead><tbody>"+rows.join("")+"</tbody></table>";
+  var rows = MODEL.filter(matches).map(function(m){
+    var r = state.results[m.n];
+    var mark = r === 1 ? " ✅" : (r === 0 ? " ❌" : "");
+    return "<tr><td>" + m.n + "</td><td><a href=\"#" + m.id + "\">" + esc(m.q) + "</a></td><td>" + esc(m.cat) +
+           "</td><td>(" + (m.ans + 1) + ") " + esc(m.opts[m.ans]) + mark + "</td></tr>";
+  }).join("");
+  keyWrap.innerHTML = rows
+    ? '<table class="keytable"><thead><tr><th>#</th><th>ප්‍රශ්නය</th><th>කාණ්ඩය</th><th>පිළිතුර</th></tr></thead><tbody>' +
+      rows + "</tbody></table>"
+    : '<p class="empty">මෙහි ප්‍රශ්න නැත.</p>';
 }
-renderTabs();render();renderKey();
+
+/* ---------------- events ---------------- */
+function selectTab(id, fromClick){
+  if(id !== "all" && !CATS.some(function(c){ return c.id === id; })) return;
+  state.tab = id;
+  if(!fromClick){ try{ history.replaceState(null, "", "#" + id); }catch(e){} }
+  render();
+  var top = $("all");
+  if(top){
+    var y = top.getBoundingClientRect().top + window.pageYOffset - 100;
+    window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
+  }
+}
+tabsEl.addEventListener("click", function(ev){
+  var b = ev.target.closest(".tab");
+  if(b) selectTab(b.getAttribute("data-tab"), true);
+});
+
+grid.addEventListener("click", function(ev){
+  var opt = ev.target.closest(".opt");
+  if(opt){
+    var n = +opt.getAttribute("data-n"), m = MODEL[n - 1];
+    if(!m) return;
+    state.picks[n] = +opt.getAttribute("data-o");
+    if(state.shown[n]) grade(m);
+    paint(m);
+    updateStats();
+    persist();
+    return;
+  }
+  var rev = ev.target.closest(".reveal");
+  if(rev){
+    var nn = +rev.getAttribute("data-n"), mm = MODEL[nn - 1];
+    if(!mm) return;
+    if(state.shown[nn]) delete state.shown[nn];
+    else{ state.shown[nn] = 1; grade(mm); }
+    paint(mm);
+    updateStats();
+    persist();
+  }
+});
+
+var searchTimer;
+searchEl.addEventListener("input", function(){
+  clearTimeout(searchTimer);
+  searchTimer = setTimeout(function(){ state.q = searchEl.value; render(); }, 120);
+});
+weakEl.addEventListener("change", function(){ state.onlyWeak = weakEl.checked; render(); });
+
+$("reshuffle").addEventListener("click", function(){
+  state.salt = (state.salt + 1) % 100000;
+  state.picks = {}; state.shown = {}; state.results = {};
+  MODEL = buildModel();
+  render();
+});
+$("reset").addEventListener("click", function(){
+  if(!window.confirm("ඔබේ තේරීම්, ප්‍රගතිය හා “වැරදි ප්‍රශ්න” ලැයිස්තුව මකා දමන්නද?")) return;
+  state.picks = {}; state.shown = {}; state.results = {}; state.weak = {};
+  state.onlyWeak = false; weakEl.checked = false;
+  try{ localStorage.removeItem(LS_KEY); }catch(e){}
+  render();
+});
+$("print").addEventListener("click", function(){ window.print(); });
+keyToggle.addEventListener("click", function(){
+  var open = keyWrap.hidden;
+  keyWrap.hidden = !open;
+  keyToggle.setAttribute("aria-expanded", String(open));
+  keyToggle.textContent = open ? "🔒 පිළිතුරු පත්‍රය සඟවන්න" : "🔓 පිළිතුරු පත්‍රය පෙන්වන්න";
+});
+/* an answer-key row jumps back to its question, clearing filters if needed */
+keyWrap.addEventListener("click", function(ev){
+  var a = ev.target.closest("a");
+  if(!a) return;
+  ev.preventDefault();
+  var id = a.getAttribute("href").slice(1);
+  if(state.tab !== "all" || state.q || state.onlyWeak){
+    state.tab = "all"; state.q = ""; state.onlyWeak = false;
+    searchEl.value = ""; weakEl.checked = false;
+    render();
+  }
+  var card = $(id);
+  if(card) card.scrollIntoView({behavior: "smooth", block: "center"});
+});
+window.addEventListener("hashchange", function(){
+  var h = decodeURIComponent(location.hash.replace(/^#/, ""));
+  if(h && h !== state.tab && (h === "all" || CATS.some(function(c){ return c.id === h; }))) selectTab(h);
+});
+
+/* ---------------- boot ---------------- */
+searchEl.value = state.q || "";
+weakEl.checked = !!state.onlyWeak;
+var hashTab = decodeURIComponent(location.hash.replace(/^#/, ""));
+if(hashTab && (hashTab === "all" || CATS.some(function(c){ return c.id === hashTab; }))) state.tab = hashTab;
+render();
+})();
 </script>
 </body>
 </html>

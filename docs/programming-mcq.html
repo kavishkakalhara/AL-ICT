@@ -487,6 +487,9 @@ function cardHtml(m){
            '<span class="lbl">(' + (j + 1) + ')</span><span>' + fmt(o) + '</span></button>';
   }).join("");
   var codeBlk = m.code ? '<pre class="mono">' + esc(m.code) + '</pre>' : "";
+  var r = state.results[m.n];
+  var flagCls = "flag" + (shown && r !== undefined ? (r === 1 ? " ok" : " no") : "");
+  var flagTxt = shown ? (r === 1 ? "✅ හරි" : (r === 0 ? "❌ වැරදියි" : "")) : "";
   return '<article class="qcard' + (shown ? " done" : "") + '" id="' + m.id + '" data-n="' + m.n + '">' +
       '<span class="cat">' + esc(m.cat) + '</span>' +
       '<div class="num">' + m.n + '.</div>' +
@@ -495,9 +498,9 @@ function cardHtml(m){
       '<div class="row">' +
         '<button type="button" class="btn small reveal" data-n="' + m.n + '" aria-expanded="' + shown + '">' +
           (shown ? "🙈 පිළිතුර සඟවන්න" : "👀 පිළිතුර පෙන්වන්න") + '</button>' +
-        '<span class="flag"></span>' +
+        '<span class="' + flagCls + '">' + flagTxt + '</span>' +
       '</div>' +
-      '<div class="answer"></div>' +
+      '<div class="answer' + (shown ? " show" : "") + '">' + (shown ? answerHtml(m) : "") + '</div>' +
     '</article>';
 }
 
@@ -515,7 +518,6 @@ function render(){
   var list = MODEL.filter(matches);
   grid.innerHTML = list.map(cardHtml).join("");
   emptyEl.hidden = list.length > 0;
-  list.forEach(function(m){ if(state.shown[m.n]) paint(m); });
   updateStats(list.length);
   renderKey();
   persist();
@@ -591,20 +593,21 @@ function renderKey(){
 }
 
 /* ---------------- events ---------------- */
-function selectTab(id, fromClick){
+/* fromHash guards against a hashchange loop; scroll is only for real clicks */
+function selectTab(id, opts){
+  opts = opts || {};
   if(id !== "all" && !CATS.some(function(c){ return c.id === id; })) return;
   state.tab = id;
-  if(!fromClick){ try{ history.replaceState(null, "", "#" + id); }catch(e){} }
+  if(!opts.fromHash){ try{ history.replaceState(null, "", "#" + id); }catch(e){} }
   render();
-  var top = $("all");
-  if(top){
-    var y = top.getBoundingClientRect().top + window.pageYOffset - 100;
-    window.scrollTo({top: Math.max(0, y), behavior: "smooth"});
+  if(opts.scroll){
+    var top = $("all");
+    if(top) window.scrollTo({top: Math.max(0, top.getBoundingClientRect().top + window.pageYOffset - 100), behavior: "smooth"});
   }
 }
 tabsEl.addEventListener("click", function(ev){
   var b = ev.target.closest(".tab");
-  if(b) selectTab(b.getAttribute("data-tab"), true);
+  if(b) selectTab(b.getAttribute("data-tab"), {scroll: true});
 });
 
 grid.addEventListener("click", function(ev){
@@ -674,7 +677,7 @@ keyWrap.addEventListener("click", function(ev){
 });
 window.addEventListener("hashchange", function(){
   var h = decodeURIComponent(location.hash.replace(/^#/, ""));
-  if(h && h !== state.tab && (h === "all" || CATS.some(function(c){ return c.id === h; }))) selectTab(h);
+  if(h && h !== state.tab && (h === "all" || CATS.some(function(c){ return c.id === h; }))) selectTab(h, {fromHash: true});
 });
 
 /* ---------------- boot ---------------- */
